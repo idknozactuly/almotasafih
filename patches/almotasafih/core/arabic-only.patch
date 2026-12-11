@@ -19,8 +19,8 @@
    # it uses underscores instead of hyphens, and "en" instead of "en-US".
 --- a/ui/base/l10n/l10n_util.cc
 +++ b/ui/base/l10n/l10n_util.cc
-@@ -600,5 +600,9 @@
- }  // namespace
+@@ -208,5 +208,9 @@
+ }
  
  std::string GetApplicationLocaleInternal(std::string_view pref_locale) {
 +  // المتصفح: العربية هي لغة الواجهة الوحيدة، بغضّ النظر عن لغة النظام.

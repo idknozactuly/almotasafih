@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_util.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
 
 #include <algorithm>
 #include <optional>
@@ -21,8 +21,8 @@
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/tabs/helium_pins_service.h"
-#include "chrome/browser/ui/tabs/helium_pins_tab_controller.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_service.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_tab_controller.h"
 #include "chrome/browser/ui/tabs/pinned_tab_service_factory.h"
 #include "chrome/browser/ui/tabs/tab_close_types_data.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -42,7 +42,7 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
@@ -152,7 +152,7 @@ std::set<tabs::TabInterface*> GetPinsToHibernate(TabStripModel* model,
 // another tab takes the place of that pin and its split again first.
 void HibernateTab(tabs::TabHandle handle) {
   tabs::TabInterface* const tab = handle.Get();
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   if (!controller || IsHibernated(tab->GetContents()) ||
       !performance_manager::PerformanceManager::IsAvailable()) {
     return;
@@ -258,7 +258,7 @@ bool ActivateReplacementTab(BrowserWindowInterface* browser,
 }
 
 bool ArePersistentPinsEnabled(Profile* profile) {
-  return profile->GetPrefs()->GetBoolean(prefs::kHeliumPersistentPins);
+  return profile->GetPrefs()->GetBoolean(prefs::kAlmotasafihPersistentPins);
 }
 
 bool HasPersistentPins(BrowserWindowInterface* browser) {
@@ -266,9 +266,9 @@ bool HasPersistentPins(BrowserWindowInterface* browser) {
          ArePersistentPinsEnabled(browser->GetProfile());
 }
 
-HeliumPinsTabController* GetPersistentPinController(tabs::TabInterface* tab) {
-  HeliumPinsTabController* const controller =
-      HeliumPinsTabController::From(tab);
+AlmotasafihPinsTabController* GetPersistentPinController(tabs::TabInterface* tab) {
+  AlmotasafihPinsTabController* const controller =
+      AlmotasafihPinsTabController::From(tab);
   return controller && controller->IsLinkedPin() &&
                  HasPersistentPins(tab->GetBrowserWindowInterface())
              ? controller
@@ -320,7 +320,7 @@ GURL GetPageUrl(const GURL& url) {
 }
 
 bool IsOutsidePin(tabs::TabInterface* tab, const GURL& url) {
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   const GURL page_url = GetPageUrl(url);
   return controller && controller->pinned_url().is_valid() &&
          page_url.SchemeIsHTTPOrHTTPS() &&
@@ -388,7 +388,7 @@ std::vector<tabs::TabHandle> HandleUserClosingTabs(
 }
 
 void ScheduleHibernation(tabs::TabInterface* tab) {
-  if (HeliumPinsTabController* controller = GetPersistentPinController(tab)) {
+  if (AlmotasafihPinsTabController* controller = GetPersistentPinController(tab)) {
     controller->SetReturnOnActivation(true);
   }
 
@@ -417,7 +417,7 @@ bool HandleBeforeUnloadFired(content::WebContents* contents,
       tabs::TabInterface::MaybeGetFromContents(contents);
   if (!proceed) {
     CanceledHibernation::CreateForWebContents(contents);
-    if (HeliumPinsTabController* controller = GetPersistentPinController(tab)) {
+    if (AlmotasafihPinsTabController* controller = GetPersistentPinController(tab)) {
       controller->SetReturnOnActivation(false);
     }
 
@@ -433,7 +433,7 @@ bool HandleBeforeUnloadFired(content::WebContents* contents,
 }
 
 bool CanReturnToPinnedUrl(tabs::TabInterface* tab) {
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   if (!controller || !controller->pinned_url().is_valid() ||
       GetPinnableUrl(tab->GetContents()) == controller->pinned_url()) {
     return false;
@@ -449,7 +449,7 @@ void ReturnToPinnedUrl(tabs::TabInterface* tab) {
     return;
   }
 
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   if (IsHibernated(tab->GetContents())) {
     // Don't load a hibernated tab in the background.
     controller->SetReturnOnActivation(true);
@@ -459,7 +459,7 @@ void ReturnToPinnedUrl(tabs::TabInterface* tab) {
 }
 
 bool CanUseCurrentUrlAsPinnedUrl(tabs::TabInterface* tab) {
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   if (!controller) {
     return false;
   }
@@ -473,13 +473,13 @@ void UseCurrentUrlAsPinnedUrl(tabs::TabInterface* tab) {
     return;
   }
 
-  HeliumPinsTabController* const controller = GetPersistentPinController(tab);
+  AlmotasafihPinsTabController* const controller = GetPersistentPinController(tab);
   const GURL url = GetPinnableUrl(tab->GetContents());
 
   // The tab is at its new pinned URL, so there's nothing to return to.
   controller->SetReturnOnActivation(false);
 
-  if (HeliumPinsService* const pins_service =
+  if (AlmotasafihPinsService* const pins_service =
           PinnedTabServiceFactory::GetForProfile(
               tab->GetBrowserWindowInterface()->GetProfile())) {
     pins_service->SetPinnedUrl(controller->pin_id(), url);
@@ -492,4 +492,4 @@ GURL GetPinnableUrlForNavigation(content::NavigationHandle& handle) {
                                             : handle.GetURL();
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

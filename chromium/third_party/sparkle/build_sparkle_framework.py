@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright 2025 The Helium Authors
+# Copyright 2025 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """Usage: build_sparkle_framework.py <out_dir> <macos_deployment_target>"""
@@ -12,7 +12,7 @@ import tempfile
 
 SPARKLE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Skip everything Helium doesn't use.
+# Skip everything المتصفح doesn't use.
 BUILD_SETTINGS = {
     'SPARKLE_BUILD_UI_BITS': '0',
     'SPARKLE_BUILD_LEGACY_SUUPDATER': '0',

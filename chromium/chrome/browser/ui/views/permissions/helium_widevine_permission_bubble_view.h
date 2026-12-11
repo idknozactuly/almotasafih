@@ -1,16 +1,16 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_VIEWS_PERMISSIONS_HELIUM_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_
-#define CHROME_BROWSER_UI_VIEWS_PERMISSIONS_HELIUM_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_
+#ifndef CHROME_BROWSER_UI_VIEWS_PERMISSIONS_ALMOTASAFIH_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_
+#define CHROME_BROWSER_UI_VIEWS_PERMISSIONS_ALMOTASAFIH_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_
 
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chrome/browser/ui/views/permissions/permission_prompt_bubble_one_origin_view.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 
-namespace helium {
+namespace almotasafih {
 class WidevineRequest;
 }
 
@@ -44,15 +44,15 @@ class WidevinePermissionBubbleView final
 
   // Returns the request this bubble shows, or null once it is gone or another
   // request has taken its place.
-  helium::WidevineRequest* GetRequest();
+  almotasafih::WidevineRequest* GetRequest();
   void ScheduleUpdate();
   void UpdateStage();
 
   raw_ptr<views::Label> message_ = nullptr;
   raw_ptr<views::ProgressBar> progress_ = nullptr;
   raw_ptr<views::Checkbox> block_by_default_ = nullptr;
-  base::WeakPtr<helium::WidevineRequest> request_;
+  base::WeakPtr<almotasafih::WidevineRequest> request_;
   base::WeakPtrFactory<WidevinePermissionBubbleView> weak_factory_{this};
 };
 
-#endif  // CHROME_BROWSER_UI_VIEWS_PERMISSIONS_HELIUM_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_
+#endif  // CHROME_BROWSER_UI_VIEWS_PERMISSIONS_ALMOTASAFIH_WIDEVINE_PERMISSION_BUBBLE_VIEW_H_

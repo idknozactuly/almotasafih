@@ -154,7 +154,7 @@
  #include "chrome/browser/ui/views/frame/scrim_view.h"
  #include "chrome/browser/ui/views/frame/tab_modal_dialog_host.h"
  #include "chrome/browser/ui/views/frame/top_container_view.h"
-+#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
++#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
  #include "chrome/browser/ui/views/indigo/indigo_toolbar.h"
  #include "chrome/browser/ui/views/new_tab_footer/footer_web_view.h"
  #include "chrome/common/chrome_features.h"
@@ -441,7 +441,7 @@
  #include "chrome/browser/ui/side_panel/side_panel_ui.h"
  #include "chrome/browser/ui/views/frame/browser_view.h"
  #include "chrome/browser/ui/views/frame/multi_contents_view.h"
-+#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
++#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
  #include "chrome/browser/ui/views/interaction/browser_elements_views.h"
  #include "chrome/browser/ui/webui/webui_embedding_context.h"
  #include "chrome/common/pref_names.h"
@@ -460,7 +460,7 @@
        "//chrome/browser/ui/views/bubble",
        "//chrome/browser/ui/views/frame:browser_view_header",
        "//chrome/browser/ui/views/frame:multi_contents_view",
-+      "//chrome/browser/ui/views/helium:frame_corner_radius",
++      "//chrome/browser/ui/views/almotasafih:frame_corner_radius",
        "//chrome/browser/ui/views/interaction",
        "//chrome/browser/ui/views/page_action",
        "//chrome/browser/ui/views/toolbar",
@@ -470,7 +470,7 @@
      "//chrome/browser/ui:view_ids",
      "//chrome/browser/ui/ai_overlay_dialog",
      "//chrome/browser/ui/read_anything:views",
-+    "//chrome/browser/ui/views/helium:frame_corner_radius",
++    "//chrome/browser/ui/views/almotasafih:frame_corner_radius",
      "//chrome/browser/ui/views/indigo",
      "//chrome/browser/ui/views/new_tab_footer",
      "//chrome/common:chrome_features",

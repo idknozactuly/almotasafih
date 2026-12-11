@@ -1,13 +1,13 @@
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -547,6 +547,11 @@ inline constexpr char kHeliumCenteredLoc
- inline constexpr char kHeliumMinimalLocationBar[] =
-     "helium.browser.minimal_location_bar";
+@@ -547,6 +547,11 @@ inline constexpr char kAlmotasafihCenteredLoc
+ inline constexpr char kAlmotasafihMinimalLocationBar[] =
+     "almotasafih.browser.minimal_location_bar";
  
 +// A boolean pref set to true if loading progress should be shown in the
 +// location bar.
-+inline constexpr char kHeliumShowProgressBar[] =
-+    "helium.browser.show_progress_bar";
++inline constexpr char kAlmotasafihShowProgressBar[] =
++    "almotasafih.browser.show_progress_bar";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.
@@ -16,9 +16,9 @@
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -146,6 +146,8 @@ void RegisterBrowserUserPrefs(user_prefs
  
-   registry->RegisterBooleanPref(prefs::kHeliumMinimalLocationBar, false);
+   registry->RegisterBooleanPref(prefs::kAlmotasafihMinimalLocationBar, false);
  
-+  registry->RegisterBooleanPref(prefs::kHeliumShowProgressBar, true);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihShowProgressBar, true);
 +
    registry->RegisterBooleanPref(prefs::kHomePageIsNewTabPage, true,
                                  pref_registration_flags);
@@ -49,12 +49,12 @@
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -230,6 +230,8 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
        settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumMinimalLocationBar] =
+   (*s_allowlist)[::prefs::kAlmotasafihMinimalLocationBar] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumShowProgressBar] =
++  (*s_allowlist)[::prefs::kAlmotasafihShowProgressBar] =
 +      settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumZenMode] = settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumZenModeSidebarPinned] =
+   (*s_allowlist)[::prefs::kAlmotasafihZenMode] = settings_api::PrefType::kBoolean;
+   (*s_allowlist)[::prefs::kAlmotasafihZenModeSidebarPinned] =
        settings_api::PrefType::kBoolean;
 --- a/chrome/browser/ui/views/location_bar/BUILD.gn
 +++ b/chrome/browser/ui/views/location_bar/BUILD.gn
@@ -256,7 +256,7 @@
 +  pref_change_registrar_.Init(
 +      user_prefs::UserPrefs::Get(tab().GetContents()->GetBrowserContext()));
 +  pref_change_registrar_.Add(
-+      prefs::kHeliumShowProgressBar,
++      prefs::kAlmotasafihShowProgressBar,
 +      base::BindRepeating(&base::RepeatingClosureList::Notify<>,
 +                          base::Unretained(&tab_ui_change_callbacks_)));
 +
@@ -269,7 +269,7 @@
  bool TabUIHelper::ShouldHideThrobber() const {
 +  // The location bar shows loading progress instead when it's enabled.
 +  if (pref_change_registrar_.prefs()->GetBoolean(
-+          prefs::kHeliumShowProgressBar)) {
++          prefs::kAlmotasafihShowProgressBar)) {
 +    return true;
 +  }
 +

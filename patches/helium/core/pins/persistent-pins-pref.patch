@@ -22,8 +22,8 @@
 +
 +// A boolean pref set to true if all windows share their pinned tabs, which are
 +// hibernated instead of closed. When false, each window has its own.
-+inline constexpr char kHeliumPersistentPins[] =
-+    "helium.browser.persistent_pins";
++inline constexpr char kAlmotasafihPersistentPins[] =
++    "almotasafih.browser.persistent_pins";
  #endif  // !BUILDFLAG(IS_ANDROID)
  
  // Preference to disable 3D APIs (WebGL).
@@ -42,8 +42,8 @@
  #include "chrome/browser/profiles/profile.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
-+#include "chrome/browser/ui/tabs/helium_pins_tab_controller.h"
-+#include "chrome/browser/ui/tabs/helium_pins_util.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_tab_controller.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
  #include "chrome/browser/ui/tabs/tab_strip_model.h"
  #include "chrome/common/pref_names.h"
  #include "components/pref_registry/pref_registry_syncable.h"
@@ -62,8 +62,8 @@
      }
  
 +    // Copies of a persistent pin in several windows are only reopened once.
-+    const helium_pins::HeliumPinsTabController* const controller =
-+        helium_pins::HeliumPinsTabController::From(tab);
++    const almotasafih_pins::AlmotasafihPinsTabController* const controller =
++        almotasafih_pins::AlmotasafihPinsTabController::From(tab);
 +    if (controller && controller->IsLinkedPin() &&
 +        !pin_ids.insert(controller->pin_id()).second) {
 +      continue;
@@ -75,7 +75,7 @@
      if (entry) {
 -      serialized_tabs.Append(EncodeTab(entry->GetURL()));
 +      serialized_tabs.Append(
-+          EncodeTab(helium_pins::GetPinnableUrl(web_contents)));
++          EncodeTab(almotasafih_pins::GetPinnableUrl(web_contents)));
        containers::SerializeContainerSpecifier(web_contents,
                                                serialized_tabs.back());
      }
@@ -83,7 +83,7 @@
  void PinnedTabCodec::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
    registry->RegisterListPref(prefs::kPinnedTabs);
-+  registry->RegisterBooleanPref(prefs::kHeliumPersistentPins, true);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihPersistentPins, true);
  }
  
  // static
@@ -108,7 +108,7 @@
        settings_api::PrefType::kBoolean;
    (*s_allowlist)[::prefs::kTabCyclingMRU] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumPersistentPins] =
++  (*s_allowlist)[::prefs::kAlmotasafihPersistentPins] =
 +      settings_api::PrefType::kBoolean;
    (*s_allowlist)[::prefs::kShiftRightClickContextMenu] =
        settings_api::PrefType::kBoolean;

@@ -4,38 +4,38 @@
          Unknown
        </message>
  
-+      <!-- Helium Widevine prompt -->
-+      <message name="IDS_HELIUM_DRM_INSTALL_FRAGMENT" desc="First DRM permission request following the site name">
++      <!-- المتصفح Widevine prompt -->
++      <message name="IDS_ALMOTASAFIH_DRM_INSTALL_FRAGMENT" desc="First DRM permission request following the site name">
 +        Install Widevine to play protected content
 +      </message>
-+      <message name="IDS_HELIUM_DRM_PLAYBACK_FRAGMENT" desc="Site DRM permission request following the site name">
++      <message name="IDS_ALMOTASAFIH_DRM_PLAYBACK_FRAGMENT" desc="Site DRM permission request following the site name">
 +        Use Widevine to play protected content
 +      </message>
-+      <message name="IDS_HELIUM_DRM_INSTALL_EXPLANATION" desc="Privacy explanation for first-time DRM installation">
-+        Widevine is closed-source DRM software from Google. Some sites need it to play protected content. If you allow this, Helium will install it now and ask again before another site uses it. Sites that use Widevine will be able to see which protected formats your device supports, which could help them fingerprint and track you.
++      <message name="IDS_ALMOTASAFIH_DRM_INSTALL_EXPLANATION" desc="Privacy explanation for first-time DRM installation">
++        Widevine is closed-source DRM software from Google. Some sites need it to play protected content. If you allow this, المتصفح will install it now and ask again before another site uses it. Sites that use Widevine will be able to see which protected formats your device supports, which could help them fingerprint and track you.
 +
-+By installing Widevine, you agree to Google's terms of use. Helium is unable to inspect or verify the contents of the Widevine component, and is not responsible for any loss or damage from your use of it.
++By installing Widevine, you agree to Google's terms of use. المتصفح is unable to inspect or verify the contents of the Widevine component, and is not responsible for any loss or damage from your use of it.
 +      </message>
-+      <message name="IDS_HELIUM_DRM_PLAYBACK_EXPLANATION" desc="Privacy explanation for DRM playback">
++      <message name="IDS_ALMOTASAFIH_DRM_PLAYBACK_EXPLANATION" desc="Privacy explanation for DRM playback">
 +        This site will be able to see which protected formats your device supports, which could help it fingerprint and track you. Allow only if you trust this site.
 +      </message>
-+      <message name="IDS_HELIUM_DRM_BLOCK_BY_DEFAULT" desc="Checkbox in the Widevine install and playback prompts, next to the Allow and Block buttons. When checked, every site other than the current one is blocked from using Widevine unless the user has allowed it.">
++      <message name="IDS_ALMOTASAFIH_DRM_BLOCK_BY_DEFAULT" desc="Checkbox in the Widevine install and playback prompts, next to the Allow and Block buttons. When checked, every site other than the current one is blocked from using Widevine unless the user has allowed it.">
 +        Block on other sites by default
 +      </message>
-+      <message name="IDS_HELIUM_DRM_DOWNLOADING" desc="Shown in the Widevine prompt while the component downloads">
++      <message name="IDS_ALMOTASAFIH_DRM_DOWNLOADING" desc="Shown in the Widevine prompt while the component downloads">
 +        Installing Widevine...
 +      </message>
-+      <message name="IDS_HELIUM_DRM_FAILED" desc="Shown in the Widevine prompt after a failed installation">
++      <message name="IDS_ALMOTASAFIH_DRM_FAILED" desc="Shown in the Widevine prompt after a failed installation">
 +        Couldn't install Widevine.
 +      </message>
-+      <message name="IDS_HELIUM_DRM_SERVICES_DISABLED" desc="Shown in the Widevine prompt when Widevine can't be downloaded because component updates are turned off">
-+        Widevine can't be installed while component updates are turned off. Turn them on in Helium services, then reload this page.
++      <message name="IDS_ALMOTASAFIH_DRM_SERVICES_DISABLED" desc="Shown in the Widevine prompt when Widevine can't be downloaded because component updates are turned off">
++        Widevine can't be installed while component updates are turned off. Turn them on in المتصفح services, then reload this page.
 +      </message>
-+      <message name="IDS_HELIUM_DRM_OPEN_SETTINGS" desc="Button in the Widevine prompt that opens the Helium services settings page, where component updates can be turned on">
-+        Open Helium services
++      <message name="IDS_ALMOTASAFIH_DRM_OPEN_SETTINGS" desc="Button in the Widevine prompt that opens the المتصفح services settings page, where component updates can be turned on">
++        Open المتصفح services
 +      </message>
-+      <message name="IDS_HELIUM_DRM_RELAUNCH_MESSAGE" desc="Shown in the Widevine prompt when the browser has to relaunch before it can use the installed Widevine">
-+        Relaunch Helium to finish installing Widevine.
++      <message name="IDS_ALMOTASAFIH_DRM_RELAUNCH_MESSAGE" desc="Shown in the Widevine prompt when the browser has to relaunch before it can use the installed Widevine">
++        Relaunch المتصفح to finish installing Widevine.
 +      </message>
 +
        <message name="IDS_PASSWORD_MANAGER_ACCOUNT_CHOOSER_TITLE" desc="The title of the account chooser dialog.">
@@ -47,7 +47,7 @@
  inline constexpr char kGlicLoginSettingsSubpage[] = "ai/gemini/login";
  inline constexpr char kGoogleServicesSubpage[] = "googleServices";
  inline constexpr char kHandlerSettingsSubPage[] = "handlers";
-+inline constexpr char kHeliumServicesSubPage[] = "privacy/services";
++inline constexpr char kAlmotasafihServicesSubPage[] = "privacy/services";
  inline constexpr char kHelpSubPage[] = "help";
  inline constexpr char kImportDataSubPage[] = "importData";
  inline constexpr char kLanguageOptionsSubPage[] = "languages";
@@ -146,14 +146,14 @@
      "//ui/events/blink:blink_features",
 --- a/chrome/browser/media/BUILD.gn
 +++ b/chrome/browser/media/BUILD.gn
-@@ -49,7 +49,27 @@ source_set("helium_widevine") {
+@@ -49,7 +49,27 @@ source_set("almotasafih_widevine") {
    ]
  
    if (enable_widevine_cdm_component) {
 -    deps += [ "//chrome/browser/component_updater" ]
 +    sources += [
-+      "helium_widevine_permission.cc",
-+      "helium_widevine_permission.h",
++      "almotasafih_widevine_permission.cc",
++      "almotasafih_widevine_permission.h",
 +    ]
 +    public_deps += [
 +      "//base",
@@ -167,7 +167,7 @@
 +      "//chrome/browser/ui/page_info",
 +      "//chrome/common",
 +      "//components/component_updater",
-+      "//components/helium_services",
++      "//components/almotasafih_services",
 +      "//components/strings:components_strings",
 +      "//components/update_client",
 +      "//ui/base",
@@ -190,21 +190,21 @@
  #include "url/url_constants.h"
  
 +#if BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
-+#include "chrome/browser/media/helium_widevine_permission.h"
++#include "chrome/browser/media/almotasafih_widevine_permission.h"
 +#endif
 +
  #if BUILDFLAG(IS_WIN)
  #include "base/files/file_util.h"
  #include "base/strings/string_tokenizer.h"
 @@ -4439,6 +4444,14 @@ bool ChromeContentBrowserClient::IsWidev
-   return helium::IsWidevineAllowed(frame);
+   return almotasafih::IsWidevineAllowed(frame);
  }
  
 +void ChromeContentBrowserClient::RequestWidevineAccess(
 +    content::RenderFrameHost& frame,
 +    bool cdm_available) {
 +#if BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
-+  helium::RequestWidevinePermission(frame, cdm_available);
++  almotasafih::RequestWidevinePermission(frame, cdm_available);
 +#endif
 +}
 +
@@ -291,10 +291,10 @@
 +    # The request this bubble shows only exists with the Widevine component.
 +    if (enable_widevine_cdm_component) {
 +      sources += [
-+        "helium_widevine_permission_bubble_view.cc",
-+        "helium_widevine_permission_bubble_view.h",
++        "almotasafih_widevine_permission_bubble_view.cc",
++        "almotasafih_widevine_permission_bubble_view.h",
 +      ]
-+      deps += [ "//chrome/browser/media:helium_widevine" ]
++      deps += [ "//chrome/browser/media:almotasafih_widevine" ]
 +    }
    }
  
@@ -308,7 +308,7 @@
 +#include "third_party/widevine/cdm/buildflags.h"
 +
 +#if BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
-+#include "chrome/browser/ui/views/permissions/helium_widevine_permission_bubble_view.h"
++#include "chrome/browser/ui/views/permissions/almotasafih_widevine_permission_bubble_view.h"
 +#endif
  
  raw_ptr<PermissionPromptBubbleBaseView> CreatePermissionPromptBubbleView(

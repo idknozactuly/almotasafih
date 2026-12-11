@@ -2,16 +2,16 @@
 +++ b/chrome/common/pref_names.h
 @@ -506,6 +506,11 @@ inline constexpr char kTabCyclingMRU[] =
  inline constexpr char kShiftRightClickContextMenu[] =
-     "helium.browser.shift_right_click_context_menu";
+     "almotasafih.browser.shift_right_click_context_menu";
  
 +// A boolean pref set to true if the zoom indicator should be shown in the
 +// address bar.
 +inline constexpr char kShowZoomIndicator[] =
-+    "helium.browser.show_zoom_indicator";
++    "almotasafih.browser.show_zoom_indicator";
 +
  // A boolean pref set to true if web contents should be shown inside a rounded
  // frame.
- inline constexpr char kHeliumRoundedFrame[] = "helium.browser.rounded_frame";
+ inline constexpr char kAlmotasafihRoundedFrame[] = "almotasafih.browser.rounded_frame";
 --- a/chrome/browser/ui/browser_ui_prefs.cc
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -136,6 +136,8 @@ void RegisterBrowserUserPrefs(user_prefs
@@ -20,9 +20,9 @@
  
 +  registry->RegisterBooleanPref(prefs::kShowZoomIndicator, true);
 +
-   registry->RegisterBooleanPref(prefs::kHeliumRoundedFrame, true);
+   registry->RegisterBooleanPref(prefs::kAlmotasafihRoundedFrame, true);
  
-   registry->RegisterBooleanPref(prefs::kHeliumNativeFrameMaterials, false);
+   registry->RegisterBooleanPref(prefs::kAlmotasafihNativeFrameMaterials, false);
 --- a/chrome/browser/ui/browser_actions.cc
 +++ b/chrome/browser/ui/browser_actions.cc
 @@ -248,6 +248,7 @@
@@ -367,7 +367,7 @@
        settings_api::PrefType::kBoolean;
 +  (*s_allowlist)[::prefs::kShowZoomIndicator] =
 +      settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumRoundedFrame] =
+   (*s_allowlist)[::prefs::kAlmotasafihRoundedFrame] =
        settings_api::PrefType::kBoolean;
  
 --- a/chrome/app/settings_strings.grdp
@@ -401,7 +401,7 @@
 +    <div class="list-frame indented-toggles"
 +        ?hidden="${!this.pageVisibility_.pageZoom}">
 +      <settings-toggle-button id="showZoomIndicator"
-+          pref-key="helium.browser.show_zoom_indicator"
++          pref-key="almotasafih.browser.show_zoom_indicator"
 +          label="$i18n{showZoomIndicator}">
 +      </settings-toggle-button>
 +    </div>

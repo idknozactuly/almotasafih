@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/component_updater/helium_widevine_install.h"
+#include "chrome/browser/component_updater/almotasafih_widevine_install.h"
 
 #include <algorithm>
 #include <utility>
@@ -135,7 +135,7 @@ void Uninstall(ComponentUpdateService* service) {
 }  // namespace
 
 // Befriended by OnDemandUpdater, which keeps on-demand updates private.
-class HeliumWidevineInstaller {
+class AlmotasafihWidevineInstaller {
  public:
   static void DownloadIfNeeded(ComponentUpdateService* service) {
     auto& state = InstallState();
@@ -151,7 +151,7 @@ class HeliumWidevineInstaller {
     // An update that is already running queues this one behind it.
     service->GetOnDemandUpdater().OnDemandUpdate(
         kWidevineComponentId, OnDemandUpdater::Priority::FOREGROUND,
-        base::BindOnce(&HeliumWidevineInstaller::OnUpdated,
+        base::BindOnce(&AlmotasafihWidevineInstaller::OnUpdated,
                        state.generation));
   }
 
@@ -200,7 +200,7 @@ void EnsureWidevineInstalled(ComponentUpdateService* service,
   }
 
   if (std::ranges::contains(service->GetComponentIDs(), kWidevineComponentId)) {
-    HeliumWidevineInstaller::DownloadIfNeeded(service);
+    AlmotasafihWidevineInstaller::DownloadIfNeeded(service);
   } else {
     RegisterWidevineCdmComponent(service);
   }
@@ -219,11 +219,11 @@ void CheckWidevineInstalled(base::OnceCallback<void(bool)> done) {
 bool HasWidevineConsent() {
   return g_browser_process && g_browser_process->local_state() &&
          g_browser_process->local_state()->GetBoolean(
-             prefs::kHeliumWidevineConsent);
+             prefs::kAlmotasafihWidevineConsent);
 }
 
 void GrantWidevineConsent() {
-  g_browser_process->local_state()->SetBoolean(prefs::kHeliumWidevineConsent,
+  g_browser_process->local_state()->SetBoolean(prefs::kAlmotasafihWidevineConsent,
                                                true);
 }
 
@@ -232,7 +232,7 @@ bool IsWidevineReady() {
 }
 
 void RemoveWidevine(ComponentUpdateService* service) {
-  g_browser_process->local_state()->SetBoolean(prefs::kHeliumWidevineConsent,
+  g_browser_process->local_state()->SetBoolean(prefs::kAlmotasafihWidevineConsent,
                                                false);
   InstallState().removed = true;
   Uninstall(service);
@@ -277,7 +277,7 @@ void OnRegistered(ComponentUpdateService* service) {
     Uninstall(service);
   }
 
-  HeliumWidevineInstaller::DownloadIfNeeded(service);
+  AlmotasafihWidevineInstaller::DownloadIfNeeded(service);
 }
 
 update_client::InstallerAttributes GetInstallerAttributes() {

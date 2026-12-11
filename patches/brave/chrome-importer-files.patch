@@ -3,12 +3,12 @@ License, v. 2.0. If a copy of the MPL was not distributed with this file,
 You can obtain one at https://mozilla.org/MPL/2.0/.
 
 Copyright (c) 2019, The Brave Authors
-Copyright (c) 2025, The Helium Authors
+Copyright (c) 2025, The المتصفح Authors
 
 Alternatively, the contents of this file may be used under the terms
 of the GNU General Public License Version 3, as described below:
 
-Copyright (C) 2025 The Helium Authors
+Copyright (C) 2025 The المتصفح Authors
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -34,7 +34,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 +            Full Disk Access required
 +          </message>
 +          <message name="IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE" desc="Message for the dialog shown when Full Disk Access is needed to import bookmarks from Safari.">
-+            Helium needs Full Disk Access to import your Bookmarks from Safari.
++            المتصفح needs Full Disk Access to import your Bookmarks from Safari.
 +          </message>
 +          <message name="IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK" desc="Help link text in the dialog shown when Full Disk Access is needed to import from Safari.">
 +            Learn how to grant Full Disk Access from your System Preferences.

@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 
-# Copyright (c) 2026 The Helium Authors
+# Copyright (c) 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """License header and include guard rules for the files in chromium/"""
 
 from pathlib import PurePosixPath
 
-HELIUM_LICENSE = 'terms of the GPL-3.0 license'
+ALMOTASAFIH_LICENSE = 'terms of the GPL-3.0 license'
 
-_LICENSE_MARKS = (HELIUM_LICENSE, 'Mozilla Public')
+_LICENSE_MARKS = (ALMOTASAFIH_LICENSE, 'Mozilla Public')
 _HEADER_LINES = 10
 
 # Chromium doesn't put license headers in these
@@ -25,7 +25,7 @@ def needs_license_header(path):
 
 
 def has_license_header(text):
-    """Returns whether text starts with a Helium or MPL license header"""
+    """Returns whether text starts with a المتصفح or MPL license header"""
     head = '\n'.join(text.split('\n', _HEADER_LINES)[:_HEADER_LINES])
     return any(mark in head for mark in _LICENSE_MARKS)
 

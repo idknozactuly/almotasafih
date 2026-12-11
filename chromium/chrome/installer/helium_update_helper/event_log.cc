@@ -1,13 +1,13 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 
-namespace helium_updater {
+namespace almotasafih_updater {
 
 namespace {
-constexpr wchar_t kEventSource[] = L"HeliumUpdateHelper";
+constexpr wchar_t kEventSource[] = L"AlmotasafihUpdateHelper";
 }  // namespace
 
 void LogEvent(WORD type, const std::wstring& message) {
@@ -21,4 +21,4 @@ void LogEvent(WORD type, const std::wstring& message) {
   ::DeregisterEventSource(source);
 }
 
-}  // namespace helium_updater
+}  // namespace almotasafih_updater

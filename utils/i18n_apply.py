@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """
@@ -39,7 +39,7 @@ def find_parent_grd(tree, grdp_path):
     """Find the parent GRD that includes a GRDP via <part file="...">."""
     grdp_name = Path(grdp_path).name
 
-    if grdp_name == 'helium_onboarding_strings.grdp':
+    if grdp_name == 'almotasafih_onboarding_strings.grdp':
         return tree / 'chrome/app/generated_resources.grd'
 
     grd_dir = tree / Path(grdp_path).parent

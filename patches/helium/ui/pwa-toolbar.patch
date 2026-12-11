@@ -16,7 +16,7 @@
            views::kMarginsKey,
            gfx::Insets::VH(
 -              0, HorizontalPaddingBetweenPageActionsAndAppMenuButtons()))
-+              0, GetLayoutConstant(LayoutConstant::kHeliumBasePadding) * 2))
++              0, GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding) * 2))
        .SetCollapseMargins(true)
        .SetIgnoreDefaultMainAxisMargins(true)
        .SetCrossAxisAlignment(views::LayoutAlignment::kCenter)

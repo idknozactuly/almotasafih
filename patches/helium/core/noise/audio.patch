@@ -1,11 +1,11 @@
 --- a/third_party/blink/common/features.cc
 +++ b/third_party/blink/common/features.cc
-@@ -60,6 +60,10 @@ BASE_FEATURE(kHeliumNoise,
- BASE_FEATURE(kHeliumNoiseCanvas,
+@@ -60,6 +60,10 @@ BASE_FEATURE(kAlmotasafihNoise,
+ BASE_FEATURE(kAlmotasafihNoiseCanvas,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 +// Audio Context jitter for fingerprinting protection.
-+BASE_FEATURE(kHeliumNoiseAudio,
++BASE_FEATURE(kAlmotasafihNoiseAudio,
 +             base::FEATURE_ENABLED_BY_DEFAULT);
 +
  // Controls whether to include information about the page's open popup in
@@ -15,9 +15,9 @@
 +++ b/third_party/blink/public/common/features.h
 @@ -48,6 +48,7 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE
  
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoise);
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseCanvas);
-+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseAudio);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoise);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseCanvas);
++BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseAudio);
  
  // Controls whether to include information about the page's open popup in
  // AIPageContent.
@@ -75,7 +75,7 @@
    DCHECK(destinationNode());
  
 -  return base_latency_;
-+  if (!base::FeatureList::IsEnabled(blink::features::kHeliumNoiseAudio)) {
++  if (!base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoiseAudio)) {
 +    return base_latency_;
 +  }
 +
@@ -96,7 +96,7 @@
  #include "build/build_config.h"
  #include "media/base/audio_bus.h"
 +#include "third_party/blink/public/common/features.h"
-+#include "third_party/blink/public/common/helium_noise/noise_token.h"
++#include "third_party/blink/public/common/almotasafih_noise/noise_token.h"
  #include "third_party/blink/public/mojom/devtools/console_message.mojom-blink.h"
  #include "third_party/blink/public/mojom/frame/lifecycle.mojom-shared.h"
  #include "third_party/blink/public/platform/platform.h"
@@ -125,12 +125,12 @@
  
 +AudioReadbackNoise::AudioReadbackNoise(ExecutionContext* context) {
 +  if (!context ||
-+      !base::FeatureList::IsEnabled(blink::features::kHeliumNoiseAudio)) {
++      !base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoiseAudio)) {
 +    return;
 +  }
 +
-+  const HeliumNoiseTokenMap& tokens = context->GetHeliumNoiseTokens();
-+  if (auto it = tokens.find(HeliumNoiseFeature::kAudio); it != tokens.end()) {
++  const AlmotasafihNoiseTokenMap& tokens = context->GetAlmotasafihNoiseTokens();
++  if (auto it = tokens.find(AlmotasafihNoiseFeature::kAudio); it != tokens.end()) {
 +    hash_.emplace(it->second);
 +  }
 +}
@@ -150,7 +150,7 @@
 +  DCHECK(enabled());
 +  // |hash_| already covers all of the data being read back, so only the
 +  // position is needed to give equal values different noise.
-+  HeliumNoiseHash hash = *hash_;
++  AlmotasafihNoiseHash hash = *hash_;
 +  hash.Update(index);
 +  const int steps = hash.GetValueBelow(kMaxAudioJitterSteps + 1);
 +  const float jitter =
@@ -185,7 +185,7 @@
  #include "third_party/blink/renderer/bindings/modules/v8/v8_decode_success_callback.h"
  #include "third_party/blink/renderer/core/dom/events/event_listener.h"
  #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_state_observer.h"
-+#include "third_party/blink/renderer/core/helium_noise/helium_noise_hash.h"
++#include "third_party/blink/renderer/core/almotasafih_noise/almotasafih_noise_hash.h"
  #include "third_party/blink/renderer/modules/modules_export.h"
  #include "third_party/blink/renderer/modules/webaudio/audio_destination_node.h"
  #include "third_party/blink/renderer/modules/webaudio/deferred_task_handler.h"
@@ -193,7 +193,7 @@
  class WaveShaperNode;
  class WorkerThread;
  
-+// Helium audio noise for a single readback of audio data. The noise is seeded
++// المتصفح audio noise for a single readback of audio data. The noise is seeded
 +// with the audio noise token and all of the data being read back, so the same
 +// data reads back the same in every context that shares the token, while any
 +// change to the data changes the noise of every value.
@@ -219,7 +219,7 @@
 +  void JitterInPlace(base::span<float> values);
 +
 + private:
-+  std::optional<HeliumNoiseHash> hash_;
++  std::optional<AlmotasafihNoiseHash> hash_;
 +};
 +
  // BaseAudioContext is the cornerstone of the web audio API and all AudioNodes

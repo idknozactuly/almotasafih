@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -19,10 +19,10 @@
 #include "base/version.h"
 #include "base/version_info/version_info.h"
 #include "base/win/elevation_util.h"
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 #include "chrome/installer/util/helper.h"
 
-namespace helium_updater {
+namespace almotasafih_updater {
 
 namespace {
 
@@ -81,7 +81,7 @@ int ApplyUpdate(const base::FilePath& payload, const std::string& signature) {
       has_browser_exe && has_helper_dir &&
       installer::CanUpdateInstallation(
           browser_exe, helper_dir,
-          base::Version(version_info::GetHeliumVersionNumber()),
+          base::Version(version_info::GetAlmotasafihVersionNumber()),
           /*system_install=*/true);
 
   if (!can_update) {
@@ -129,4 +129,4 @@ bool RelaunchBrowser() {
   return true;
 }
 
-}  // namespace helium_updater
+}  // namespace almotasafih_updater

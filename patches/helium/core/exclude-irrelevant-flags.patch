@@ -4,7 +4,7 @@
      // AboutFlagsHistogramTest unit test to verify this process).
  };
  
-+// Flags that either break Helium functionality or are not relevant to Helium
++// Flags that either break المتصفح functionality or are not relevant to المتصفح
 +constexpr auto kExcludedFlags = base::MakeFixedFlatSet<std::string_view>({
 +  // Misc UI features
 +  "omnibox-toolbelt",
@@ -25,7 +25,7 @@
 +  "enable-webui-browser-virtual-focus",
 +  "new-horizontal-pinned-tab-styling",
 +
-+  // Misc experiments not relevant to Helium
++  // Misc experiments not relevant to المتصفح
 +  "extensions-menu-access-control",
 +  "extensions-collapse-main-menu",
 +  "menu-simplification",
@@ -671,7 +671,7 @@
 +  // Add new entries above this line and categorize them accordingly.
 +});
 +
-+const std::vector<FeatureEntry>& GetHeliumFeatureEntries() {
++const std::vector<FeatureEntry>& GetAlmotasafihFeatureEntries() {
 +  static const base::NoDestructor<std::vector<FeatureEntry>> entries([] {
 +    std::vector<FeatureEntry> filtered;
 +    for (const auto& entry : kFeatureEntries) {
@@ -689,7 +689,7 @@
    FlagsStateSingleton()
        : flags_state_(
 -            std::make_unique<flags_ui::FlagsState>(kFeatureEntries, this)) {}
-+            std::make_unique<flags_ui::FlagsState>(GetHeliumFeatureEntries(),
++            std::make_unique<flags_ui::FlagsState>(GetAlmotasafihFeatureEntries(),
 +                                                   this)) {}
    FlagsStateSingleton(const FlagsStateSingleton&) = delete;
    FlagsStateSingleton& operator=(const FlagsStateSingleton&) = delete;
@@ -699,7 +699,7 @@
    void RestoreDefaultState() {
      flags_state_ =
 -        std::make_unique<flags_ui::FlagsState>(kFeatureEntries, this);
-+        std::make_unique<flags_ui::FlagsState>(GetHeliumFeatureEntries(), this);
++        std::make_unique<flags_ui::FlagsState>(GetAlmotasafihFeatureEntries(), this);
    }
  
   private:
@@ -708,7 +708,7 @@
      return *entries_for_testing;
    }
 -  return kFeatureEntries;
-+  return GetHeliumFeatureEntries();
++  return GetAlmotasafihFeatureEntries();
  }
  
  }  // namespace testing

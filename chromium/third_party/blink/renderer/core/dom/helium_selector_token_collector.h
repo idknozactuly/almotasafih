@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_DOM_HELIUM_SELECTOR_TOKEN_COLLECTOR_H_
-#define THIRD_PARTY_BLINK_RENDERER_CORE_DOM_HELIUM_SELECTOR_TOKEN_COLLECTOR_H_
+#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_DOM_ALMOTASAFIH_SELECTOR_TOKEN_COLLECTOR_H_
+#define THIRD_PARTY_BLINK_RENDERER_CORE_DOM_ALMOTASAFIH_SELECTOR_TOKEN_COLLECTOR_H_
 
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
@@ -24,8 +24,8 @@ class Element;
 class ScriptState;
 class SecurityOrigin;
 
-class CORE_EXPORT HeliumSelectorTokenCollector final
-    : public GarbageCollected<HeliumSelectorTokenCollector>,
+class CORE_EXPORT AlmotasafihSelectorTokenCollector final
+    : public GarbageCollected<AlmotasafihSelectorTokenCollector>,
       public Supplement<Document>,
       public ExecutionContextLifecycleObserver {
  public:
@@ -36,13 +36,13 @@ class CORE_EXPORT HeliumSelectorTokenCollector final
   static void DidInsertElement(Element&);
   static void InstallIfAllowed(ScriptState*, const SecurityOrigin*);
 
-  explicit HeliumSelectorTokenCollector(Document&);
+  explicit AlmotasafihSelectorTokenCollector(Document&);
 
   void Trace(Visitor*) const override;
   void ContextDestroyed() override;
 
  private:
-  static HeliumSelectorTokenCollector* ActiveFor(Element&);
+  static AlmotasafihSelectorTokenCollector* ActiveFor(Element&);
   static void Observe(const v8::FunctionCallbackInfo<v8::Value>&);
 
   void Start(ScriptState*, v8::Local<v8::Function>);
@@ -80,4 +80,4 @@ class CORE_EXPORT HeliumSelectorTokenCollector final
 
 }  // namespace blink
 
-#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_DOM_HELIUM_SELECTOR_TOKEN_COLLECTOR_H_
+#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_DOM_ALMOTASAFIH_SELECTOR_TOKEN_COLLECTOR_H_

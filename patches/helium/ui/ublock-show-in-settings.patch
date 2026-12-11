@@ -81,7 +81,7 @@
    "UNPACKED",
    "THIRD_PARTY",
    "INSTALLED_BY_DEFAULT",
-+  "HELIUM_COMPONENT",
++  "ALMOTASAFIH_COMPONENT",
    // "Unknown" includes crx's installed from chrome://extensions.
    "UNKNOWN"
  };
@@ -91,8 +91,8 @@
          <message name="IDS_EXTENSIONS_INSTALL_LOCATION_SHARED_MODULE" desc="The text explaining the the installation of the extension was because of extensions that depend on this shared module">
            Installed because of dependent extension(s).
          </message>
-+        <message name="IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM" desc="The text explaining the the installation location is a Helium component.">
-+          Helium component
++        <message name="IDS_EXTENSIONS_INSTALL_LOCATION_ALMOTASAFIH" desc="The text explaining the the installation location is a المتصفح component.">
++          المتصفح component
 +        </message>
  
          <!-- Extension blocklist state -->
@@ -105,8 +105,8 @@
    int location_text = -1;
 -  if (info.location == developer::Location::kUnknown) {
 +  if (Manifest::IsUBlockComponent(extension.id())) {
-+    location_text = IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM;
-+    info.location = developer::Location::kHeliumComponent;
++    location_text = IDS_EXTENSIONS_INSTALL_LOCATION_ALMOTASAFIH;
++    info.location = developer::Location::kAlmotasafihComponent;
 +  } else if (info.location == developer::Location::kUnknown) {
      location_text = IDS_EXTENSIONS_INSTALL_LOCATION_UNKNOWN;
    } else if (extension.location() ==
@@ -117,8 +117,8 @@
        {"itemSource", IDS_EXTENSIONS_ITEM_SOURCE},
        {"itemSourceInstalledByDefault",
         IDS_EXTENSIONS_ITEM_SOURCE_INSTALLED_BY_DEFAULT},
-+      {"itemSourceHeliumComponent",
-+       IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM},
++      {"itemSourceAlmotasafihComponent",
++       IDS_EXTENSIONS_INSTALL_LOCATION_ALMOTASAFIH},
        {"itemSourcePolicy", IDS_EXTENSIONS_ITEM_SOURCE_POLICY},
        {"itemSourceSideloaded", IDS_EXTENSIONS_ITEM_SOURCE_SIDELOADED},
        {"itemSourceUnpacked", IDS_EXTENSIONS_ITEM_SOURCE_UNPACKED},
@@ -128,7 +128,7 @@
    SIDELOADED = 'sideloaded',
    UNPACKED = 'unpacked',
    INSTALLED_BY_DEFAULT = 'installed-by-default',
-+  HELIUM_COMPONENT = 'helium-component',
++  ALMOTASAFIH_COMPONENT = 'almotasafih-component',
    UNKNOWN = 'unknown',
  }
  
@@ -136,8 +136,8 @@
        return SourceType.WEBSTORE;
      case chrome.developerPrivate.Location.INSTALLED_BY_DEFAULT:
        return SourceType.INSTALLED_BY_DEFAULT;
-+    case chrome.developerPrivate.Location.HELIUM_COMPONENT:
-+      return SourceType.HELIUM_COMPONENT;
++    case chrome.developerPrivate.Location.ALMOTASAFIH_COMPONENT:
++      return SourceType.ALMOTASAFIH_COMPONENT;
      default:
        assertNotReachedCase(item.location);
    }
@@ -145,8 +145,8 @@
        return loadTimeData.getString('itemSourceWebstore');
      case SourceType.INSTALLED_BY_DEFAULT:
        return loadTimeData.getString('itemSourceInstalledByDefault');
-+    case SourceType.HELIUM_COMPONENT:
-+      return loadTimeData.getString('itemSourceHeliumComponent');
++    case SourceType.ALMOTASAFIH_COMPONENT:
++      return loadTimeData.getString('itemSourceAlmotasafihComponent');
      case SourceType.UNKNOWN:
        // Nothing to return. Calling code should use
        // chrome.developerPrivate.ExtensionInfo's |locationText| instead.
@@ -156,7 +156,7 @@
          UNPACKED = 'UNPACKED',
          THIRD_PARTY = 'THIRD_PARTY',
          INSTALLED_BY_DEFAULT = 'INSTALLED_BY_DEFAULT',
-+        HELIUM_COMPONENT = 'HELIUM_COMPONENT',
++        ALMOTASAFIH_COMPONENT = 'ALMOTASAFIH_COMPONENT',
          UNKNOWN = 'UNKNOWN',
        }
  
@@ -167,7 +167,7 @@
    justify-content: center;
    width: 22px;
 +
-+  &.helium-component {
++  &.almotasafih-component {
 +    background: #3450D1;
 +    border-radius: 6px;
 +    width: 20px;
@@ -189,8 +189,8 @@
  
 +  protected computeSourceIndicatorExtraClass_(): string {
 +    switch (getItemSource(this.data)) {
-+      case SourceType.HELIUM_COMPONENT:
-+        return 'helium-component';
++      case SourceType.ALMOTASAFIH_COMPONENT:
++        return 'almotasafih-component';
 +      default:
 +        return '';
 +    }
@@ -203,7 +203,7 @@
                  'extensions-icons:input-old');
        case SourceType.UNPACKED:
          return 'extensions-icons:unpacked-custom';
-+      case SourceType.HELIUM_COMPONENT:
++      case SourceType.ALMOTASAFIH_COMPONENT:
 +        return 'cr:chrome-product';
        case SourceType.WEBSTORE:
        case SourceType.INSTALLED_BY_DEFAULT:

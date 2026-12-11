@@ -32,7 +32,7 @@
 +        "win/winsparkle_glue.h",
 +      ]
 +      deps += [
-+        "//components/helium_services",
++        "//components/almotasafih_services",
 +        "//third_party/winsparkle",
 +      ]
 +    }

@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,7 +6,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "third_party/blink/renderer/core/helium_noise/canvas_noising_helper.h"
+#include "third_party/blink/renderer/core/almotasafih_noise/canvas_noising_helper.h"
 
 #include <algorithm>
 #include <array>
@@ -23,7 +23,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
-#include "third_party/blink/renderer/core/helium_noise/helium_noise_hash.h"
+#include "third_party/blink/renderer/core/almotasafih_noise/almotasafih_noise_hash.h"
 #include "third_party/blink/renderer/core/html/canvas/image_data.h"
 #include "third_party/blink/renderer/platform/graphics/static_bitmap_image.h"
 #include "third_party/blink/renderer/platform/graphics/unaccelerated_static_bitmap_image.h"
@@ -61,19 +61,19 @@ constexpr RgbBytes kMinRgbInitialValue = {255u, 255u, 255u};
 constexpr RgbBytes kMaxRgbInitialValue = {0u, 0u, 0u};
 constexpr float kFloatChannelScale = 1.0f / 255.0f;
 
-int GetSignedNoiseValue(HeliumNoiseHash& token_hash, int max_abs_noise) {
+int GetSignedNoiseValue(AlmotasafihNoiseHash& token_hash, int max_abs_noise) {
   if (max_abs_noise <= 0) {
     return 0;
   }
   return token_hash.GetValueBelow(max_abs_noise * 2 + 1) - max_abs_noise;
 }
 
-int GetNonZeroSignedNoiseValue(HeliumNoiseHash& token_hash) {
+int GetNonZeroSignedNoiseValue(AlmotasafihNoiseHash& token_hash) {
   return token_hash.GetValueBelow(2) == 0 ? -1 : 1;
 }
 
-RgbNoise GetSmoothRgbNoiseVector(HeliumNoiseHash& content_hash,
-                                 HeliumNoiseHash& coordinate_hash) {
+RgbNoise GetSmoothRgbNoiseVector(AlmotasafihNoiseHash& content_hash,
+                                 AlmotasafihNoiseHash& coordinate_hash) {
   // Dense per-channel noise is visible on flat fills and slow gradients. For
   // those pixels, only change one RGB channel on a sparse coordinate-selected
   // subset.
@@ -87,8 +87,8 @@ RgbNoise GetSmoothRgbNoiseVector(HeliumNoiseHash& content_hash,
   return noise;
 }
 
-RgbNoise GetFullRgbNoiseVector(HeliumNoiseHash& content_hash,
-                               HeliumNoiseHash& coordinate_hash) {
+RgbNoise GetFullRgbNoiseVector(AlmotasafihNoiseHash& content_hash,
+                               AlmotasafihNoiseHash& coordinate_hash) {
   RgbNoise noise = {0, 0, 0};
   for (int& channel_noise : noise) {
     channel_noise =
@@ -98,8 +98,8 @@ RgbNoise GetFullRgbNoiseVector(HeliumNoiseHash& content_hash,
   return noise;
 }
 
-RgbNoise GetRgbNoiseVector(HeliumNoiseHash& content_hash,
-                           HeliumNoiseHash& coordinate_hash,
+RgbNoise GetRgbNoiseVector(AlmotasafihNoiseHash& content_hash,
+                           AlmotasafihNoiseHash& coordinate_hash,
                            bool smooth_neighborhood) {
   return smooth_neighborhood
              ? GetSmoothRgbNoiseVector(content_hash, coordinate_hash)
@@ -128,8 +128,8 @@ size_t CheckedPixelStorageSize(const int width,
   return size.ValueOrDie();
 }
 
-void HeliumNoisePixel(base::span<uint8_t, kChannelsPerPixel> pixel,
-                      HeliumNoiseHash& coordinate_hash,
+void AlmotasafihNoisePixel(base::span<uint8_t, kChannelsPerPixel> pixel,
+                      AlmotasafihNoiseHash& coordinate_hash,
                       const RgbNoise& rgb_noise) {
   for (size_t i = 0; i < kChannelsPerPixel; ++i) {
     int channel_value = pixel[i];
@@ -187,8 +187,8 @@ uint32_t QuantizedFloatPixelValue(
   return base::U32FromLittleEndian(base::span(quantized_pixel));
 }
 
-void HeliumNoiseFloatPixel(base::span<float, kChannelsPerPixel> pixel,
-                           HeliumNoiseHash& coordinate_hash,
+void AlmotasafihNoiseFloatPixel(base::span<float, kChannelsPerPixel> pixel,
+                           AlmotasafihNoiseHash& coordinate_hash,
                            const RgbNoise& rgb_noise) {
   for (size_t i = 0; i < kChannelsPerPixel; ++i) {
     float channel_value = pixel[i];
@@ -356,7 +356,7 @@ bool IsSmoothNeighborhood(const Neighborhood& neighborhood) {
   return true;
 }
 
-void UpdateHashWithPixelCoordinates(HeliumNoiseHash& hash, int x, int y) {
+void UpdateHashWithPixelCoordinates(AlmotasafihNoiseHash& hash, int x, int y) {
   const uint64_t packed_coordinate =
       (static_cast<uint64_t>(static_cast<uint32_t>(y)) << 32) |
       static_cast<uint32_t>(x);
@@ -373,7 +373,7 @@ void UpdateHashWithPixelCoordinates(HeliumNoiseHash& hash, int x, int y) {
 // pixels. A separate coordinate component keeps a copied calibration sample
 // from subtracting that stable component perfectly.
 template <typename NoisePixelAt>
-void HeliumNoisePixels(const HeliumNoiseHash& token_hash,
+void AlmotasafihNoisePixels(const AlmotasafihNoiseHash& token_hash,
                        const NoiseSource& source,
                        const gfx::Rect& rect,
                        NoisePixelAt noise_pixel_at) {
@@ -396,7 +396,7 @@ void HeliumNoisePixels(const HeliumNoiseHash& token_hash,
                                  column_at(noised_rect.x() - 1),
                                  column_at(noised_rect.x())};
     std::optional<Neighborhood> hashed_neighborhood;
-    HeliumNoiseHash neighborhood_hash = token_hash;
+    AlmotasafihNoiseHash neighborhood_hash = token_hash;
     bool smooth_neighborhood = false;
     for (int x = noised_rect.x(); x < noised_rect.right(); ++x) {
       neighborhood = {neighborhood[1], neighborhood[2], column_at(x + 1)};
@@ -429,8 +429,8 @@ void HeliumNoisePixels(const HeliumNoiseHash& token_hash,
         hashed_neighborhood = neighborhood;
       }
 
-      HeliumNoiseHash content_hash = neighborhood_hash;
-      HeliumNoiseHash coordinate_hash = token_hash;
+      AlmotasafihNoiseHash content_hash = neighborhood_hash;
+      AlmotasafihNoiseHash coordinate_hash = token_hash;
       UpdateHashWithPixelCoordinates(coordinate_hash, x, y);
       coordinate_hash.Update(source_pixel);
       RgbNoise rgb_noise =
@@ -444,7 +444,7 @@ void HeliumNoisePixels(const HeliumNoiseHash& token_hash,
 
 // Noises |pixels| of |color_type| in place. They cover |rect| on the canvas,
 // tightly packed with 4 channels per pixel.
-void HeliumNoisePixelBuffer(const HeliumNoiseHash& token_hash,
+void AlmotasafihNoisePixelBuffer(const AlmotasafihNoiseHash& token_hash,
                             const NoiseSource& source,
                             SkColorType color_type,
                             base::span<uint8_t> pixels,
@@ -455,10 +455,10 @@ void HeliumNoisePixelBuffer(const HeliumNoiseHash& token_hash,
       CHECK_EQ(pixels.size(),
                CheckedPixelStorageSize(rect.width(), rect.height(),
                                        sizeof(uint8_t)));
-      HeliumNoisePixels(token_hash, source, rect,
-                        [pixels](size_t index, HeliumNoiseHash& coordinate_hash,
+      AlmotasafihNoisePixels(token_hash, source, rect,
+                        [pixels](size_t index, AlmotasafihNoiseHash& coordinate_hash,
                                  const RgbNoise& rgb_noise) {
-                          HeliumNoisePixel(
+                          AlmotasafihNoisePixel(
                               GetPixel<kChannelsPerPixel>(pixels, index),
                               coordinate_hash, rgb_noise);
                         });
@@ -466,14 +466,14 @@ void HeliumNoisePixelBuffer(const HeliumNoiseHash& token_hash,
     case kRGBA_F16_SkColorType:
       CHECK_EQ(pixels.size(), CheckedPixelStorageSize(
                                   rect.width(), rect.height(), sizeof(SkHalf)));
-      HeliumNoisePixels(token_hash, source, rect,
-                        [pixels](size_t index, HeliumNoiseHash& coordinate_hash,
+      AlmotasafihNoisePixels(token_hash, source, rect,
+                        [pixels](size_t index, AlmotasafihNoiseHash& coordinate_hash,
                                  const RgbNoise& rgb_noise) {
                           auto half_pixel =
                               GetPixel<kHalfFloatPixelBytes>(pixels, index);
                           std::array<float, kChannelsPerPixel> pixel =
                               LoadHalfFloatPixel(half_pixel);
-                          HeliumNoiseFloatPixel(base::span(pixel),
+                          AlmotasafihNoiseFloatPixel(base::span(pixel),
                                                 coordinate_hash, rgb_noise);
                           StoreHalfFloatPixel(half_pixel, pixel);
                         });
@@ -481,14 +481,14 @@ void HeliumNoisePixelBuffer(const HeliumNoiseHash& token_hash,
     case kRGBA_F32_SkColorType:
       CHECK_EQ(pixels.size(), CheckedPixelStorageSize(
                                   rect.width(), rect.height(), sizeof(float)));
-      HeliumNoisePixels(token_hash, source, rect,
-                        [pixels](size_t index, HeliumNoiseHash& coordinate_hash,
+      AlmotasafihNoisePixels(token_hash, source, rect,
+                        [pixels](size_t index, AlmotasafihNoiseHash& coordinate_hash,
                                  const RgbNoise& rgb_noise) {
                           auto float_pixel =
                               GetPixel<kFloatPixelBytes>(pixels, index);
                           std::array<float, kChannelsPerPixel> pixel =
                               LoadFloatPixel(float_pixel);
-                          HeliumNoiseFloatPixel(base::span(pixel),
+                          AlmotasafihNoiseFloatPixel(base::span(pixel),
                                                 coordinate_hash, rgb_noise);
                           StoreFloatPixel(float_pixel, pixel);
                         });
@@ -499,19 +499,19 @@ void HeliumNoisePixelBuffer(const HeliumNoiseHash& token_hash,
   }
 }
 
-std::optional<HeliumNoiseHash> GetCanvasTokenHash(
+std::optional<AlmotasafihNoiseHash> GetCanvasTokenHash(
     ExecutionContext* execution_context) {
-  if (!base::FeatureList::IsEnabled(blink::features::kHeliumNoiseCanvas)) {
+  if (!base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoiseCanvas)) {
     return std::nullopt;
   }
 
-  if (!execution_context || !execution_context->GetHeliumNoiseTokens().contains(
-                                HeliumNoiseFeature::kCanvas)) {
+  if (!execution_context || !execution_context->GetAlmotasafihNoiseTokens().contains(
+                                AlmotasafihNoiseFeature::kCanvas)) {
     return std::nullopt;
   }
 
-  return HeliumNoiseHash(execution_context->GetHeliumNoiseTokens().at(
-      HeliumNoiseFeature::kCanvas));
+  return AlmotasafihNoiseHash(execution_context->GetAlmotasafihNoiseTokens().at(
+      AlmotasafihNoiseFeature::kCanvas));
 }
 
 bool IsSupportedNoisingColorType(SkColorType color_type) {
@@ -534,7 +534,7 @@ bool CanvasNoisingHelper::MaybeNoiseSnapshot(
     scoped_refptr<StaticBitmapImage>& snapshot) {
   CHECK(snapshot);
 
-  std::optional<HeliumNoiseHash> token_hash =
+  std::optional<AlmotasafihNoiseHash> token_hash =
       GetCanvasTokenHash(execution_context);
   if (!token_hash) {
     return false;
@@ -575,7 +575,7 @@ bool CanvasNoisingHelper::MaybeNoiseSnapshot(
   const NoiseSource source{
       canvas_rect, canvas_rect,
       QuantizePixels(pixmap_to_noise.colorType(), modify_pixels)};
-  HeliumNoisePixelBuffer(*token_hash, source, pixmap_to_noise.colorType(),
+  AlmotasafihNoisePixelBuffer(*token_hash, source, pixmap_to_noise.colorType(),
                          modify_pixels, canvas_rect);
 
   auto noised_image = bm.asImage();
@@ -594,7 +594,7 @@ bool CanvasNoisingHelper::MaybeNoiseImageData(
     int source_y) {
   CHECK(image_data);
 
-  std::optional<HeliumNoiseHash> token_hash =
+  std::optional<AlmotasafihNoiseHash> token_hash =
       GetCanvasTokenHash(execution_context);
   if (!token_hash) {
     return false;
@@ -658,7 +658,7 @@ bool CanvasNoisingHelper::MaybeNoiseImageData(
               QuantizePixels(color_type, pixels)};
   }
 
-  HeliumNoisePixelBuffer(*token_hash, source, color_type, pixels,
+  AlmotasafihNoisePixelBuffer(*token_hash, source, color_type, pixels,
                          image_data_rect);
   return true;
 }

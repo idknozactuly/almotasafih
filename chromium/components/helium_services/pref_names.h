@@ -1,50 +1,50 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef COMPONENTS_HELIUM_SERVICES_PREF_NAMES_H_
-#define COMPONENTS_HELIUM_SERVICES_PREF_NAMES_H_
+#ifndef COMPONENTS_ALMOTASAFIH_SERVICES_PREF_NAMES_H_
+#define COMPONENTS_ALMOTASAFIH_SERVICES_PREF_NAMES_H_
 
 namespace prefs {
 
-inline constexpr char kHeliumSchemaVersion[] =
-    "helium.services.schema_version";
+inline constexpr char kAlmotasafihSchemaVersion[] =
+    "almotasafih.services.schema_version";
 
-inline constexpr char kHeliumDisableSchemaAlerts[] =
-    "helium.services.disable_schema_alerts";
+inline constexpr char kAlmotasafihDisableSchemaAlerts[] =
+    "almotasafih.services.disable_schema_alerts";
 
-inline constexpr char kHeliumPrefPrefix[] = "helium.";
+inline constexpr char kAlmotasafihPrefPrefix[] = "almotasafih.";
 
-inline constexpr char kHeliumServicesEnabled[] =
-    "helium.services.enabled";
+inline constexpr char kAlmotasafihServicesEnabled[] =
+    "almotasafih.services.enabled";
 
-inline constexpr char kHeliumServicesOrigin[] =
-    "helium.services.origin_override";
+inline constexpr char kAlmotasafihServicesOrigin[] =
+    "almotasafih.services.origin_override";
 
-inline constexpr char kHeliumServicesConsented[] =
-    "helium.services.user_consented";
+inline constexpr char kAlmotasafihServicesConsented[] =
+    "almotasafih.services.user_consented";
 
-inline constexpr char kHeliumDidOnboarding[] =
-    "helium.completed_onboarding";
+inline constexpr char kAlmotasafihDidOnboarding[] =
+    "almotasafih.completed_onboarding";
 
-inline constexpr char kHeliumExtProxyEnabled[] =
-    "helium.services.ext_proxy";
+inline constexpr char kAlmotasafihExtProxyEnabled[] =
+    "almotasafih.services.ext_proxy";
 
-inline constexpr char kHeliumBangsEnabled[] =
-    "helium.services.bangs";
+inline constexpr char kAlmotasafihBangsEnabled[] =
+    "almotasafih.services.bangs";
 
-inline constexpr char kHeliumUpdateFetchingEnabled[] =
-    "helium.services.browser_updates";
+inline constexpr char kAlmotasafihUpdateFetchingEnabled[] =
+    "almotasafih.services.browser_updates";
 
-inline constexpr char kHeliumSpellcheckEnabled[] =
-    "helium.services.spellcheck_files";
+inline constexpr char kAlmotasafihSpellcheckEnabled[] =
+    "almotasafih.services.spellcheck_files";
 
-inline constexpr char kHeliumUBlockAssetsEnabled[] =
-    "helium.services.ublock_assets";
+inline constexpr char kAlmotasafihUBlockAssetsEnabled[] =
+    "almotasafih.services.ublock_assets";
 
-inline constexpr char kHeliumWebPushEnabled[] = "helium.services.web_push";
+inline constexpr char kAlmotasafihWebPushEnabled[] = "almotasafih.services.web_push";
 
-inline constexpr char kHeliumPushServer[] = "helium.services.push_server";
+inline constexpr char kAlmotasafihPushServer[] = "almotasafih.services.push_server";
 }  // namespace prefs
 
-#endif  // COMPONENTS_HELIUM_SERVICES_PREF_NAMES_H_
+#endif  // COMPONENTS_ALMOTASAFIH_SERVICES_PREF_NAMES_H_

@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # Use of this source code is governed by the terms of the GPL-3.0 license in LICENSE.
 """Run Windows clang-cl commands with the matching Linux Clang on NativeLink."""
 
@@ -58,7 +58,7 @@ def main():
     with tempfile.TemporaryDirectory() as temporary:
         overlay = Path(temporary) / 'windows-headers.json'
         overlay.write_text(json.dumps(header_overlay(
-            source_tree / 'third_party/helium_win_headers')))
+            source_tree / 'third_party/almotasafih_win_headers')))
         with subprocess.Popen(
                 compiler_command(sys.argv[1:], source_tree, overlay),
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

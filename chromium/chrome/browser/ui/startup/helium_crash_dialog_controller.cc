@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/startup/helium_crash_dialog_controller.h"
+#include "chrome/browser/ui/startup/almotasafih_crash_dialog_controller.h"
 
 #include <memory>
 #include <set>
@@ -14,7 +14,7 @@
 #include "base/i18n/message_formatter.h"
 #include "base/no_destructor.h"
 #include "chrome/app/vector_icons/vector_icons.h"
-#include "chrome/browser/crash_upload_list/helium_crash_reporting.h"
+#include "chrome/browser/crash_upload_list/almotasafih_crash_reporting.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/dialogs/browser_dialogs.h"
@@ -37,19 +37,19 @@ std::set<std::string>& ReservedReportIds() {
   return *reports;
 }
 
-class HeliumCrashDialogDelegate : public ui::DialogModelDelegate {
+class AlmotasafihCrashDialogDelegate : public ui::DialogModelDelegate {
  public:
-  explicit HeliumCrashDialogDelegate(std::vector<std::string> report_ids)
+  explicit AlmotasafihCrashDialogDelegate(std::vector<std::string> report_ids)
       : report_ids_(std::move(report_ids)) {}
 
-  HeliumCrashDialogDelegate(const HeliumCrashDialogDelegate&) = delete;
-  HeliumCrashDialogDelegate& operator=(const HeliumCrashDialogDelegate&) =
+  AlmotasafihCrashDialogDelegate(const AlmotasafihCrashDialogDelegate&) = delete;
+  AlmotasafihCrashDialogDelegate& operator=(const AlmotasafihCrashDialogDelegate&) =
       delete;
-  ~HeliumCrashDialogDelegate() override = default;
+  ~AlmotasafihCrashDialogDelegate() override = default;
 
   void OnDontAskAgain(const ui::Event&) {
     Resolve(/*upload=*/false);
-    helium::SetCrashReportingMode(helium::CrashReportingMode::kDisabled);
+    almotasafih::SetCrashReportingMode(almotasafih::CrashReportingMode::kDisabled);
     dialog_model()->host()->Close();
   }
 
@@ -64,7 +64,7 @@ class HeliumCrashDialogDelegate : public ui::DialogModelDelegate {
     }
     resolved_ = true;
 
-    const bool can_upload = upload && !helium::UploadsDisabledByPolicy();
+    const bool can_upload = upload && !almotasafih::UploadsDisabledByPolicy();
     for (const std::string& report_id : report_ids_) {
       ReservedReportIds().erase(report_id);
       if (can_upload) {
@@ -89,58 +89,58 @@ std::unique_ptr<ui::DialogModel> BuildCrashDialog(
     std::vector<std::string> report_ids) {
   const size_t report_count = report_ids.size();
   auto delegate =
-      std::make_unique<HeliumCrashDialogDelegate>(std::move(report_ids));
-  HeliumCrashDialogDelegate* delegate_ptr = delegate.get();
+      std::make_unique<AlmotasafihCrashDialogDelegate>(std::move(report_ids));
+  AlmotasafihCrashDialogDelegate* delegate_ptr = delegate.get();
 
   return ui::DialogModel::Builder(std::move(delegate))
-      .SetTitle(FormatPluralString(IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE,
+      .SetTitle(FormatPluralString(IDS_ALMOTASAFIH_CRASH_REPORTING_DIALOG_TITLE,
                                    report_count))
       .SetIcon(ui::ImageModel::FromVectorIcon(
           kSadTabIcon, ui::kColorIcon, kCrashDialogIconSize))
       .AddParagraph(ui::DialogModelLabel(
-          IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION))
+          IDS_ALMOTASAFIH_CRASH_REPORTING_DIALOG_DESCRIPTION))
       .AddParagraph(ui::DialogModelLabel(
-          IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY))
+          IDS_ALMOTASAFIH_CRASH_REPORTING_DIALOG_PRIVACY))
       .AddParagraph(ui::DialogModelLabel(
-          IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL))
+          IDS_ALMOTASAFIH_CRASH_REPORTING_DIALOG_OPTIONAL))
       .AddExtraButton(
-          base::BindRepeating(&HeliumCrashDialogDelegate::OnDontAskAgain,
+          base::BindRepeating(&AlmotasafihCrashDialogDelegate::OnDontAskAgain,
                               base::Unretained(delegate_ptr)),
           ui::DialogModel::Button::Params().SetLabel(
               l10n_util::GetStringUTF16(
                   IDS_TAB_GROUP_DELETION_DIALOG_DONT_ASK)))
       .AddCancelButton(
-          base::BindOnce(&HeliumCrashDialogDelegate::OnDismissed,
+          base::BindOnce(&AlmotasafihCrashDialogDelegate::OnDismissed,
                          base::Unretained(delegate_ptr)),
           ui::DialogModel::Button::Params().SetLabel(
               l10n_util::GetStringUTF16(IDS_NO_THANKS)))
-      .AddOkButton(base::BindOnce(&HeliumCrashDialogDelegate::OnAccepted,
+      .AddOkButton(base::BindOnce(&AlmotasafihCrashDialogDelegate::OnAccepted,
                                   base::Unretained(delegate_ptr)),
                    ui::DialogModel::Button::Params().SetLabel(
                        FormatPluralString(
-                           IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT,
+                           IDS_ALMOTASAFIH_CRASH_REPORTING_DIALOG_SEND_REPORT,
                            report_count)))
       .OverrideDefaultButton(ui::mojom::DialogButton::kNone)
       .OverrideShowCloseButton(/*show_close_button=*/true)
       .SetCloseActionCallback(
-          base::BindOnce(&HeliumCrashDialogDelegate::OnDismissed,
+          base::BindOnce(&AlmotasafihCrashDialogDelegate::OnDismissed,
                          base::Unretained(delegate_ptr)))
       .SetDialogDestroyingCallback(
-          base::BindOnce(&HeliumCrashDialogDelegate::OnDismissed,
+          base::BindOnce(&AlmotasafihCrashDialogDelegate::OnDismissed,
                          base::Unretained(delegate_ptr)))
       .Build();
 }
 
 }  // namespace
 
-void MaybeShowHeliumCrashDialog(BrowserWindowInterface* browser) {
+void MaybeShowAlmotasafihCrashDialog(BrowserWindowInterface* browser) {
   if (!browser || browser->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
       !browser->GetProfile()->IsRegularProfile()) {
     return;
   }
 
-  if (helium::UploadsDisabledByPolicy() ||
-      helium::GetCrashReportingMode() != helium::CrashReportingMode::kAsk) {
+  if (almotasafih::UploadsDisabledByPolicy() ||
+      almotasafih::GetCrashReportingMode() != almotasafih::CrashReportingMode::kAsk) {
     return;
   }
 

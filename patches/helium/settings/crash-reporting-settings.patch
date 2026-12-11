@@ -1,52 +1,52 @@
 --- a/chrome/app/settings_strings.grdp
 +++ b/chrome/app/settings_strings.grdp
 @@ -1679,6 +1679,21 @@
-     <message name="IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION" desc="Description of the controls available on the Helium services settings page">
-       Manage what Helium services are allowed in your browser
+     <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_DESCRIPTION" desc="Description of the controls available on the المتصفح services settings page">
+       Manage what المتصفح services are allowed in your browser
      </message>
-+    <message name="IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE" desc="Title of the setting that controls crash reporting">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_TITLE" desc="Title of the setting that controls crash reporting">
 +      Crash reporting
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION" desc="Description of the setting that controls crash reporting">
-+      Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.
++    <message name="IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_DESCRIPTION" desc="Description of the setting that controls crash reporting">
++      Choose whether المتصفح can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED" desc="Crash reporting option that disables prompts and submissions">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_DISABLED" desc="Crash reporting option that disables prompts and submissions">
 +      Disabled
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK" desc="Crash reporting option that prompts after a crash">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_ASK" desc="Crash reporting option that prompts after a crash">
 +      Ask after a crash
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC" desc="Crash reporting option that automatically submits reports">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_AUTOMATIC" desc="Crash reporting option that automatically submits reports">
 +      Send automatically
 +    </message>
-     <message name="IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE" desc="Title of the alert shown when Helium services have a change in behavior">
-       Updates to Helium services:
+     <message name="IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_TITLE" desc="Title of the alert shown when المتصفح services have a change in behavior">
+       Updates to المتصفح services:
      </message>
 --- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 +++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 @@ -2661,6 +2661,15 @@ void AddPrivacyStrings(content::WebUIDat
        {"securityPageDescription", IDS_SETTINGS_SECURITY_DESCRIPTION},
-       {"heliumServicesTitle", IDS_SETTINGS_HELIUM_SERVICES},
-       {"heliumServicesDescription", IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION},
-+      {"heliumCrashReportingTitle",
-+       IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE},
-+      {"heliumCrashReportingDescription",
-+       IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION},
-+      {"heliumCrashReportingDisabled",
-+       IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED},
-+      {"heliumCrashReportingAsk", IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK},
-+      {"heliumCrashReportingAutomatic",
-+       IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC},
-       {"heliumServicesSetupPendingText", IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT},
-       {"heliumServicesSetupPendingButton", IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON},
-       {"heliumServicesToggle", IDS_SETTINGS_HELIUM_SERVICES_TOGGLE},
+       {"almotasafihServicesTitle", IDS_SETTINGS_ALMOTASAFIH_SERVICES},
+       {"almotasafihServicesDescription", IDS_SETTINGS_ALMOTASAFIH_SERVICES_DESCRIPTION},
++      {"almotasafihCrashReportingTitle",
++       IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_TITLE},
++      {"almotasafihCrashReportingDescription",
++       IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_DESCRIPTION},
++      {"almotasafihCrashReportingDisabled",
++       IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_DISABLED},
++      {"almotasafihCrashReportingAsk", IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_ASK},
++      {"almotasafihCrashReportingAutomatic",
++       IDS_SETTINGS_ALMOTASAFIH_CRASH_REPORTING_AUTOMATIC},
+       {"almotasafihServicesSetupPendingText", IDS_SETTINGS_ALMOTASAFIH_SERVICES_SETUP_PENDING_TEXT},
+       {"almotasafihServicesSetupPendingButton", IDS_SETTINGS_ALMOTASAFIH_SERVICES_SETUP_PENDING_BUTTON},
+       {"almotasafihServicesToggle", IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE},
 --- a/chrome/browser/ui/webui/settings/settings_ui.cc
 +++ b/chrome/browser/ui/webui/settings/settings_ui.cc
 @@ -74,6 +74,7 @@
  #include "chrome/browser/ui/webui/settings/font_handler.h"
  #include "chrome/browser/ui/webui/settings/glic_handler.h"
  #include "chrome/browser/ui/webui/settings/hats_handler.h"
-+#include "chrome/browser/ui/webui/settings/helium_crash_reporting_handler.h"
++#include "chrome/browser/ui/webui/settings/almotasafih_crash_reporting_handler.h"
  #include "chrome/browser/ui/webui/settings/import_data_handler.h"
  #include "chrome/browser/ui/webui/settings/metrics_reporting_handler.h"
  #include "chrome/browser/ui/webui/settings/omnibox_everywhere_settings_handler.h"
@@ -54,7 +54,7 @@
  
    AddSettingsPageUIHandler(
        std::make_unique<MediaDevicesSelectionHandler>(profile));
-+  AddSettingsPageUIHandler(std::make_unique<HeliumCrashReportingHandler>());
++  AddSettingsPageUIHandler(std::make_unique<AlmotasafihCrashReportingHandler>());
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && !BUILDFLAG(IS_CHROMEOS)
    AddSettingsPageUIHandler(std::make_unique<MetricsReportingHandler>());
  #endif
@@ -64,7 +64,7 @@
      "font_handler.h",
      "glic_handler.h",
      "hats_handler.h",
-+    "helium_crash_reporting_handler.h",
++    "almotasafih_crash_reporting_handler.h",
      "import_data_handler.h",
      "languages_handler.h",
      "metrics_reporting_handler.h",
@@ -72,7 +72,7 @@
      "font_handler.cc",
      "glic_handler.cc",
      "hats_handler.cc",
-+    "helium_crash_reporting_handler.cc",
++    "almotasafih_crash_reporting_handler.cc",
      "import_data_handler.cc",
      "languages_handler.cc",
      "metrics_reporting_handler.cc",
@@ -90,7 +90,7 @@
        value: false,
      },
      {
-+      key: 'synthetic.settings.helium.crash_reporting_mode',
++      key: 'synthetic.settings.almotasafih.crash_reporting_mode',
 +      type: chrome.settingsPrivate.PrefType.NUMBER,
 +      value: 0,
 +    },

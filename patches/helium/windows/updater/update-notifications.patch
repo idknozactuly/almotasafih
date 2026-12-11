@@ -31,7 +31,7 @@
  
 +#if BUILDFLAG(ENABLE_WINSPARKLE)
 +
-+// Duplicated helium::HasPendingUpdateSwap() here rather than shared to
++// Duplicated almotasafih::HasPendingUpdateSwap() here rather than shared to
 +// avoid an upgrade_detector -> //chrome/browser circular dependency.
 +bool HasPendingUpdateSwap() {
 +  base::FilePath dir;

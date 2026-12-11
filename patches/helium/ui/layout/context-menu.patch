@@ -2,7 +2,7 @@
 +++ b/chrome/app/chrome_command_ids.h
 @@ -111,15 +111,12 @@
  
- // Helium commands
+ // المتصفح commands
  #define IDC_COPY_OR_INSPECT_SHORTCUT    34080
 -
 -#if BUILDFLAG(IS_CHROMEOS)
@@ -28,7 +28,7 @@
          Use the split view menu to switch between side by side and stacked layouts.
        </message>
  
-+      <!-- Helium Browser Layout Strings -->
++      <!-- المتصفح Browser Layout Strings -->
 +      <if expr="use_titlecase">
 +        <then>
 +          <message name="IDS_BROWSER_LAYOUT_MENU" desc="In Title Case: The submenu for browser layout options.">
@@ -71,7 +71,7 @@
 +          </message>
 +        </else>
 +      </if>
-+      <!-- /Helium Browser Layout Strings -->
++      <!-- /المتصفح Browser Layout Strings -->
 +
        <!-- Vertical Tab Strings -->
        <message name="IDS_SWITCH_TO_VERTICAL_TAB" desc="The button in context menu that switches to vertical tab view.">
@@ -82,7 +82,7 @@
  #include "chrome/browser/devtools/devtools_toggle_action.h"
  #include "chrome/browser/task_manager/task_manager_metrics_recorder.h"
  #include "chrome/browser/ui/chrome_pages.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/tabs/tab_enums.h"
  #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
  #include "chrome/browser/ui/tabs/tab_strip_user_gesture_details.h"
@@ -90,7 +90,7 @@
  void ToggleVerticalTabs(BrowserWindowInterface* browser);
  void ToggleVerticalTabsExpandOnHover(BrowserWindowInterface* browser);
  void ToggleCollapseVerticalTabs(BrowserWindowInterface* browser);
-+void SetBrowserLayout(BrowserWindowInterface* browser, HeliumLayoutType layout);
++void SetBrowserLayout(BrowserWindowInterface* browser, AlmotasafihLayoutType layout);
 +void ToggleVerticalTabStripRightAligned(BrowserWindowInterface* browser);
  bool CanCloseFind(BrowserWindowInterface* browser);
  void CloseFind(BrowserWindowInterface* browser);
@@ -101,7 +101,7 @@
  #include "chrome/browser/ui/find_bar/find_bar.h"
  #include "chrome/browser/ui/find_bar/find_bar_controller.h"
  #include "chrome/browser/ui/focus/browser_focus_controller.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/intent_picker_tab_helper.h"
  #include "chrome/browser/ui/lens/lens_search_controller.h"
  #include "chrome/browser/ui/location_bar/location_bar.h"
@@ -109,8 +109,8 @@
    controller->RequestCollapse(collapse);
  }
  
-+void SetBrowserLayout(BrowserWindowInterface* browser, HeliumLayoutType layout) {
-+  auto* controller = HeliumLayoutStateController::From(browser);
++void SetBrowserLayout(BrowserWindowInterface* browser, AlmotasafihLayoutType layout) {
++  auto* controller = AlmotasafihLayoutStateController::From(browser);
 +  if (controller) {
 +    controller->SetBrowserLayout(layout);
 +  }
@@ -133,16 +133,16 @@
        PromptToNameWindow(browser_);
        break;
 +    case IDC_BROWSER_LAYOUT_CLASSIC:
-+      SetBrowserLayout(browser_, HeliumLayoutType::kClassic);
++      SetBrowserLayout(browser_, AlmotasafihLayoutType::kClassic);
 +      break;
 +    case IDC_BROWSER_LAYOUT_DYNAMIC:
-+      SetBrowserLayout(browser_, HeliumLayoutType::kDynamic);
++      SetBrowserLayout(browser_, AlmotasafihLayoutType::kDynamic);
 +      break;
 +    case IDC_BROWSER_LAYOUT_COMPACT:
-+      SetBrowserLayout(browser_, HeliumLayoutType::kCompact);
++      SetBrowserLayout(browser_, AlmotasafihLayoutType::kCompact);
 +      break;
 +    case IDC_BROWSER_LAYOUT_VERTICAL:
-+      SetBrowserLayout(browser_, HeliumLayoutType::kVertical);
++      SetBrowserLayout(browser_, AlmotasafihLayoutType::kVertical);
 +      break;
 +    case IDC_BROWSER_LAYOUT_VERTICAL_RIGHT:
 +      ToggleVerticalTabStripRightAligned(browser_);
@@ -154,7 +154,7 @@
    command_updater_->UpdateCommandEnabled(IDC_BROWSE_SKILLS, true);
    command_updater_->UpdateCommandEnabled(IDC_CONTEXTUAL_TASKS_MENU, true);
  
-+  // Helium layout menu
++  // المتصفح layout menu
 +  command_updater_->UpdateCommandEnabled(IDC_BROWSER_LAYOUT_MENU, true);
 +  command_updater_->UpdateCommandEnabled(IDC_BROWSER_LAYOUT_CLASSIC, true);
 +  command_updater_->UpdateCommandEnabled(IDC_BROWSER_LAYOUT_DYNAMIC, true);
@@ -193,7 +193,7 @@
  #include "chrome/browser/ui/browser_element_identifiers.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/immersive/immersive_mode_controller.h"
  #include "chrome/browser/ui/tabs/features.h"
 -#include "chrome/browser/ui/tabs/vertical_tab_strip_state_controller.h"
@@ -231,7 +231,7 @@
 +        IDC_BROWSER_LAYOUT_COMPACT, IDS_BROWSER_LAYOUT_COMPACT);
 +    browser_layout_menu_contents_->AddCheckItemWithStringId(
 +        IDC_BROWSER_LAYOUT_VERTICAL, IDS_BROWSER_LAYOUT_VERTICAL);
-+    auto* layout_controller = HeliumLayoutStateController::From(browser());
++    auto* layout_controller = AlmotasafihLayoutStateController::From(browser());
 +    if (layout_controller && layout_controller->IsVerticalLayout()) {
 +      browser_layout_menu_contents_->AddSeparator(ui::NORMAL_SEPARATOR);
 +      browser_layout_menu_contents_->AddCheckItemWithStringId(
@@ -322,7 +322,7 @@
  #include "chrome/browser/ui/browser_window.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/tabs/features.h"
  #include "chrome/browser/ui/tabs/tab_strip_prefs.h"
  #include "chrome/browser/ui/tabs/vertical_tab_strip_metrics.h"
@@ -335,18 +335,18 @@
 +      command_id == IDC_BROWSER_LAYOUT_DYNAMIC ||
 +      command_id == IDC_BROWSER_LAYOUT_COMPACT ||
 +      command_id == IDC_BROWSER_LAYOUT_VERTICAL) {
-+    auto* layout_controller = HeliumLayoutStateController::From(browser_);
++    auto* layout_controller = AlmotasafihLayoutStateController::From(browser_);
 +    if (layout_controller) {
 +      auto current_layout = layout_controller->GetBrowserLayout();
 +      switch (command_id) {
 +        case IDC_BROWSER_LAYOUT_CLASSIC:
-+          return current_layout == HeliumLayoutType::kClassic;
++          return current_layout == AlmotasafihLayoutType::kClassic;
 +        case IDC_BROWSER_LAYOUT_DYNAMIC:
-+          return current_layout == HeliumLayoutType::kDynamic;
++          return current_layout == AlmotasafihLayoutType::kDynamic;
 +        case IDC_BROWSER_LAYOUT_COMPACT:
-+          return current_layout == HeliumLayoutType::kCompact;
++          return current_layout == AlmotasafihLayoutType::kCompact;
 +        case IDC_BROWSER_LAYOUT_VERTICAL:
-+          return current_layout == HeliumLayoutType::kVertical;
++          return current_layout == AlmotasafihLayoutType::kVertical;
 +      }
 +    }
 +  }
@@ -367,9 +367,9 @@
    }
 +
 +  if (command_id == IDC_BROWSER_LAYOUT_VERTICAL_RIGHT) {
-+    auto* layout_controller = HeliumLayoutStateController::From(browser_);
++    auto* layout_controller = AlmotasafihLayoutStateController::From(browser_);
 +    return layout_controller &&
-+           layout_controller->GetBrowserLayout() == HeliumLayoutType::kVertical;
++           layout_controller->GetBrowserLayout() == AlmotasafihLayoutType::kVertical;
 +  }
 +
    return true;
@@ -381,7 +381,7 @@
      "//chrome/browser/ui:browser_window_header",
      "//chrome/browser/ui:ui_features",
      "//chrome/browser/ui/browser_window",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//chrome/browser/ui/tabs",
      "//chrome/browser/ui/tabs:features",
      "//chrome/browser/ui/tabs:tab_strip",
@@ -389,7 +389,7 @@
      "//chrome/browser/ui:browser_window_header",
      "//chrome/browser/ui:ui_features",
      "//chrome/browser/ui/browser_window",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//chrome/browser/ui/immersive:immersive_mode_controller",
      "//chrome/browser/ui/tabs",
      "//chrome/browser/ui/tabs:features",

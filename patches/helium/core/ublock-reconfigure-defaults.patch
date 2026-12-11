@@ -4,7 +4,7 @@
  #include "extensions/common/extension_id.h"
  #include "extensions/common/hashed_extension_id.h"
  #include "extensions/common/mojom/manifest.mojom-shared.h"
-+#include "components/helium_services/extension_ids.h"
++#include "components/almotasafih_services/extension_ids.h"
  
  namespace extensions {
  struct InstallWarning;
@@ -13,11 +13,11 @@
    }
  
 +  static inline bool IsUBlockComponent(std::string_view extension_id) {
-+    return extension_id == helium::kUBlockOriginComponentId;
++    return extension_id == almotasafih::kUBlockOriginComponentId;
 +  }
 +
 +  static inline bool IsUblockComponentHashed(const HashedExtensionId& id) {
-+    return id.value() == helium::kUblockOriginComponentIdHashed;
++    return id.value() == almotasafih::kUblockOriginComponentIdHashed;
 +  }
 +
    static inline bool IsValidLocation(mojom::ManifestLocation location) {
@@ -166,7 +166,7 @@
  #include "build/build_config.h"
  #include "components/content_settings/core/common/content_settings.h"
  #include "components/crx_file/id_util.h"
-+#include "components/helium_services/extension_ids.h"
++#include "components/almotasafih_services/extension_ids.h"
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/pref_service.h"
  #include "components/supervised_user/core/common/buildflags.h"
@@ -183,7 +183,7 @@
 +  }
 +
 +  if (!value.has_value()
-+      && extension_id == helium::kUBlockOriginComponentId
++      && extension_id == almotasafih::kUBlockOriginComponentId
 +      && pref_key == kPrefIncognitoEnabled) {
 +    value = true;
    }
@@ -206,7 +206,7 @@
      user_prefs::PrefRegistrySyncable* registry) {
    registry->RegisterDictionaryPref(pref_names::kExtensions);
    registry->RegisterListPref(pref_names::kPinnedExtensions,
-+                             base::ListValue().Append(helium::kUBlockOriginComponentId),
++                             base::ListValue().Append(almotasafih::kUBlockOriginComponentId),
                               user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
    registry->RegisterListPref(pref_names::kDeletedComponentExtensions);
    registry->RegisterDictionaryPref(kExtensionsBlocklistUpdate);

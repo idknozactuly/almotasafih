@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_TABS_HELIUM_PINS_LIST_H_
-#define CHROME_BROWSER_UI_TABS_HELIUM_PINS_LIST_H_
+#ifndef CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_LIST_H_
+#define CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_LIST_H_
 
 #include <stddef.h>
 
@@ -15,7 +15,7 @@
 #include "components/split_tabs/split_tab_visual_data.h"
 #include "url/gurl.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 // An entry of the pin list.
 struct Pin {
@@ -74,6 +74,6 @@ class PinList {
   std::set<std::string> migrated_ids_;
 };
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins
 
-#endif  // CHROME_BROWSER_UI_TABS_HELIUM_PINS_LIST_H_
+#endif  // CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_LIST_H_

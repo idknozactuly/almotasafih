@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_tab_controller.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_tab_controller.h"
 
 #include <utility>
 
@@ -12,8 +12,8 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
-#include "chrome/browser/ui/tabs/helium_pins_service.h"
-#include "chrome/browser/ui/tabs/helium_pins_util.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_service.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
 #include "chrome/browser/ui/tabs/pinned_tab_service_factory.h"
 #include "components/sessions/content/session_tab_helper.h"
 #include "components/sessions/core/session_id.h"
@@ -26,14 +26,14 @@
 #include "content/public/common/referrer.h"
 #include "ui/base/page_transition_types.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
 // Session extra data keys.
-constexpr char kPinIdKey[] = "helium.pinned_tab_id";
-constexpr char kPinnedUrlKey[] = "helium.pinned_tab_url";
-constexpr char kReturnKey[] = "helium.pinned_tab_return";
+constexpr char kPinIdKey[] = "almotasafih.pinned_tab_id";
+constexpr char kPinnedUrlKey[] = "almotasafih.pinned_tab_url";
+constexpr char kReturnKey[] = "almotasafih.pinned_tab_return";
 
 std::string FindValue(const std::map<std::string, std::string>& extra_data,
                       const char* key) {
@@ -67,9 +67,9 @@ WEB_CONTENTS_USER_DATA_KEY_IMPL(RestoredPinState);
 
 }  // namespace
 
-DEFINE_USER_DATA(HeliumPinsTabController);
+DEFINE_USER_DATA(AlmotasafihPinsTabController);
 
-HeliumPinsTabController::HeliumPinsTabController(tabs::TabInterface& tab)
+AlmotasafihPinsTabController::AlmotasafihPinsTabController(tabs::TabInterface& tab)
     : tab_(tab),
       scoped_unowned_user_data_(tab.GetUnownedUserDataHost(), *this) {
   content::WebContents* const contents = tab.GetContents();
@@ -83,24 +83,24 @@ HeliumPinsTabController::HeliumPinsTabController(tabs::TabInterface& tab)
   }
 
   tab_subscriptions_.push_back(tab.RegisterDidActivate(base::BindRepeating(
-      &HeliumPinsTabController::OnDidActivate, base::Unretained(this))));
+      &AlmotasafihPinsTabController::OnDidActivate, base::Unretained(this))));
   tab_subscriptions_.push_back(tab.RegisterDidInsert(base::BindRepeating(
-      &HeliumPinsTabController::OnDidInsert, base::Unretained(this))));
+      &AlmotasafihPinsTabController::OnDidInsert, base::Unretained(this))));
   tab_subscriptions_.push_back(tab.RegisterPinnedStateChanged(
-      base::BindRepeating(&HeliumPinsTabController::OnPinnedStateChanged,
+      base::BindRepeating(&AlmotasafihPinsTabController::OnPinnedStateChanged,
                           base::Unretained(this))));
 }
 
-HeliumPinsTabController::~HeliumPinsTabController() = default;
+AlmotasafihPinsTabController::~AlmotasafihPinsTabController() = default;
 
 // static
-HeliumPinsTabController* HeliumPinsTabController::From(
+AlmotasafihPinsTabController* AlmotasafihPinsTabController::From(
     tabs::TabInterface* tab) {
   return tab ? Get(tab->GetUnownedUserDataHost()) : nullptr;
 }
 
 // static
-void HeliumPinsTabController::StashRestoredState(
+void AlmotasafihPinsTabController::StashRestoredState(
     content::WebContents* contents,
     const std::map<std::string, std::string>& extra_data) {
   if (!FindValue(extra_data, kPinIdKey).empty()) {
@@ -109,9 +109,9 @@ void HeliumPinsTabController::StashRestoredState(
 }
 
 // static
-std::map<std::string, std::string> HeliumPinsTabController::GetSessionExtraData(
+std::map<std::string, std::string> AlmotasafihPinsTabController::GetSessionExtraData(
     content::WebContents* contents) {
-  HeliumPinsTabController* const controller =
+  AlmotasafihPinsTabController* const controller =
       From(tabs::TabInterface::MaybeGetFromContents(contents));
   if (!controller || !controller->IsLinkedPin()) {
     return {};
@@ -120,22 +120,22 @@ std::map<std::string, std::string> HeliumPinsTabController::GetSessionExtraData(
   return controller->GetExtraData();
 }
 
-bool HeliumPinsTabController::IsLinkedPin() const {
+bool AlmotasafihPinsTabController::IsLinkedPin() const {
   return !pin_id_.empty() && tab_->IsPinned();
 }
 
-void HeliumPinsTabController::SetPin(const std::string& id, const GURL& url) {
+void AlmotasafihPinsTabController::SetPin(const std::string& id, const GURL& url) {
   pin_id_ = id;
   pinned_url_ = url;
   PersistSessionData();
 }
 
-void HeliumPinsTabController::SetPinnedUrl(const GURL& url) {
+void AlmotasafihPinsTabController::SetPinnedUrl(const GURL& url) {
   pinned_url_ = url;
   PersistSessionData();
 }
 
-void HeliumPinsTabController::SetReturnOnActivation(bool return_on_activation) {
+void AlmotasafihPinsTabController::SetReturnOnActivation(bool return_on_activation) {
   if (return_on_activation_ == return_on_activation) {
     return;
   }
@@ -144,7 +144,7 @@ void HeliumPinsTabController::SetReturnOnActivation(bool return_on_activation) {
   PersistSessionData();
 }
 
-void HeliumPinsTabController::ClearPin() {
+void AlmotasafihPinsTabController::ClearPin() {
   return_on_activation_ = false;
   if (pin_id_.empty() && pinned_url_.is_empty()) {
     return;
@@ -155,7 +155,7 @@ void HeliumPinsTabController::ClearPin() {
   PersistSessionData();
 }
 
-void HeliumPinsTabController::OnDidActivate(tabs::TabInterface* tab) {
+void AlmotasafihPinsTabController::OnDidActivate(tabs::TabInterface* tab) {
   if (!return_on_activation_) {
     return;
   }
@@ -169,10 +169,10 @@ void HeliumPinsTabController::OnDidActivate(tabs::TabInterface* tab) {
     SetReturnOnActivation(false);
   }
 
-  // Otherwise HeliumPinsNavigationThrottle replaces the pending reload.
+  // Otherwise AlmotasafihPinsNavigationThrottle replaces the pending reload.
 }
 
-void HeliumPinsTabController::ReturnToPinnedUrl() {
+void AlmotasafihPinsTabController::ReturnToPinnedUrl() {
   SetReturnOnActivation(false);
 
   content::WebContents* const contents = tab_->GetContents();
@@ -188,11 +188,11 @@ void HeliumPinsTabController::ReturnToPinnedUrl() {
                                     std::string());
 }
 
-void HeliumPinsTabController::FollowFirstCommit() {
+void AlmotasafihPinsTabController::FollowFirstCommit() {
   Observe(tab_->GetContents());
 }
 
-void HeliumPinsTabController::DidFinishNavigation(
+void AlmotasafihPinsTabController::DidFinishNavigation(
     content::NavigationHandle* handle) {
   if (!handle->IsInPrimaryMainFrame() || !handle->HasCommitted() ||
       handle->IsSameDocument()) {
@@ -205,14 +205,14 @@ void HeliumPinsTabController::DidFinishNavigation(
   }
 
   content::WebContents* const contents = handle->GetWebContents();
-  HeliumPinsService* const service = PinnedTabServiceFactory::GetForProfile(
+  AlmotasafihPinsService* const service = PinnedTabServiceFactory::GetForProfile(
       Profile::FromBrowserContext(contents->GetBrowserContext()));
   if (service) {
     service->SetPinnedUrl(pin_id_, GetPinnableUrl(contents));
   }
 }
 
-void HeliumPinsTabController::OnDidInsert(tabs::TabInterface* tab) {
+void AlmotasafihPinsTabController::OnDidInsert(tabs::TabInterface* tab) {
   // The tab may have moved to a different window. Drags can insert a pin
   // without pinning it first, so where a pin ends up is only decided once the
   // drag is done.
@@ -221,7 +221,7 @@ void HeliumPinsTabController::OnDidInsert(tabs::TabInterface* tab) {
   }
 }
 
-void HeliumPinsTabController::OnPinnedStateChanged(tabs::TabInterface* tab,
+void AlmotasafihPinsTabController::OnPinnedStateChanged(tabs::TabInterface* tab,
                                                    bool pinned) {
   // Session data is only kept for pinned tabs, so a tab that's pinned again,
   // e.g. during a drag, writes it again.
@@ -234,7 +234,7 @@ void HeliumPinsTabController::OnPinnedStateChanged(tabs::TabInterface* tab,
   }
 }
 
-std::map<std::string, std::string> HeliumPinsTabController::GetExtraData()
+std::map<std::string, std::string> AlmotasafihPinsTabController::GetExtraData()
     const {
   return {
       {kPinIdKey, pin_id_},
@@ -243,7 +243,7 @@ std::map<std::string, std::string> HeliumPinsTabController::GetExtraData()
   };
 }
 
-void HeliumPinsTabController::PersistSessionData() {
+void AlmotasafihPinsTabController::PersistSessionData() {
   content::WebContents* const contents = tab_->GetContents();
   SessionService* const session_service = SessionServiceFactory::GetForProfile(
       Profile::FromBrowserContext(contents->GetBrowserContext()));
@@ -263,4 +263,4 @@ void HeliumPinsTabController::PersistSessionData() {
   }
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

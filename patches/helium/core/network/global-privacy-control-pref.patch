@@ -5,8 +5,8 @@
  inline constexpr char kEnableDoNotTrack[] = "enable_do_not_track";
  
 +// Whether to send the Global Privacy Control signal.
-+inline constexpr char kHeliumGlobalPrivacyControl[] =
-+    "helium.global_privacy_control";
++inline constexpr char kAlmotasafihGlobalPrivacyControl[] =
++    "almotasafih.global_privacy_control";
 +
  // Whether to allow the use of Encrypted Media Extensions (EME), except for the
  // use of Clear Key key sytems, which is always allowed as required by the spec.
@@ -17,7 +17,7 @@
    registry->RegisterBooleanPref(
        prefs::kEnableDoNotTrack, false,
        user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
-+  registry->RegisterBooleanPref(prefs::kHeliumGlobalPrivacyControl, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihGlobalPrivacyControl, false);
  #if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_ANDROID)
    registry->RegisterBooleanPref(prefs::kPrintPreviewUseSystemDefaultPrinter,
                                  false);
@@ -83,7 +83,7 @@
 -        universal_optout::prefs::kUniversalOptOutEnabled);
 -  }
 +  prefs->enable_global_privacy_control =
-+      pref_service->GetBoolean(prefs::kHeliumGlobalPrivacyControl);
++      pref_service->GetBoolean(prefs::kAlmotasafihGlobalPrivacyControl);
    prefs->enable_encrypted_media =
        pref_service->GetBoolean(prefs::kEnableEncryptedMedia);
  
@@ -93,7 +93,7 @@
  
    profile_pref_change_registrar_.Add(prefs::kViewSourceLineWrappingEnabled,
                                       renderer_callback);
-+  profile_pref_change_registrar_.Add(prefs::kHeliumGlobalPrivacyControl,
++  profile_pref_change_registrar_.Add(prefs::kAlmotasafihGlobalPrivacyControl,
 +                                     renderer_callback);
  
    PrefChangeRegistrar::NamedChangeCallback webkit_callback =
@@ -319,7 +319,7 @@
    (*s_allowlist)[::prefs::kEnableDoNotTrack] = settings_api::PrefType::kBoolean;
    (*s_allowlist)[universal_optout::prefs::kUniversalOptOutEnabled] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumGlobalPrivacyControl] =
++  (*s_allowlist)[::prefs::kAlmotasafihGlobalPrivacyControl] =
 +      settings_api::PrefType::kBoolean;
  
    // Sync and personalization page.

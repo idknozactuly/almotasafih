@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Copyright (c) 2026 The Helium Authors
+# Copyright (c) 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """The record of mounted files that mount.py keeps in a source tree"""
@@ -14,7 +14,7 @@ from _common import ENCODING
 # Files placed by the last mount, one per line. Copies also have a tab and
 # their sha256. A line in brackets names the directory the files below it
 # came from.
-_MANIFEST = '.helium_mount'
+_MANIFEST = '.almotasafih_mount'
 
 
 def digest_of(data):

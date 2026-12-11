@@ -5,12 +5,12 @@
  load("./clang_windows.star", "clang")
  load("./config.star", "config")
 +load("./devtools_frontend.star", "devtools_frontend")
-+load("./helium_windows.star", helium_clang = "clang")
++load("./almotasafih_windows.star", almotasafih_clang = "clang")
  load("./platform.star", "platform")
  
 +def compiler(ctx):
 +    # NativeLink enables remote-generators on all three build hosts.
-+    return helium_clang if config.get(ctx, "remote-generators") else clang
++    return almotasafih_clang if config.get(ctx, "remote-generators") else clang
 +
  def __filegroups(ctx):
      fg = {}
@@ -55,7 +55,7 @@
 +                chromium_dir = os.path.abspath(
 +                    os.path.join(SCRIPT_DIR, '..', '..', '..'))
 +                sys.path.insert(0, os.path.join(
-+                    chromium_dir, 'buildtools', 'helium_rbe'))
++                    chromium_dir, 'buildtools', 'almotasafih_rbe'))
 +                from prepare import stage_includes
 +                include = stage_includes(include, chromium_dir)
 +                sys.path.pop(0)
@@ -89,7 +89,7 @@
 +
 +dia_sdk_include = "$visual_studio_path/DIA SDK/include"
 +if (host_os == "win" && getenv("SISO_REAPI_ADDRESS") != "") {
-+  dia_sdk_include = exec_script("//buildtools/helium_rbe/prepare.py",
++  dia_sdk_include = exec_script("//buildtools/almotasafih_rbe/prepare.py",
 +                                [ dia_sdk_include ],
 +                                "trim string")
 +}

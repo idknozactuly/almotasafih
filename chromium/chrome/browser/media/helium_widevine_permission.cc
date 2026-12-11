@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/media/helium_widevine_permission.h"
+#include "chrome/browser/media/almotasafih_widevine_permission.h"
 
 #include <algorithm>
 #include <memory>
@@ -18,10 +18,10 @@
 #include "base/task/sequenced_task_runner.h"
 #include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
-#include "chrome/browser/component_updater/helium_widevine_install.h"
+#include "chrome/browser/component_updater/almotasafih_widevine_install.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
 #include "chrome/browser/lifetime/application_lifetime.h"
-#include "chrome/browser/media/helium_widevine.h"
+#include "chrome/browser/media/almotasafih_widevine.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/chrome_pages.h"
 #include "chrome/browser/ui/page_info/chrome_page_info_delegate.h"
@@ -31,7 +31,7 @@
 #include "components/content_settings/core/browser/host_content_settings_map.h"
 #include "components/content_settings/core/common/content_settings.h"
 #include "components/content_settings/core/common/content_settings_types.h"
-#include "components/helium_services/helium_services_helpers.h"
+#include "components/almotasafih_services/almotasafih_services_helpers.h"
 #include "components/permissions/permission_prompt_decision.h"
 #include "components/permissions/permission_request_data.h"
 #include "components/permissions/permission_request_manager.h"
@@ -44,7 +44,7 @@
 #include "content/public/browser/web_contents.h"
 #include "ui/base/l10n/l10n_util.h"
 
-namespace helium {
+namespace almotasafih {
 
 using component_updater::ComponentUpdateService;
 using component_updater::HasWidevineConsent;
@@ -92,8 +92,8 @@ void WidevineRequest::SetProgress(double progress) {
 
 std::u16string WidevineRequest::GetMessageTextFragment() const {
   return GetStringUTF16(request_type() == RequestType::kWidevineInstall
-                            ? IDS_HELIUM_DRM_INSTALL_FRAGMENT
-                            : IDS_HELIUM_DRM_PLAYBACK_FRAGMENT);
+                            ? IDS_ALMOTASAFIH_DRM_INSTALL_FRAGMENT
+                            : IDS_ALMOTASAFIH_DRM_PLAYBACK_FRAGMENT);
 }
 
 std::optional<std::u16string> WidevineRequest::GetAllowAlwaysText() const {
@@ -101,7 +101,7 @@ std::optional<std::u16string> WidevineRequest::GetAllowAlwaysText() const {
     case Stage::kFailed:
       return GetStringUTF16(IDS_SETTINGS_RETRY);
     case Stage::kUpdatesDisabled:
-      return GetStringUTF16(IDS_HELIUM_DRM_OPEN_SETTINGS);
+      return GetStringUTF16(IDS_ALMOTASAFIH_DRM_OPEN_SETTINGS);
     case Stage::kRelaunch:
       return GetStringUTF16(IDS_RELAUNCH_BUTTON);
     case Stage::kAsk:
@@ -247,12 +247,12 @@ class WidevineDocument final
         ->SetContentSettingDefaultScope(
             frame.GetLastCommittedOrigin().GetURL(),
             frame.GetMainFrame()->GetLastCommittedOrigin().GetURL(),
-            ContentSettingsType::HELIUM_DRM, setting);
+            ContentSettingsType::ALMOTASAFIH_DRM, setting);
   }
 
   void BlockByDefault() {
     HostContentSettingsMapFactory::GetForProfile(profile())
-        ->SetDefaultContentSetting(ContentSettingsType::HELIUM_DRM,
+        ->SetDefaultContentSetting(ContentSettingsType::ALMOTASAFIH_DRM,
                                    CONTENT_SETTING_BLOCK);
   }
 
@@ -311,7 +311,7 @@ class WidevineDocument final
 
   void OpenServicesSettings() {
     chrome::ShowSettingsSubPageForProfile(profile(),
-                                          chrome::kHeliumServicesSubPage);
+                                          chrome::kAlmotasafihServicesSubPage);
   }
 
   void OnClosed(Stage stage,
@@ -459,4 +459,4 @@ void RequestWidevinePermission(content::RenderFrameHost& frame,
       cdm_available);
 }
 
-}  // namespace helium
+}  // namespace almotasafih

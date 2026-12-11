@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_HELIUM_HELIUM_LAYOUT_STATE_CONTROLLER_H_
-#define CHROME_BROWSER_UI_HELIUM_HELIUM_LAYOUT_STATE_CONTROLLER_H_
+#ifndef CHROME_BROWSER_UI_ALMOTASAFIH_ALMOTASAFIH_LAYOUT_STATE_CONTROLLER_H_
+#define CHROME_BROWSER_UI_ALMOTASAFIH_ALMOTASAFIH_LAYOUT_STATE_CONTROLLER_H_
 
 #include "base/callback_list.h"
 #include "base/memory/raw_ptr.h"
@@ -13,7 +13,7 @@
 class BrowserWindowInterface;
 class PrefService;
 
-enum class HeliumLayoutType {
+enum class AlmotasafihLayoutType {
   kClassic = 0,
   kCompact = 1,
   kVertical = 2,
@@ -21,18 +21,18 @@ enum class HeliumLayoutType {
   kMaxValue = kDynamic,
 };
 
-class HeliumLayoutStateController {
+class AlmotasafihLayoutStateController {
  public:
-  DECLARE_USER_DATA(HeliumLayoutStateController);
+  DECLARE_USER_DATA(AlmotasafihLayoutStateController);
 
-  explicit HeliumLayoutStateController(BrowserWindowInterface* browser_window,
+  explicit AlmotasafihLayoutStateController(BrowserWindowInterface* browser_window,
                                        PrefService* pref_service);
-  HeliumLayoutStateController(const HeliumLayoutStateController&) = delete;
-  HeliumLayoutStateController& operator=(const HeliumLayoutStateController&) =
+  AlmotasafihLayoutStateController(const AlmotasafihLayoutStateController&) = delete;
+  AlmotasafihLayoutStateController& operator=(const AlmotasafihLayoutStateController&) =
       delete;
-  ~HeliumLayoutStateController();
+  ~AlmotasafihLayoutStateController();
 
-  static HeliumLayoutStateController* From(
+  static AlmotasafihLayoutStateController* From(
       BrowserWindowInterface* browser_window);
 
   bool IsClassicLayout() const;
@@ -41,11 +41,11 @@ class HeliumLayoutStateController {
   bool IsDynamicLayout() const;
   bool IsZenModeEnabled() const;
 
-  void SetBrowserLayout(HeliumLayoutType layout);
-  HeliumLayoutType GetBrowserLayout() const;
+  void SetBrowserLayout(AlmotasafihLayoutType layout);
+  AlmotasafihLayoutType GetBrowserLayout() const;
 
   using StateChangedCallback =
-      base::RepeatingCallback<void(HeliumLayoutStateController*)>;
+      base::RepeatingCallback<void(AlmotasafihLayoutStateController*)>;
   base::CallbackListSubscription RegisterOnStateChanged(
       StateChangedCallback callback);
 
@@ -54,10 +54,10 @@ class HeliumLayoutStateController {
 
   const raw_ptr<PrefService> pref_service_;
   PrefChangeRegistrar pref_change_registrar_;
-  base::RepeatingCallbackList<void(HeliumLayoutStateController*)>
+  base::RepeatingCallbackList<void(AlmotasafihLayoutStateController*)>
       on_state_changed_callback_list_;
-  ui::ScopedUnownedUserData<HeliumLayoutStateController>
+  ui::ScopedUnownedUserData<AlmotasafihLayoutStateController>
       scoped_unowned_user_data_;
 };
 
-#endif  // CHROME_BROWSER_UI_HELIUM_HELIUM_LAYOUT_STATE_CONTROLLER_H_
+#endif  // CHROME_BROWSER_UI_ALMOTASAFIH_ALMOTASAFIH_LAYOUT_STATE_CONTROLLER_H_

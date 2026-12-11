@@ -1,10 +1,10 @@
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
 import("//mojo/public/tools/bindings/mojom.gni")
 
-mojom("helium_noise") {
+mojom("almotasafih_noise") {
   generate_blink = true
   sources = [ "noise_token.mojom" ]
 
@@ -14,17 +14,17 @@ mojom("helium_noise") {
     {
       types = [
         {
-          mojom = "blink.mojom.HeliumNoiseFeature"
-          cpp = "::blink::HeliumNoiseFeature"
+          mojom = "blink.mojom.AlmotasafihNoiseFeature"
+          cpp = "::blink::AlmotasafihNoiseFeature"
         },
         {
-          mojom = "blink.mojom.HeliumNoiseToken"
-          cpp = "::blink::HeliumNoiseToken"
+          mojom = "blink.mojom.AlmotasafihNoiseToken"
+          cpp = "::blink::AlmotasafihNoiseToken"
           default_constructible = false
           copyable_pass_by_value = true
         },
       ]
-      traits_headers = [ "//third_party/blink/public/common/helium_noise/noise_token_mojom_traits.h" ]
+      traits_headers = [ "//third_party/blink/public/common/almotasafih_noise/noise_token_mojom_traits.h" ]
       traits_public_deps = [ "//third_party/blink/public/common:headers" ]
     },
   ]

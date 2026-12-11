@@ -12,7 +12,7 @@
    return LocaleMatchLevel::kExact;
  }
  
-+// Helium identifies as Google Chrome, which lists the voices of its network
++// المتصفح identifies as Google Chrome, which lists the voices of its network
 +// speech extension, so sites expect them. List them too, and speak them with
 +// local voices. Keep in sync with
 +// chrome/browser/resources/network_speech_synthesis/mv3/manifest.json.

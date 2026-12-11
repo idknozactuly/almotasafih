@@ -1,4 +1,4 @@
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -7,21 +7,21 @@ import("//chrome/updater/winsparkle.gni")
 
 assert(is_win)
 
-windows_manifest("helium_update_helper_manifest") {
+windows_manifest("almotasafih_update_helper_manifest") {
   sources = [
     as_invoker_manifest,
     common_controls_manifest,
   ]
 }
 
-executable("helium_update_helper") {
-  output_name = "helium_update_helper"
+executable("almotasafih_update_helper") {
+  output_name = "almotasafih_update_helper"
 
   sources = [
     "event_log.cc",
-    "helium_update_helper_internal.h",
-    "helium_update_helper.rc",
-    "helium_update_helper_main.cc",
+    "almotasafih_update_helper_internal.h",
+    "almotasafih_update_helper.rc",
+    "almotasafih_update_helper_main.cc",
     "localized_strings.cc",
     "payload_verifier.cc",
     "progress_dialog.cc",
@@ -34,7 +34,7 @@ executable("helium_update_helper") {
   configs += [ "//build/config/win:windowed" ]
 
   deps = [
-    ":helium_update_helper_manifest",
+    ":almotasafih_update_helper_manifest",
     "//base",
     "//base/i18n:win_i18n",
     "//chrome/install_static:install_static_util",
@@ -43,8 +43,8 @@ executable("helium_update_helper") {
   ]
 
   defines = [
-    "HELIUM_AUTHENTICODE_ORG=L\"$winsparkle_authenticode_org\"",
-    "HELIUM_EDDSA_PUBKEY=\"$winsparkle_ed_key\"",
+    "ALMOTASAFIH_AUTHENTICODE_ORG=L\"$winsparkle_authenticode_org\"",
+    "ALMOTASAFIH_EDDSA_PUBKEY=\"$winsparkle_ed_key\"",
   ]
 
   libs = [

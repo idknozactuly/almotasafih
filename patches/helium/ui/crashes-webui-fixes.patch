@@ -8,7 +8,7 @@
  #include "chrome/browser/crash_upload_list/crash_upload_list.h"
 -#include "chrome/browser/metrics/chrome_metrics_service_accessor.h"
 -#include "chrome/browser/metrics/metrics_reporting_state.h"
-+#include "chrome/browser/crash_upload_list/helium_crash_reporting.h"
++#include "chrome/browser/crash_upload_list/almotasafih_crash_reporting.h"
  #include "chrome/browser/profiles/profile.h"
  #include "chrome/browser/signin/identity_manager_factory.h"
 +#include "chrome/common/pref_names.h"
@@ -27,12 +27,12 @@
  }
  
  void CrashesDOMHandler::UpdateUI() {
-+  const helium::CrashReportingMode crash_reporting_mode =
-+      helium::GetCrashReportingMode();
++  const almotasafih::CrashReportingMode crash_reporting_mode =
++      almotasafih::GetCrashReportingMode();
    bool crash_reporting_enabled =
 -      ChromeMetricsServiceAccessor::IsMetricsAndCrashReportingEnabled();
-+      crash_reporting_mode == helium::CrashReportingMode::kAutomatic &&
-+      !helium::UploadsDisabledByPolicy();
++      crash_reporting_mode == almotasafih::CrashReportingMode::kAutomatic &&
++      !almotasafih::UploadsDisabledByPolicy();
  
    bool system_crash_reporter = false;
  #if BUILDFLAG(IS_CHROMEOS)
@@ -41,8 +41,8 @@
    bool allow_manual_uploads =
        manual_uploads_supported &&
 -      (crash_reporting_enabled || !metrics::IsMetricsReportingPolicyManaged());
-+      crash_reporting_mode != helium::CrashReportingMode::kDisabled &&
-+      !helium::UploadsDisabledByPolicy();
++      crash_reporting_mode != almotasafih::CrashReportingMode::kDisabled &&
++      !almotasafih::UploadsDisabledByPolicy();
  
    // Show crash reports regardless of |crash_reporting_enabled| when it is
    // possible to manually upload reports.
@@ -62,7 +62,7 @@
    result.Set("manualUploads", allow_manual_uploads);
    result.Set("crashes", std::move(crash_list));
 -  result.Set("version", version_info::GetVersionNumber());
-+  result.Set("version", version_info::GetHeliumVersionNumber());
++  result.Set("version", version_info::GetAlmotasafihVersionNumber());
    result.Set("os", base::SysInfo::OperatingSystemName() + " " +
                         base::SysInfo::OperatingSystemVersion());
    result.Set("isGoogleAccount", is_internal);
@@ -73,10 +73,10 @@
 -  // Only allow manual uploads if crash uploads aren’t disabled by policy.
 -  if (!ChromeMetricsServiceAccessor::IsMetricsAndCrashReportingEnabled() &&
 -      metrics::IsMetricsReportingPolicyManaged()) {
-+  const helium::CrashReportingMode crash_reporting_mode =
-+      helium::GetCrashReportingMode();
-+  if (crash_reporting_mode == helium::CrashReportingMode::kDisabled ||
-+      helium::UploadsDisabledByPolicy()) {
++  const almotasafih::CrashReportingMode crash_reporting_mode =
++      almotasafih::GetCrashReportingMode();
++  if (crash_reporting_mode == almotasafih::CrashReportingMode::kDisabled ||
++      almotasafih::UploadsDisabledByPolicy()) {
      return;
    }
  
@@ -150,7 +150,7 @@
 +    additional: commentLines.join('\n'),
    };
 -  let href = 'https://bugs.chromium.org/p/chromium/issues/entry';
-+  let href = 'https://github.com/imputnet/helium/issues/new';
++  let href = 'https://github.com/imputnet/almotasafih/issues/new';
    for (const param in params) {
      href = appendParam(href, param, params[param]!);
    }
@@ -161,7 +161,7 @@
        <!-- chrome://crashes strings -->
        <message name="IDS_CRASH_DISABLED_MESSAGE" desc="The explanatory message for chrome://crashes when crash reporting is disabled">
 -        Crash reporting is not available in Chromium.
-+        Crash reporting is disabled in Helium settings or by policy.
++        Crash reporting is disabled in المتصفح settings or by policy.
        </message>
  
        <!-- Version UI -->
@@ -173,7 +173,7 @@
  
 -  <message name="IDS_CRASH_BUG_LINK_LABEL" desc="Link text for filing a crash bug on chrome://crashes">
 -    Provide additional details
-+  <message name="IDS_CRASH_BUG_LINK_LABEL" desc="Link text for creating an issue with additional details in Helium's GitHub repo">
++  <message name="IDS_CRASH_BUG_LINK_LABEL" desc="Link text for creating an issue with additional details in المتصفح's GitHub repo">
 +    Create an issue with details
    </message>
    <message name="IDS_CRASH_NO_CRASHES_MESSAGE" desc="The explanatory message for chrome://crashes when there are no crashes">

@@ -3,8 +3,8 @@
 @@ -1960,6 +1960,7 @@ if (is_mac) {
        "//chrome/browser/profiles:profile",
        "//chrome/browser/themes",
-       "//chrome/browser/ui/views/helium:fullscreen_window_controls_mac",
-+      "//chrome/browser/ui/views/helium:native_frame_materials",
+       "//chrome/browser/ui/views/almotasafih:fullscreen_window_controls_mac",
++      "//chrome/browser/ui/views/almotasafih:native_frame_materials",
        "//chrome/browser/ui:fullscreen_util_mac",
        "//chrome/browser/ui:layout_constants",
        "//chrome/browser/ui:view_ids",
@@ -12,7 +12,7 @@
        "//base:i18n",
        "//chrome/app:command_ids",
        "//chrome/app:generated_resources",
-+      "//chrome/browser/ui/views/helium:native_frame_materials",
++      "//chrome/browser/ui/views/almotasafih:native_frame_materials",
        "//chrome/browser:app_controller_mac",
        "//chrome/browser:global_keyboard_shortcuts_mac",
        "//chrome/browser/apps/app_shim",
@@ -20,7 +20,7 @@
      "//chrome/browser/app_mode",
      "//chrome/browser/profiles:profile",
      "//chrome/browser/themes",
-+    "//chrome/browser/ui/views/helium:native_frame_materials",
++    "//chrome/browser/ui/views/almotasafih:native_frame_materials",
      "//chrome/browser/ui:browser_init_state",
      "//chrome/browser/ui:browser_manager_service",
      "//chrome/browser/ui:browser_window_state",
@@ -70,8 +70,8 @@
  #include "chrome/browser/ui/views/frame/caption_button_placeholder_container.h"
 -#include "chrome/browser/ui/views/frame/glass_frame_service.h"
  #include "chrome/browser/ui/views/frame/tab_strip_region_view.h"
- #import "chrome/browser/ui/views/helium/fullscreen_window_controls_mac.h"
-+#include "chrome/browser/ui/views/helium/native_frame_materials.h"
+ #import "chrome/browser/ui/views/almotasafih/fullscreen_window_controls_mac.h"
++#include "chrome/browser/ui/views/almotasafih/native_frame_materials.h"
  #include "chrome/browser/ui/views/tabs/tab_strip.h"
  #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
  #include "chrome/browser/ui/views/web_apps/frame_toolbar/web_app_frame_toolbar_utils.h"
@@ -92,7 +92,7 @@
        fullscreen_session_timer_(std::make_unique<base::OneShotTimer>()) {
 -  // GlassFrameService is only available if glass frame is enabled.
 -  if (auto* const glass_service = GlassFrameService::GetInstance()) {
-+  if (helium::ShouldUseNativeFrameMaterials(browser_view)) {
++  if (almotasafih::ShouldUseNativeFrameMaterials(browser_view)) {
      SetPaintToLayer();
 -    is_glass_frame_eligible_ =
 -        glass_service->IsBrowserWindowEligible(browser_view->browser());
@@ -112,13 +112,13 @@
  void BrowserFrameViewMac::PaintAsActiveChanged() {
    UpdateCaptionButtonPlaceholderContainerBackground();
 -  if (!is_glass_frame_eligible_) {
-+  if (!helium::ShouldUseNativeFrameMaterials(GetBrowserView())) {
++  if (!almotasafih::ShouldUseNativeFrameMaterials(GetBrowserView())) {
      BrowserFrameView::PaintAsActiveChanged();
    }
  }
  
  void BrowserFrameViewMac::OnThemeChanged() {
-+  if (helium::ShouldUseNativeFrameMaterials(GetBrowserView())) {
++  if (almotasafih::ShouldUseNativeFrameMaterials(GetBrowserView())) {
 +    if (!layer()) {
 +      SetPaintToLayer();
 +    }
@@ -136,7 +136,7 @@
 -  if (is_glass_frame_eligible_) {
 -    // In glass mode, painting to frame color happens in the opaque background
 -    // view instead.
-+  if (helium::ShouldUseNativeFrameMaterials(GetBrowserView())) {
++  if (almotasafih::ShouldUseNativeFrameMaterials(GetBrowserView())) {
      return;
    }
  
@@ -145,7 +145,7 @@
      caption_button_placeholder_container_->SetBackground(
          views::CreateSolidBackground(
 -            is_glass_frame_eligible_
-+            helium::ShouldUseNativeFrameMaterials(GetBrowserView())
++            almotasafih::ShouldUseNativeFrameMaterials(GetBrowserView())
                  ? SK_ColorTRANSPARENT
                  : GetFrameColor(BrowserFrameActiveState::kUseCurrent)));
    }
@@ -269,8 +269,8 @@
  #include "chrome/browser/ui/web_applications/app_browser_controller.h"
 +#include "chrome/browser/profiles/profile.h"
 +#include "chrome/browser/ui/color/chrome_color_id.h"
-+#include "chrome/browser/ui/views/helium/native_frame_materials.h"
-+#include "chrome/browser/ui/views/helium/native_frame_materials_mac.h"
++#include "chrome/browser/ui/views/almotasafih/native_frame_materials.h"
++#include "chrome/browser/ui/views/almotasafih/native_frame_materials_mac.h"
  #include "chrome/common/pref_names.h"
  #include "chrome/grit/generated_resources.h"
  #include "components/bookmarks/common/bookmark_pref_names.h"
@@ -370,7 +370,7 @@
    CHECK(browser_view);
 +  pref_change_registrar_.Init(browser_view_->GetProfile()->GetPrefs());
 +  pref_change_registrar_.Add(
-+      prefs::kHeliumNativeFrameMaterials,
++      prefs::kAlmotasafihNativeFrameMaterials,
 +      base::BindRepeating(
 +          &BrowserNativeWidgetMac::OnNativeFrameMaterialsPrefChanged,
 +          base::Unretained(this)));
@@ -521,7 +521,7 @@
    CHECK(browser_view_);
    NativeWidgetMacNSWindow* ns_window = NativeWidgetMac::CreateNSWindow(params);
 +  SetNativeFrameMaterialWindowState(
-+      ns_window, helium::ShouldUseNativeFrameMaterials(browser_view_));
++      ns_window, almotasafih::ShouldUseNativeFrameMaterials(browser_view_));
    touch_bar_delegate_ = [[BrowserWindowTouchBarViewsDelegate alloc]
        initWithBrowser:browser_view_->browser()
                 window:ns_window];
@@ -596,7 +596,7 @@
 +  if (!browser_view_) {
      return;
    }
-+  UpdateGlassEligibility(helium::ShouldUseNativeFrameMaterials(browser_view_));
++  UpdateGlassEligibility(almotasafih::ShouldUseNativeFrameMaterials(browser_view_));
 +  UpdateBackgroundColor();
 +}
  
@@ -729,7 +729,7 @@
 -    UpdateBackgroundColor();
 +  if (!background_view_) {
 +    background_view_ =
-+        helium::CreateNativeFrameMaterialBackgroundView(content_view.bounds);
++        almotasafih::CreateNativeFrameMaterialBackgroundView(content_view.bounds);
 +    [content_view addSubview:background_view_
 +                  positioned:NSWindowBelow
 +                  relativeTo:nil];
@@ -847,7 +847,7 @@
    last_theme_color_ = theme_color;
 -  last_is_vertical_tabs_ = is_vertical_tabs;
 -  has_multiple_profiles_open_ = are_multiple_profiles_open;
-+  helium::UpdateNativeFrameMaterialBackgroundView(background_view_, color_mode,
++  almotasafih::UpdateNativeFrameMaterialBackgroundView(background_view_, color_mode,
 +                                                  theme_color);
 +}
  
@@ -885,7 +885,7 @@
  #include "chrome/browser/ui/views/frame/glass_frame_service.h"
  #include "chrome/browser/ui/views/frame/system_menu_model_builder.h"
  #include "chrome/browser/ui/views/frame/top_container_view.h"
-+#include "chrome/browser/ui/views/helium/native_frame_materials.h"
++#include "chrome/browser/ui/views/almotasafih/native_frame_materials.h"
  #include "chrome/browser/ui/web_applications/app_browser_controller.h"
  #include "chrome/common/chrome_switches.h"
  #include "ui/base/hit_test.h"
@@ -894,7 +894,7 @@
    }
  
 +#if BUILDFLAG(IS_MAC)
-+  if (features::HeliumNativeFrameAvailable()) {
++  if (features::AlmotasafihNativeFrameAvailable()) {
 +    params.opacity = views::Widget::InitParams::WindowOpacity::kTranslucent;
 +  }
 +#else

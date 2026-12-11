@@ -2,11 +2,11 @@
 +++ b/chrome/common/pref_names.h
 @@ -506,6 +506,10 @@ inline constexpr char kTabCyclingMRU[] =
  inline constexpr char kShiftRightClickContextMenu[] =
-     "helium.browser.shift_right_click_context_menu";
+     "almotasafih.browser.shift_right_click_context_menu";
  
 +// A boolean pref set to true if web contents should be shown inside a rounded
 +// frame.
-+inline constexpr char kHeliumRoundedFrame[] = "helium.browser.rounded_frame";
++inline constexpr char kAlmotasafihRoundedFrame[] = "almotasafih.browser.rounded_frame";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.
@@ -17,7 +17,7 @@
  
    registry->RegisterBooleanPref(prefs::kShiftRightClickContextMenu, true);
  
-+  registry->RegisterBooleanPref(prefs::kHeliumRoundedFrame, true);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihRoundedFrame, true);
 +
    registry->RegisterBooleanPref(prefs::kHomePageIsNewTabPage, true,
                                  pref_registration_flags);
@@ -50,7 +50,7 @@
        settings_api::PrefType::kBoolean;
    (*s_allowlist)[::prefs::kShiftRightClickContextMenu] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumRoundedFrame] =
++  (*s_allowlist)[::prefs::kAlmotasafihRoundedFrame] =
 +      settings_api::PrefType::kBoolean;
  
    (*s_allowlist)[::prefs::kShowHomeButton] = settings_api::PrefType::kBoolean;
@@ -63,7 +63,7 @@
      </div>
 -    <settings-toggle-button elide-label
 +    <settings-toggle-button
-+        pref-key="helium.browser.rounded_frame"
++        pref-key="almotasafih.browser.rounded_frame"
 +        label="$i18n{roundedFrame}">
 +    </settings-toggle-button>
 +    <settings-toggle-button class="hr" elide-label
@@ -292,7 +292,7 @@
 -          prefs::kSplitViewDragAndDropEnabled);
 +      profile_prefs->GetBoolean(prefs::kSplitViewDragAndDropEnabled);
 +  is_rounded_frame_pref_enabled_ =
-+      profile_prefs->GetBoolean(prefs::kHeliumRoundedFrame);
++      profile_prefs->GetBoolean(prefs::kAlmotasafihRoundedFrame);
  
 -  pref_change_registrar_.Init(browser_view_->GetProfile()->GetPrefs());
 +  pref_change_registrar_.Init(profile_prefs);
@@ -301,7 +301,7 @@
        base::BindRepeating(&MultiContentsView::OnDragAndDropPrefStateChange,
                            base::Unretained(this)));
 +  pref_change_registrar_.Add(
-+      prefs::kHeliumRoundedFrame,
++      prefs::kAlmotasafihRoundedFrame,
 +      base::BindRepeating(&MultiContentsView::OnRoundedFramePrefStateChange,
 +                          base::Unretained(this)));
 +
@@ -427,7 +427,7 @@
 +void MultiContentsView::OnRoundedFramePrefStateChange() {
 +  is_rounded_frame_pref_enabled_ =
 +      browser_view_->GetProfile()->GetPrefs()->GetBoolean(
-+          prefs::kHeliumRoundedFrame);
++          prefs::kAlmotasafihRoundedFrame);
 +  UpdateContentsBorderAndOverlay();
 +  InvalidateLayout();
 +  browser_view_->InvalidateLayout();

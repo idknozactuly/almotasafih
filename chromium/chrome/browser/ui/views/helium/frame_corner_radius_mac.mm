@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
+#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
 
 int GetSystemWindowRadius() {
   if (@available(macOS 26, *)) {

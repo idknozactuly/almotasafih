@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -13,9 +13,9 @@
 #include "chrome/browser/ui/webui/settings/search_engines_handler.h"
 #include "chrome/browser/ui/webui/settings/settings_default_browser_handler.h"
 #include "chrome/common/webui_url_constants.h"
-#include "components/helium_onboarding/helium_onboarding_localized_strings.h"
-#include "components/helium_onboarding/resources/grit/helium_onboarding_generated.h"
-#include "components/helium_onboarding/resources/grit/helium_onboarding_generated_map.h"
+#include "components/almotasafih_onboarding/almotasafih_onboarding_localized_strings.h"
+#include "components/almotasafih_onboarding/resources/grit/almotasafih_onboarding_generated.h"
+#include "components/almotasafih_onboarding/resources/grit/almotasafih_onboarding_generated_map.h"
 #include "components/push_messaging/push_messaging_features.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_ui_controller.h"
@@ -27,20 +27,20 @@
 #include "base/mac/mac_util.h"
 #endif
 
-HeliumOnboardingPage::HeliumOnboardingPage(content::WebUI* web_ui)
+AlmotasafihOnboardingPage::AlmotasafihOnboardingPage(content::WebUI* web_ui)
     : WebUIController(web_ui) {
   content::BrowserContext* browser_context =
       web_ui->GetWebContents()->GetBrowserContext();
   Profile* profile = Profile::FromBrowserContext(browser_context);
   content::WebUIDataSource* source =
-      content::WebUIDataSource::CreateAndAdd(profile, chrome::kHeliumSetupHost);
+      content::WebUIDataSource::CreateAndAdd(profile, chrome::kAlmotasafihSetupHost);
 
-  webui::SetupWebUIDataSource(source, kHeliumOnboardingGenerated,
-                              IDR_HELIUM_ONBOARDING_INDEX_HTML);
-  source->AddLocalizedStrings(helium_onboarding::kLocalizedStrings);
+  webui::SetupWebUIDataSource(source, kAlmotasafihOnboardingGenerated,
+                              IDR_ALMOTASAFIH_ONBOARDING_INDEX_HTML);
+  source->AddLocalizedStrings(almotasafih_onboarding::kLocalizedStrings);
   source->UseStringsJs();
   source->AddBoolean("webPushAvailable",
-                     base::FeatureList::IsEnabled(features::kHeliumWebPush));
+                     base::FeatureList::IsEnabled(features::kAlmotasafihWebPush));
 
 #if BUILDFLAG(IS_MAC)
   source->AddBoolean("showMacImportPermissionNotice",
@@ -62,4 +62,4 @@ HeliumOnboardingPage::HeliumOnboardingPage(content::WebUI* web_ui)
       std::make_unique<settings::BraveImportDataHandler>());
 }
 
-HeliumOnboardingPage::~HeliumOnboardingPage() = default;
+AlmotasafihOnboardingPage::~AlmotasafihOnboardingPage() = default;

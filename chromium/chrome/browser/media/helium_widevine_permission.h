@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_PERMISSION_H_
-#define CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_PERMISSION_H_
+#ifndef CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_PERMISSION_H_
+#define CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_PERMISSION_H_
 
 #include <optional>
 #include <string>
@@ -21,7 +21,7 @@ namespace content {
 class RenderFrameHost;
 }
 
-namespace helium {
+namespace almotasafih {
 
 // The Widevine permission prompt. It stays open while Widevine is installed
 // and then reports the result.
@@ -100,6 +100,6 @@ class WidevineRequest final : public permissions::PermissionRequest {
 void RequestWidevinePermission(content::RenderFrameHost& frame,
                                bool cdm_available);
 
-}  // namespace helium
+}  // namespace almotasafih
 
-#endif  // CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_PERMISSION_H_
+#endif  // CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_PERMISSION_H_

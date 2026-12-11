@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_navigation_throttle.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_navigation_throttle.h"
 
 #include <memory>
 #include <utility>
@@ -10,8 +10,8 @@
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/task/sequenced_task_runner.h"
-#include "chrome/browser/ui/tabs/helium_pins_tab_controller.h"
-#include "chrome/browser/ui/tabs/helium_pins_util.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_tab_controller.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/frame_tree_node_id.h"
 #include "content/public/browser/navigation_handle.h"
@@ -23,13 +23,13 @@
 #include "ui/base/window_open_disposition.h"
 #include "url/gurl.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
 // Returns the controller of the tab navigated by handle if it is a
 // persistent pin.
-HeliumPinsTabController* GetNavigatedPinController(
+AlmotasafihPinsTabController* GetNavigatedPinController(
     content::NavigationHandle& handle) {
   return GetPersistentPinController(
       tabs::TabInterface::MaybeGetFromContents(handle.GetWebContents()));
@@ -45,7 +45,7 @@ bool IsNavigationToExistingEntry(content::NavigationHandle& handle) {
 // Returns whether handle should open outside of the pin of controller that it
 // navigates.
 bool ShouldOpenOutsidePin(content::NavigationHandle& handle,
-                          HeliumPinsTabController& controller) {
+                          AlmotasafihPinsTabController& controller) {
   // POST requests can't be repeated in another tab.
   if (handle.IsPost() || IsNavigationToExistingEntry(handle)) {
     return false;
@@ -61,8 +61,8 @@ bool ShouldOpenOutsidePin(content::NavigationHandle& handle,
 }
 
 void ReturnTabToPinnedUrl(tabs::TabHandle handle) {
-  if (HeliumPinsTabController* controller =
-          HeliumPinsTabController::From(handle.Get())) {
+  if (AlmotasafihPinsTabController* controller =
+          AlmotasafihPinsTabController::From(handle.Get())) {
     controller->ReturnToPinnedUrl();
   }
 }
@@ -71,7 +71,7 @@ void ReturnTabToPinnedUrl(tabs::TabHandle handle) {
 // reactivated pin. The return is used up even if that page is the pinned URL,
 // so later reloads stay on their page. Returns whether handle is replaced.
 bool ReplaceReloadWithReturn(content::NavigationHandle& handle,
-                             HeliumPinsTabController& controller) {
+                             AlmotasafihPinsTabController& controller) {
   if (!controller.return_on_activation() ||
       !IsNavigationToExistingEntry(handle)) {
     return false;
@@ -95,26 +95,26 @@ bool ReplaceReloadWithReturn(content::NavigationHandle& handle,
 }  // namespace
 
 // static
-void HeliumPinsNavigationThrottle::MaybeCreateAndAdd(
+void AlmotasafihPinsNavigationThrottle::MaybeCreateAndAdd(
     content::NavigationThrottleRegistry& registry) {
   content::NavigationHandle& handle = registry.GetNavigationHandle();
   if ((handle.IsInPrimaryMainFrame() || handle.IsInPrerenderedMainFrame()) &&
       GetNavigatedPinController(handle)) {
     registry.AddThrottle(
-        std::make_unique<HeliumPinsNavigationThrottle>(registry));
+        std::make_unique<AlmotasafihPinsNavigationThrottle>(registry));
   }
 }
 
-HeliumPinsNavigationThrottle::HeliumPinsNavigationThrottle(
+AlmotasafihPinsNavigationThrottle::AlmotasafihPinsNavigationThrottle(
     content::NavigationThrottleRegistry& registry)
     : content::NavigationThrottle(registry) {}
 
-HeliumPinsNavigationThrottle::~HeliumPinsNavigationThrottle() = default;
+AlmotasafihPinsNavigationThrottle::~AlmotasafihPinsNavigationThrottle() = default;
 
 content::NavigationThrottle::ThrottleCheckResult
-HeliumPinsNavigationThrottle::WillStartRequest() {
+AlmotasafihPinsNavigationThrottle::WillStartRequest() {
   content::NavigationHandle& handle = *navigation_handle();
-  HeliumPinsTabController* const controller = GetNavigatedPinController(handle);
+  AlmotasafihPinsTabController* const controller = GetNavigatedPinController(handle);
   if (!controller || !controller->pinned_url().is_valid()) {
     return PROCEED;
   }
@@ -146,11 +146,11 @@ HeliumPinsNavigationThrottle::WillStartRequest() {
 }
 
 content::NavigationThrottle::ThrottleCheckResult
-HeliumPinsNavigationThrottle::WillCommitWithoutUrlLoader() {
+AlmotasafihPinsNavigationThrottle::WillCommitWithoutUrlLoader() {
   // Pins can also be reactivated at pages that load without a request, e.g.
   // about:blank.
   content::NavigationHandle& handle = *navigation_handle();
-  HeliumPinsTabController* const controller = GetNavigatedPinController(handle);
+  AlmotasafihPinsTabController* const controller = GetNavigatedPinController(handle);
   if (!controller || !controller->pinned_url().is_valid()) {
     return PROCEED;
   }
@@ -159,8 +159,8 @@ HeliumPinsNavigationThrottle::WillCommitWithoutUrlLoader() {
                                                       : PROCEED;
 }
 
-const char* HeliumPinsNavigationThrottle::GetNameForLogging() {
-  return "HeliumPinsNavigationThrottle";
+const char* AlmotasafihPinsNavigationThrottle::GetNameForLogging() {
+  return "AlmotasafihPinsNavigationThrottle";
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

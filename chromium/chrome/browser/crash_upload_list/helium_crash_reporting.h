@@ -1,11 +1,11 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_CRASH_UPLOAD_LIST_HELIUM_CRASH_REPORTING_H_
-#define CHROME_BROWSER_CRASH_UPLOAD_LIST_HELIUM_CRASH_REPORTING_H_
+#ifndef CHROME_BROWSER_CRASH_UPLOAD_LIST_ALMOTASAFIH_CRASH_REPORTING_H_
+#define CHROME_BROWSER_CRASH_UPLOAD_LIST_ALMOTASAFIH_CRASH_REPORTING_H_
 
-namespace helium {
+namespace almotasafih {
 
 enum class CrashReportingMode {
   kDisabled = -1,
@@ -34,6 +34,6 @@ void InitializeCrashReportingMode();
 // If policy disables crash reporting, the stored mode is preserved.
 void SetCrashReportingMode(CrashReportingMode mode);
 
-}  // namespace helium
+}  // namespace almotasafih
 
-#endif  // CHROME_BROWSER_CRASH_UPLOAD_LIST_HELIUM_CRASH_REPORTING_H_
+#endif  // CHROME_BROWSER_CRASH_UPLOAD_LIST_ALMOTASAFIH_CRASH_REPORTING_H_

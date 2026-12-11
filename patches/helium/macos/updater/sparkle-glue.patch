@@ -15,7 +15,7 @@
  void GetInstalledVersion(InstalledVersionCallback callback) {
 +#if BUILDFLAG(ENABLE_SPARKLE)
 +  // Applied on relaunch, so it counts as installed.
-+  if (auto version = helium::GetSparklePendingUpdateVersion()) {
++  if (auto version = almotasafih::GetSparklePendingUpdateVersion()) {
 +    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
 +        FROM_HERE,
 +        base::BindOnce(std::move(callback), InstalledAndCriticalVersion(
@@ -32,24 +32,24 @@
 @@ -298,6 +298,7 @@
  #define IDC_OPEN_OTHER_DEVICE_TAB 40307
  
- #define IDC_HELIUM_SERVICES_OPEN 40700
-+#define IDC_HELIUM_APPROVE_UPDATE 40701
+ #define IDC_ALMOTASAFIH_SERVICES_OPEN 40700
++#define IDC_ALMOTASAFIH_APPROVE_UPDATE 40701
  
  // Spell-check
  #define IDC_SPELLCHECK_SUGGESTION_0     41000
 --- a/chrome/app/chromium_strings.grd
 +++ b/chrome/app/chromium_strings.grd
 @@ -1959,6 +1959,16 @@ Chromium is unable to recover your setti
-         Review Helium services updates
+         Review المتصفح services updates
        </message>
  
-+      <!-- Helium updates that need the user's approval -->
++      <!-- المتصفح updates that need the user's approval -->
 +      <if expr="is_macosx">
-+        <message name="IDS_HELIUM_APPROVE_UPDATE_MENU_ITEM" desc="App menu item that installs a Helium update that couldn't be installed automatically. macOS may ask for an administrator password. Mac-only.">
-+          Update Helium
++        <message name="IDS_ALMOTASAFIH_APPROVE_UPDATE_MENU_ITEM" desc="App menu item that installs a المتصفح update that couldn't be installed automatically. macOS may ask for an administrator password. Mac-only.">
++          Update المتصفح
 +        </message>
-+        <message name="IDS_HELIUM_APPROVE_UPDATE_STATUS" desc="Status on the About page when a Helium update is waiting for the user to install it from the app menu. Mac-only.">
-+          Version <ph name="VERSION">$1<ex>0.22.1.1</ex></ph> needs your approval to install. Choose "Update Helium" in the menu to continue.
++        <message name="IDS_ALMOTASAFIH_APPROVE_UPDATE_STATUS" desc="Status on the About page when a المتصفح update is waiting for the user to install it from the app menu. Mac-only.">
++          Version <ph name="VERSION">$1<ex>0.22.1.1</ex></ph> needs your approval to install. Choose "Update المتصفح" in the menu to continue.
 +        </message>
 +      </if>
 +

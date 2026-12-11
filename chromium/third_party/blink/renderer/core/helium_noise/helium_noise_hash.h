@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,8 +6,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_HELIUM_NOISE_HASH_H_
-#define THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_HELIUM_NOISE_HASH_H_
+#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_ALMOTASAFIH_NOISE_HASH_H_
+#define THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_ALMOTASAFIH_NOISE_HASH_H_
 
 #include <cstdint>
 
@@ -15,14 +15,14 @@
 
 namespace blink {
 
-class HeliumNoiseToken;
+class AlmotasafihNoiseToken;
 
 // Uses the FNV1a hash function as a pseudo-random number generator. The caller
 // should make sure that |Update| is called before the 64 bits of the current
 // token hash have been consumed by |GetValueBelow|.
-class CORE_EXPORT HeliumNoiseHash {
+class CORE_EXPORT AlmotasafihNoiseHash {
  public:
-  explicit HeliumNoiseHash(HeliumNoiseToken token);
+  explicit AlmotasafihNoiseHash(AlmotasafihNoiseToken token);
 
   // Computes a new pseudo-random value by hashing with the provided value.
   void Update(const uint64_t value);
@@ -40,4 +40,4 @@ class CORE_EXPORT HeliumNoiseHash {
 
 }  // namespace blink
 
-#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_HELIUM_NOISE_HASH_H_
+#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_ALMOTASAFIH_NOISE_HASH_H_

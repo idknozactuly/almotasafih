@@ -6,7 +6,7 @@
  #include "chrome/app/vector_icons/vector_icons.h"
 +#include "chrome/browser/ui/color/chrome_color_id.h"
 +#include "chrome/browser/ui/views/frame/contents_container_outline.h"
-+#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
++#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
  #include "chrome/grit/generated_resources.h"
  #include "ui/base/dragdrop/os_exchange_data.h"
  #include "ui/base/l10n/l10n_util.h"
@@ -439,7 +439,7 @@
 +    ":contents_container_outline",
      "//chrome/app:generated_resources",
      "//chrome/app/vector_icons",
-+    "//chrome/browser/ui/views/helium:frame_corner_radius",
++    "//chrome/browser/ui/views/almotasafih:frame_corner_radius",
      "//ui/base",
      "//ui/base:features",
      "//ui/compositor",

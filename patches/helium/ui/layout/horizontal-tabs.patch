@@ -22,7 +22,7 @@
 +    return true;
 +  }
 +
-+  auto* const layout_controller = HeliumLayoutStateController::From(browser);
++  auto* const layout_controller = AlmotasafihLayoutStateController::From(browser);
 +  if (!layout_controller) {
 +    return true;
 +  }
@@ -170,7 +170,7 @@
  #include "chrome/browser/themes/theme_properties.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/color/chrome_color_id.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/layout_constants.h"
  #include "chrome/browser/ui/tabs/features.h"
  #include "chrome/browser/ui/tabs/tab_style.h"
@@ -202,7 +202,7 @@
 +  }
 +
 +  auto* const layout_controller =
-+      HeliumLayoutStateController::From(browser_window_interface);
++      AlmotasafihLayoutStateController::From(browser_window_interface);
 +  if (!layout_controller) {
 +    return true;
 +  }
@@ -233,7 +233,7 @@
      "//base:i18n",
      "//cc/paint",
      "//chrome/app/theme:theme_resources",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//chrome/browser:primitives",
      "//chrome/browser/dictation",
      "//chrome/browser/glic",

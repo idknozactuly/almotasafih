@@ -16,7 +16,7 @@
      return;
  
 +#if BUILDFLAG(ENABLE_WINSPARKLE)
-+  helium::InitializeWinSparkle(profile);
++  almotasafih::InitializeWinSparkle(profile);
 +#endif
 +
    // If Chrome was launched by a Progressive Web App launcher that needs to be
@@ -49,7 +49,7 @@
 +  // elevated apply helper, which waits for this process to exit,
 +  // and relaunches the browser itself. In that case we do not want
 +  // the normal self-relaunch.
-+  if (helium::MaybeElevateSystemUpdateOnRelaunch()) {
++  if (almotasafih::MaybeElevateSystemUpdateOnRelaunch()) {
 +    self_relaunch = false;
 +  }
 +#endif

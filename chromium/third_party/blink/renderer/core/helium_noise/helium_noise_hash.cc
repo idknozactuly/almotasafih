@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,14 +6,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "third_party/blink/renderer/core/helium_noise/helium_noise_hash.h"
+#include "third_party/blink/renderer/core/almotasafih_noise/almotasafih_noise_hash.h"
 
 #include <bit>
 #include <cstdint>
 
 #include "base/check.h"
 #include "base/numerics/safe_conversions.h"
-#include "third_party/blink/public/common/helium_noise/noise_token.h"
+#include "third_party/blink/public/common/almotasafih_noise/noise_token.h"
 
 namespace blink {
 
@@ -23,16 +23,16 @@ namespace {
 constexpr uint64_t kFnvPrime = 0x00000100000001b3;
 }  // namespace
 
-HeliumNoiseHash::HeliumNoiseHash(HeliumNoiseToken token)
+AlmotasafihNoiseHash::AlmotasafihNoiseHash(AlmotasafihNoiseToken token)
     : token_hash_(token.Value()) {}
 
-void HeliumNoiseHash::Update(const uint64_t value) {
+void AlmotasafihNoiseHash::Update(const uint64_t value) {
   token_hash_ ^= value;
   token_hash_ *= kFnvPrime;
   remaining_bits_ = 64;
 }
 
-int HeliumNoiseHash::GetValueBelow(const int max_value) {
+int AlmotasafihNoiseHash::GetValueBelow(const int max_value) {
   if (max_value <= 0) {
     return 0;
   }

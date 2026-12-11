@@ -1,22 +1,22 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "components/helium_services/helium_services_helpers.h"
+#include "components/almotasafih_services/almotasafih_services_helpers.h"
 
 #include <optional>
 
 #include "base/command_line.h"
 #include "base/functional/bind.h"
 #include "base/strings/stringprintf.h"
-#include "components/helium_services/pref_names.h"
-#include "components/helium_services/schema.h"
+#include "components/almotasafih_services/pref_names.h"
+#include "components/almotasafih_services/schema.h"
 #include "components/prefs/pref_service.h"
 #include "net/base/url_util.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"
 
-namespace helium {
+namespace almotasafih {
 #if defined(ARCH_CPU_ARM64)
 #define CPU_ARCH_STR "arm64"
 #elif defined(ARCH_CPU_X86_64)
@@ -28,7 +28,7 @@ namespace helium {
 #endif
 
 #if defined(UPDATES_SUPPORTED)
-constexpr std::string_view kUpdateBaseUrl = "https://updates.helium.computer/";
+constexpr std::string_view kUpdateBaseUrl = "https://updates.almotasafih.computer/";
 constexpr const char kUpdatePath[] =
 #if BUILDFLAG(IS_MAC)
     "mac/appcast-" CPU_ARCH_STR ".xml";
@@ -36,7 +36,7 @@ constexpr const char kUpdatePath[] =
     "win/appcast.xml";
 #endif
 
-// Duplicated from helium_flag_choices.h to avoid importing it.
+// Duplicated from almotasafih_flag_choices.h to avoid importing it.
 constexpr const char kUpdateServerUrlCommandLine[] = "custom-update-server-url";
 #endif
 
@@ -60,7 +60,7 @@ std::optional<GURL> GetValidUserOverridenURL(std::string_view user_url_) {
 
 std::optional<GURL> GetValidUserOverridenURL(const PrefService& prefs) {
     return GetValidUserOverridenURL(
-        prefs.GetString(prefs::kHeliumServicesOrigin)
+        prefs.GetString(prefs::kAlmotasafihServicesOrigin)
     );
 }
 
@@ -70,52 +70,52 @@ GURL GetServicesBaseURL(const PrefService& prefs) {
         return *user_url;
     }
 
-    return GURL(kHeliumDefaultOrigin);
+    return GURL(kAlmotasafihDefaultOrigin);
 }
 
 GURL GetDummyURL() {
-    return GURL(kHeliumDummyOrigin);
+    return GURL(kAlmotasafihDummyOrigin);
 }
 
 bool ShouldAccessServices(const PrefService& prefs) {
-    return prefs.GetBoolean(prefs::kHeliumServicesEnabled) &&
-           prefs.GetBoolean(prefs::kHeliumServicesConsented);
+    return prefs.GetBoolean(prefs::kAlmotasafihServicesEnabled) &&
+           prefs.GetBoolean(prefs::kAlmotasafihServicesConsented);
 }
 
 bool ShouldAccessExtensionService(const PrefService& prefs) {
     return ShouldAccessServices(prefs) &&
-            prefs.GetBoolean(prefs::kHeliumExtProxyEnabled);
+            prefs.GetBoolean(prefs::kAlmotasafihExtProxyEnabled);
 }
 
 bool ShouldAccessDictionaryService(const PrefService& prefs) {
     return ShouldAccessServices(prefs) &&
-            prefs.GetBoolean(prefs::kHeliumSpellcheckEnabled);
+            prefs.GetBoolean(prefs::kAlmotasafihSpellcheckEnabled);
 }
 
 bool ShouldFetchBangs(const PrefService& prefs) {
     return ShouldAccessServices(prefs) &&
-            prefs.GetBoolean(prefs::kHeliumBangsEnabled);
+            prefs.GetBoolean(prefs::kAlmotasafihBangsEnabled);
 }
 
 bool ShouldAccessUpdateService(const PrefService& prefs) {
   return ShouldAccessServices(prefs) &&
-         prefs.GetBoolean(prefs::kHeliumUpdateFetchingEnabled);
+         prefs.GetBoolean(prefs::kAlmotasafihUpdateFetchingEnabled);
 }
 
 bool ShouldAccessComponentUpdateService(const PrefService& prefs) {
     return ShouldAccessServices(prefs) &&
             HasAcceptedSchema(prefs, 1) &&
-            prefs.GetBoolean(prefs::kHeliumUpdateFetchingEnabled);
+            prefs.GetBoolean(prefs::kAlmotasafihUpdateFetchingEnabled);
 }
 
 bool ShouldAccessUBlockAssets(const PrefService& prefs) {
     return ShouldAccessServices(prefs) &&
-            prefs.GetBoolean(prefs::kHeliumUBlockAssetsEnabled);
+            prefs.GetBoolean(prefs::kAlmotasafihUBlockAssetsEnabled);
 }
 
 bool ShouldAccessPushService(const PrefService& prefs) {
   return ShouldAccessServices(prefs) &&
-         prefs.GetBoolean(prefs::kHeliumWebPushEnabled);
+         prefs.GetBoolean(prefs::kAlmotasafihWebPushEnabled);
 }
 
 GURL GetExtensionUpdateURL(const PrefService& prefs) {
@@ -151,9 +151,9 @@ GURL GetBrowserUpdateURL(const PrefService& prefs) {
 #if defined(UPDATES_SUPPORTED)
   const auto* command_line = base::CommandLine::ForCurrentProcess();
   std::string baseUrl(kUpdateBaseUrl);
-  if (command_line->HasSwitch(helium::kUpdateServerUrlCommandLine)) {
+  if (command_line->HasSwitch(almotasafih::kUpdateServerUrlCommandLine)) {
     baseUrl =
-        command_line->GetSwitchValueASCII(helium::kUpdateServerUrlCommandLine);
+        command_line->GetSwitchValueASCII(almotasafih::kUpdateServerUrlCommandLine);
   }
   return GURL(baseUrl).Resolve(kUpdatePath);
 #else
@@ -161,9 +161,9 @@ GURL GetBrowserUpdateURL(const PrefService& prefs) {
 #endif
 }
 
-constexpr char kComponentServerUrl[] = "https://components.helium.computer/";
+constexpr char kComponentServerUrl[] = "https://components.almotasafih.computer/";
 
-// Duplicated from helium_flag_choices.h to avoid importing it.
+// Duplicated from almotasafih_flag_choices.h to avoid importing it.
 constexpr char kComponentServerUrlCommandLine[] = "custom-component-server-url";
 
 std::optional<GURL> GetCustomComponentUpdateURL() {
@@ -189,7 +189,7 @@ GURL GetComponentUpdateURL(const PrefService* prefs) {
     return GURL(kComponentServerUrl);
 }
 
-bool IsHeliumComponentServerURL(const GURL& url) {
+bool IsAlmotasafihComponentServerURL(const GURL& url) {
     return url == GURL(kComponentServerUrl);
 }
 
@@ -206,23 +206,23 @@ GURL GetPushServiceURL(const PrefService& prefs) {
     return GetDummyURL();
   }
 
-  GURL user_url(prefs.GetString(prefs::kHeliumPushServer));
+  GURL user_url(prefs.GetString(prefs::kAlmotasafihPushServer));
   if (user_url.is_valid() &&
       (user_url.SchemeIs(url::kWssScheme) ||
        (user_url.SchemeIs(url::kWsScheme) && net::IsLocalhost(user_url)))) {
     return user_url;
   }
 
-  return GURL(kHeliumDefaultPushServer);
+  return GURL(kAlmotasafihDefaultPushServer);
 }
 
 void ConfigurePrefChangeRegistrarFor(std::string_view pref_name,
     PrefChangeRegistrar& registrar, const base::RepeatingClosure& observer) {
-  registrar.Add(prefs::kHeliumServicesEnabled, observer);
-  registrar.Add(prefs::kHeliumServicesConsented, observer);
-  registrar.Add(prefs::kHeliumServicesOrigin, observer);
-  registrar.Add(prefs::kHeliumSchemaVersion, observer);
+  registrar.Add(prefs::kAlmotasafihServicesEnabled, observer);
+  registrar.Add(prefs::kAlmotasafihServicesConsented, observer);
+  registrar.Add(prefs::kAlmotasafihServicesOrigin, observer);
+  registrar.Add(prefs::kAlmotasafihSchemaVersion, observer);
   registrar.Add(pref_name, observer);
 }
 
-}  // namespace helium
+}  // namespace almotasafih

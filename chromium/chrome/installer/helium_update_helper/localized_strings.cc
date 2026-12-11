@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -12,10 +12,10 @@
 #include "base/i18n/win/embedded_i18n/language_selector.h"
 #include "base/no_destructor.h"
 #include "base/win/current_module.h"
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 #include "chrome/installer/util/installer_util_strings.h"
 
-namespace helium_updater {
+namespace almotasafih_updater {
 
 namespace {
 constexpr base::i18n::LanguageSelector::LangToOffset kLanguageOffsets[] = {
@@ -64,4 +64,4 @@ std::wstring LocalizedString(int base_message_id) {
   return std::wstring();
 }
 
-}  // namespace helium_updater
+}  // namespace almotasafih_updater

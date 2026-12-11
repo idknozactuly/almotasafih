@@ -119,7 +119,7 @@
 +// Whether an update installer at `system_install` scope would target this
 +// browser and its versioned module directory. Includes setup's registry/default
 +// path fallback and environment override. Performs blocking filesystem work.
-+// `version` is the running Helium version, not the registered product version.
++// `version` is the running المتصفح version, not the registered product version.
 +bool CanUpdateInstallation(const base::FilePath& browser_exe,
 +                           const base::FilePath& module_dir,
 +                           const base::Version& version,

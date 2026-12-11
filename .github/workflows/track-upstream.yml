@@ -12,7 +12,7 @@ jobs:
       - uses: actions/github-script@v7
         with:
           script: |
-            const owner = 'imputnet', repo = 'helium';
+            const owner = 'imputnet', repo = 'almotasafih';
             const up = await github.rest.repos.listReleases({ owner, repo, per_page: 1 });
             const latest = up.data[0] && up.data[0].tag_name;
             if (!latest) return core.notice('No upstream release found');

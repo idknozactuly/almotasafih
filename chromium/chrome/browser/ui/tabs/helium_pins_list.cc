@@ -1,15 +1,15 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_list.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_list.h"
 
 #include <algorithm>
 #include <utility>
 
 #include "base/uuid.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
@@ -112,4 +112,4 @@ PinList::iterator PinList::erase(const_iterator position) {
   return pins_.erase(position);
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

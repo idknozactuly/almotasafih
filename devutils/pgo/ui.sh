@@ -7,7 +7,7 @@ browser="$1"
 profile="$2"
 
 "$browser" --user-data-dir="$profile" --no-first-run --ignore-gpu-blocklist \
-    ${HELIUM_PGO_NO_SANDBOX:+--no-sandbox} \
+    ${ALMOTASAFIH_PGO_NO_SANDBOX:+--no-sandbox} \
     --window-size=1500,1000 about:blank >/dev/null 2>&1 &
 pid=$!
 
@@ -64,14 +64,14 @@ new_tab() {
 for _ in 1 2; do
     focus_main
     open en.wikipedia.org/wiki/Main_Page
-    new_tab github.com/imputnet/helium
+    new_tab github.com/imputnet/almotasafih
     new_tab news.ycombinator.com
 
     xdotool key ctrl+t
     xdotool type --delay 60 "wikipedia main"
     sleep 1
     xdotool key Down Down Up Escape Escape
-    xdotool type --delay 60 "helium browser"
+    xdotool type --delay 60 "almotasafih browser"
     sleep 1
     xdotool key Escape Escape ctrl+w
 

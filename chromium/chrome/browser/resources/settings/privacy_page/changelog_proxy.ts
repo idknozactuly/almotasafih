@@ -1,9 +1,9 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
 /**
- * @fileoverview A helper object used from the "Helium services" section
+ * @fileoverview A helper object used from the "المتصفح services" section
  * to request a changelog (if one exists).
  */
 
@@ -11,15 +11,15 @@
 import {sendWithPromise} from 'chrome://resources/js/cr.js';
 // clang-format on
 
-export interface HeliumServicesChangeHandler {
-  // Get the pending changes to Helium services to announce
+export interface AlmotasafihServicesChangeHandler {
+  // Get the pending changes to المتصفح services to announce
   // to the user.
   requestChangelog(): Promise<string[]>;
   acknowledgeChanges(ignoreAllChangelogs: boolean): void;
 }
 
-export class HeliumServicesChangeHandlerImpl implements
-    HeliumServicesChangeHandler {
+export class AlmotasafihServicesChangeHandlerImpl implements
+    AlmotasafihServicesChangeHandler {
   requestChangelog() {
     return sendWithPromise<string[]>('getServicesSchemaChangelog');
   }
@@ -28,13 +28,13 @@ export class HeliumServicesChangeHandlerImpl implements
     chrome.send('updateServicesSchemaVersion', [ignoreAllChangelogs]);
   }
 
-  static getInstance(): HeliumServicesChangeHandler {
-    return instance || (instance = new HeliumServicesChangeHandlerImpl());
+  static getInstance(): AlmotasafihServicesChangeHandler {
+    return instance || (instance = new AlmotasafihServicesChangeHandlerImpl());
   }
 
-  static setInstance(obj: HeliumServicesChangeHandler) {
+  static setInstance(obj: AlmotasafihServicesChangeHandler) {
     instance = obj;
   }
 }
 
-let instance: HeliumServicesChangeHandler|null = null;
+let instance: AlmotasafihServicesChangeHandler|null = null;

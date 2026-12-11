@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
+#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
 
 #include <utility>
 
@@ -11,9 +11,9 @@
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 
-DEFINE_USER_DATA(HeliumLayoutStateController);
+DEFINE_USER_DATA(AlmotasafihLayoutStateController);
 
-HeliumLayoutStateController::HeliumLayoutStateController(
+AlmotasafihLayoutStateController::AlmotasafihLayoutStateController(
     BrowserWindowInterface* browser_window,
     PrefService* pref_service)
     : pref_service_(pref_service),
@@ -22,60 +22,60 @@ HeliumLayoutStateController::HeliumLayoutStateController(
   pref_change_registrar_.Init(pref_service_);
 
   pref_change_registrar_.AddMultiple(
-      {prefs::kHeliumLayout, prefs::kHeliumZenMode},
-      base::BindRepeating(&HeliumLayoutStateController::NotifyStateChanged,
+      {prefs::kAlmotasafihLayout, prefs::kAlmotasafihZenMode},
+      base::BindRepeating(&AlmotasafihLayoutStateController::NotifyStateChanged,
                           base::Unretained(this)));
 }
 
-HeliumLayoutStateController::~HeliumLayoutStateController() = default;
+AlmotasafihLayoutStateController::~AlmotasafihLayoutStateController() = default;
 
 // static
-HeliumLayoutStateController* HeliumLayoutStateController::From(
+AlmotasafihLayoutStateController* AlmotasafihLayoutStateController::From(
     BrowserWindowInterface* browser_window) {
   return Get(browser_window->GetUnownedUserDataHost());
 }
 
-bool HeliumLayoutStateController::IsClassicLayout() const {
-  return GetBrowserLayout() == HeliumLayoutType::kClassic;
+bool AlmotasafihLayoutStateController::IsClassicLayout() const {
+  return GetBrowserLayout() == AlmotasafihLayoutType::kClassic;
 }
 
-bool HeliumLayoutStateController::IsCompactLayout() const {
-  return GetBrowserLayout() == HeliumLayoutType::kCompact;
+bool AlmotasafihLayoutStateController::IsCompactLayout() const {
+  return GetBrowserLayout() == AlmotasafihLayoutType::kCompact;
 }
 
-bool HeliumLayoutStateController::IsVerticalLayout() const {
-  return GetBrowserLayout() == HeliumLayoutType::kVertical;
+bool AlmotasafihLayoutStateController::IsVerticalLayout() const {
+  return GetBrowserLayout() == AlmotasafihLayoutType::kVertical;
 }
 
-bool HeliumLayoutStateController::IsDynamicLayout() const {
-  return GetBrowserLayout() == HeliumLayoutType::kDynamic;
+bool AlmotasafihLayoutStateController::IsDynamicLayout() const {
+  return GetBrowserLayout() == AlmotasafihLayoutType::kDynamic;
 }
 
-bool HeliumLayoutStateController::IsZenModeEnabled() const {
-  return pref_service_->GetBoolean(prefs::kHeliumZenMode);
+bool AlmotasafihLayoutStateController::IsZenModeEnabled() const {
+  return pref_service_->GetBoolean(prefs::kAlmotasafihZenMode);
 }
 
-void HeliumLayoutStateController::SetBrowserLayout(HeliumLayoutType layout) {
-  pref_service_->SetInteger(prefs::kHeliumLayout, std::to_underlying(layout));
+void AlmotasafihLayoutStateController::SetBrowserLayout(AlmotasafihLayoutType layout) {
+  pref_service_->SetInteger(prefs::kAlmotasafihLayout, std::to_underlying(layout));
 }
 
-HeliumLayoutType HeliumLayoutStateController::GetBrowserLayout() const {
-  int layout_value = pref_service_->GetInteger(prefs::kHeliumLayout);
+AlmotasafihLayoutType AlmotasafihLayoutStateController::GetBrowserLayout() const {
+  int layout_value = pref_service_->GetInteger(prefs::kAlmotasafihLayout);
 
-  if (layout_value < std::to_underlying(HeliumLayoutType::kClassic) ||
-      layout_value > std::to_underlying(HeliumLayoutType::kMaxValue)) {
-    return HeliumLayoutType::kClassic;
+  if (layout_value < std::to_underlying(AlmotasafihLayoutType::kClassic) ||
+      layout_value > std::to_underlying(AlmotasafihLayoutType::kMaxValue)) {
+    return AlmotasafihLayoutType::kClassic;
   }
 
-  return static_cast<HeliumLayoutType>(layout_value);
+  return static_cast<AlmotasafihLayoutType>(layout_value);
 }
 
 base::CallbackListSubscription
-HeliumLayoutStateController::RegisterOnStateChanged(
+AlmotasafihLayoutStateController::RegisterOnStateChanged(
     StateChangedCallback callback) {
   return on_state_changed_callback_list_.Add(std::move(callback));
 }
 
-void HeliumLayoutStateController::NotifyStateChanged() {
+void AlmotasafihLayoutStateController::NotifyStateChanged() {
   on_state_changed_callback_list_.Notify(this);
 }

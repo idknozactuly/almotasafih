@@ -10,11 +10,11 @@
  // The brand-specific product name to be included as a component of the install
  // and user data directory paths.
 -inline constexpr wchar_t kProductPathName[] = L"Chromium";
-+inline constexpr wchar_t kProductPathName[] = L"Helium";
++inline constexpr wchar_t kProductPathName[] = L"المتصفح";
  
  // The brand-specific safe browsing client name.
 -inline constexpr char kSafeBrowsingName[] = "chromium";
-+inline constexpr char kSafeBrowsingName[] = "helium";
++inline constexpr char kSafeBrowsingName[] = "almotasafih";
  
  // Note: This list of indices must be kept in sync with the brand-specific
  // resource strings in chrome/installer/util/prebuild/create_string_rc.
@@ -27,19 +27,19 @@
 -        .base_app_id = L"Chromium",                // A distinct base_app_id.
 -        .browser_prog_id_prefix = L"ChromiumHTM",  // Browser ProgID prefix.
 +            L"{FB68A146-637A-48C2-A0C4-1565DE45FEBD}",
-+        .base_app_name = L"Helium",              // A distinct base_app_name.
-+        .base_app_id = L"Helium",                // A distinct base_app_id.
-+        .browser_prog_id_prefix = L"HeliumHTM",  // Browser ProgID prefix.
++        .base_app_name = L"المتصفح",              // A distinct base_app_name.
++        .base_app_id = L"المتصفح",                // A distinct base_app_id.
++        .browser_prog_id_prefix = L"AlmotasafihHTM",  // Browser ProgID prefix.
          .browser_prog_id_description =
 -            L"Chromium HTML Document",  // Browser ProgID description.
 -        .direct_launch_url_scheme = "chromium",
 -        .pdf_prog_id_prefix = L"ChromiumPDF",  // PDF ProgID prefix.
-+            L"Helium HTML Document",  // Browser ProgID description.
-+        .direct_launch_url_scheme = "helium",
-+        .pdf_prog_id_prefix = L"HeliumPDF",  // PDF ProgID prefix.
++            L"المتصفح HTML Document",  // Browser ProgID description.
++        .direct_launch_url_scheme = "almotasafih",
++        .pdf_prog_id_prefix = L"AlmotasafihPDF",  // PDF ProgID prefix.
          .pdf_prog_id_description =
 -            L"Chromium PDF Document",  // PDF ProgID description.
-+            L"Helium PDF Document",  // PDF ProgID description.
++            L"المتصفح PDF Document",  // PDF ProgID description.
          .active_setup_guid =
 -            L"{7D2B3E1D-D096-4594-9D8F-A6667F12E0AC}",  // Active Setup
 +            L"{FB68A146-637A-48C2-A0C4-1565DE45FEBD}",  // Active Setup
@@ -74,7 +74,7 @@
  const wchar_t kSetupExe[] = L"setup.exe";
  // The prefix of the chrome archive resource.
 -const wchar_t kChromeArchivePrefix[] = L"chrome";
-+const wchar_t kChromeArchivePrefix[] = L"helium";
++const wchar_t kChromeArchivePrefix[] = L"almotasafih";
  // The prefix of the installer resource.
  const wchar_t kSetupPrefix[] = L"setup";
  
@@ -85,7 +85,7 @@
  #else
    static const wchar_t kRegistryChromePolicyKey[] =
 -      L"SOFTWARE\\Policies\\Chromium";
-+      L"SOFTWARE\\Policies\\Helium";
++      L"SOFTWARE\\Policies\\المتصفح";
  #endif
    static const wchar_t kMetricsReportingEnabled[] = L"MetricsReportingEnabled";
  
@@ -96,7 +96,7 @@
  CHROME_POLICY_KEY = 'SOFTWARE\\\\Policies\\\\Google\\\\Chrome'
  CHROME_FOR_TESTING_POLICY_KEY = CHROME_POLICY_KEY + ' for Testing'
 -CHROMIUM_POLICY_KEY = 'SOFTWARE\\\\Policies\\\\Chromium'
-+CHROMIUM_POLICY_KEY = 'SOFTWARE\\\\Policies\\\\Helium'
++CHROMIUM_POLICY_KEY = 'SOFTWARE\\\\Policies\\\\المتصفح'
  PLATFORM_STRINGS = {
    'chrome_frame': ['win'],
    'chrome_os': ['chrome_os'],
@@ -108,15 +108,15 @@
  // Elements that make up install paths.
 -const wchar_t kChromeArchive[] = L"chrome.7z";
 -const wchar_t kChromeCompressedArchive[] = L"chrome.packed.7z";
-+const wchar_t kChromeArchive[] = L"helium.7z";
-+const wchar_t kChromeCompressedArchive[] = L"helium.packed.7z";
++const wchar_t kChromeArchive[] = L"almotasafih.7z";
++const wchar_t kChromeCompressedArchive[] = L"almotasafih.packed.7z";
  const char kVisualElements[] = "VisualElements";
  const wchar_t kVisualElementsManifest[] = L"chrome.VisualElementsManifest.xml";
  
  // Sub directory of install source package under install temporary directory.
  const wchar_t kInstallSourceDir[] = L"source";
 -const wchar_t kInstallSourceChromeDir[] = L"Chrome-bin";
-+const wchar_t kInstallSourceChromeDir[] = L"Helium-bin";
++const wchar_t kInstallSourceChromeDir[] = L"المتصفح-bin";
  
  const wchar_t kMediaPlayerRegPath[] =
      L"Software\\Microsoft\\MediaPlayer\\ShimInclusionList";
@@ -127,7 +127,7 @@
        FILE_PATH_LITERAL("chrome_installer.log");
  #else  // BUILDFLAG(CHROMIUM_BRANDING)
 -      FILE_PATH_LITERAL("chromium_installer.log");
-+      FILE_PATH_LITERAL("helium_installer.log");
++      FILE_PATH_LITERAL("almotasafih_installer.log");
  #endif
  
    // Fallback to current directory if getting the secure or temp directory
@@ -139,8 +139,8 @@
    outputs = [
 -    "$root_out_dir/chrome.7z",
 -    "$root_out_dir/chrome.packed.7z",
-+    "$root_out_dir/helium.7z",
-+    "$root_out_dir/helium.packed.7z",
++    "$root_out_dir/almotasafih.7z",
++    "$root_out_dir/almotasafih.packed.7z",
      "$root_out_dir/setup.ex_",
      packed_files_rc_file,
    ]
@@ -151,7 +151,7 @@
  ARCHIVE_SUFFIX = ".7z"
  BSDIFF_EXEC = "bsdiff.exe"
 -CHROME_DIR = "Chrome-bin"
-+CHROME_DIR = "Helium-bin"
++CHROME_DIR = "المتصفح-bin"
  CHROME_PATCH_FILE_SUFFIX = "_patch"  # prefixed by options.output_name
  
  # compressed full archive suffix, will be prefixed by options.output_name
@@ -160,7 +160,7 @@
          '-n',
          '--output_name',
 -        default='chrome',
-+        default='helium',
++        default='almotasafih',
          help='Name used to prefix names of generated archives.',
      )
      parser.add_option(
@@ -180,7 +180,7 @@
      config = {
        'build': 'chromium',
 -      'app_name': 'Chromium',
-+      'app_name': 'Helium' if sys.platform == 'win32' else 'Chromium',
++      'app_name': 'المتصفح' if sys.platform == 'win32' else 'Chromium',
        'doc_url': 'https://chromeenterprise.google/policies/',
        'frame_name': 'Chromium Frame',
        'os_name': 'ChromiumOS',
@@ -189,15 +189,15 @@
          'win': {
 -          'reg_mandatory_key_name': 'Software\\Policies\\Chromium',
 -          'reg_recommended_key_name': 'Software\\Policies\\Chromium\\Recommended',
-+          'reg_mandatory_key_name': 'Software\\Policies\\Helium',
-+          'reg_recommended_key_name': 'Software\\Policies\\Helium\\Recommended',
++          'reg_mandatory_key_name': 'Software\\Policies\\المتصفح',
++          'reg_recommended_key_name': 'Software\\Policies\\المتصفح\\Recommended',
            'mandatory_category_path': ['chromium'],
            'recommended_category_path': ['chromium_recommended'],
            'category_path_strings': {
 -            'chromium': 'Chromium',
 -            'chromium_recommended': 'Chromium - {doc_recommended}',
-+            'chromium': 'Helium',
-+            'chromium_recommended': 'Helium - {doc_recommended}',
++            'chromium': 'المتصفح',
++            'chromium_recommended': 'المتصفح - {doc_recommended}',
            },
            'namespace': 'Chromium.Policies.Chromium',
          },

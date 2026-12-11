@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_COMPONENT_UPDATER_HELIUM_WIDEVINE_INSTALL_H_
-#define CHROME_BROWSER_COMPONENT_UPDATER_HELIUM_WIDEVINE_INSTALL_H_
+#ifndef CHROME_BROWSER_COMPONENT_UPDATER_ALMOTASAFIH_WIDEVINE_INSTALL_H_
+#define CHROME_BROWSER_COMPONENT_UPDATER_ALMOTASAFIH_WIDEVINE_INSTALL_H_
 
 #include "base/functional/callback_forward.h"
 #include "components/update_client/update_client.h"
@@ -68,7 +68,7 @@ bool StartRegistration();
 // withdrawn meanwhile.
 void OnRegistered(ComponentUpdateService* service);
 
-// Installer attributes for Widevine update checks. Helium's component server
+// Installer attributes for Widevine update checks. المتصفح's component server
 // only serves Widevine to checks that say the user agreed to install it.
 update_client::InstallerAttributes GetInstallerAttributes();
 
@@ -96,4 +96,4 @@ void OnUninstalled();
 
 }  // namespace component_updater
 
-#endif  // CHROME_BROWSER_COMPONENT_UPDATER_HELIUM_WIDEVINE_INSTALL_H_
+#endif  // CHROME_BROWSER_COMPONENT_UPDATER_ALMOTASAFIH_WIDEVINE_INSTALL_H_

@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -15,19 +15,19 @@
 #include "base/strings/string_util_win.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 #include "third_party/boringssl/src/include/openssl/curve25519.h"
 
-namespace helium_updater {
+namespace almotasafih_updater {
 
 namespace {
 
 bool SignerOrgMatches(PCCERT_CONTEXT cert) {
-  wchar_t org[std::size(HELIUM_AUTHENTICODE_ORG) + 1] = {};
+  wchar_t org[std::size(ALMOTASAFIH_AUTHENTICODE_ORG) + 1] = {};
   ::CertGetNameStringW(cert, CERT_NAME_ATTR_TYPE, 0,
                        const_cast<char*>(szOID_ORGANIZATION_NAME), org,
                        std::size(org));
-  return base::EqualsCaseInsensitiveASCII(org, HELIUM_AUTHENTICODE_ORG);
+  return base::EqualsCaseInsensitiveASCII(org, ALMOTASAFIH_AUTHENTICODE_ORG);
 }
 
 std::pair<bool, bool> VerifyAuthenticode(HANDLE file,
@@ -82,7 +82,7 @@ bool VerifyEdDSA(base::span<const uint8_t> payload,
   std::string signature;
   std::string pubkey;
   if (!base::Base64Decode(signature_b64, &signature) ||
-      !base::Base64Decode(HELIUM_EDDSA_PUBKEY, &pubkey)) {
+      !base::Base64Decode(ALMOTASAFIH_EDDSA_PUBKEY, &pubkey)) {
     return false;
   }
 
@@ -115,4 +115,4 @@ bool VerifyPayload(HANDLE file,
   return org_matches || VerifyEdDSA(bytes, signature_b64);
 }
 
-}  // namespace helium_updater
+}  // namespace almotasafih_updater

@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -31,9 +31,9 @@ constexpr auto kAlgorithm = crypto::aead::AES_256_GCM_SIV;
 constexpr size_t kNonceBytes = 12;
 constexpr size_t kAuthenticationTagBytes = 16;
 constexpr std::string_view kKeyInfo =
-    "helium-private-sync-v1/object-aead/aes-256-gcm-siv";
+    "almotasafih-private-sync-v1/object-aead/aes-256-gcm-siv";
 constexpr std::string_view kAssociatedDataPrefix =
-    "helium-private-sync-v1/object/";
+    "almotasafih-private-sync-v1/object/";
 
 static_assert(kNonceBytes + kAuthenticationTagBytes ==
               kSyncVaultContainerOverheadBytes);

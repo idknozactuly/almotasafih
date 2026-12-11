@@ -7,8 +7,8 @@
 +// Controls whether desktop crash reports are disabled, offered to the user, or
 +// uploaded automatically. This preference is registered in Local State and is
 +// shared by all profiles.
-+inline constexpr char kHeliumCrashReportingMode[] =
-+    "helium.crash_reporting.mode";
++inline constexpr char kAlmotasafihCrashReportingMode[] =
++    "almotasafih.crash_reporting.mode";
 +
  // An int pref that controls the voice typing feature. This is managed by
  // enterprise policy.
@@ -19,7 +19,7 @@
  #include "chrome/browser/component_updater/component_updater_prefs.h"
  #include "chrome/browser/context_hub/prefs.h"
  #include "chrome/browser/contextual_cueing/prefs.h"
-+#include "chrome/browser/crash_upload_list/helium_crash_reporting.h"
++#include "chrome/browser/crash_upload_list/almotasafih_crash_reporting.h"
  #include "chrome/browser/download/download_prefs.h"
  #include "chrome/browser/engagement/important_sites_util.h"
  #include "chrome/browser/enterprise/util/managed_browser_utils.h"
@@ -28,8 +28,8 @@
    browser_shutdown::RegisterPrefs(registry);
    BrowserProcessImpl::RegisterPrefs(registry);
 +  registry->RegisterIntegerPref(
-+      prefs::kHeliumCrashReportingMode,
-+      static_cast<int>(helium::CrashReportingMode::kAsk));
++      prefs::kAlmotasafihCrashReportingMode,
++      static_cast<int>(almotasafih::CrashReportingMode::kAsk));
    ChromeContentBrowserClient::RegisterLocalStatePrefs(registry);
  #if BUILDFLAG(CHROME_FOR_TESTING)
    chrome_for_testing::RegisterPrefs(registry);
@@ -39,7 +39,7 @@
  #include "chrome/browser/browser_process_impl.h"
  #include "chrome/browser/chrome_browser_main_extra_parts.h"
  #include "chrome/browser/component_updater/registration.h"
-+#include "chrome/browser/crash_upload_list/helium_crash_reporting.h"
++#include "chrome/browser/crash_upload_list/almotasafih_crash_reporting.h"
  #include "chrome/browser/enterprise/browser_management/management_service_factory.h"
  #include "chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.h"
  #include "chrome/browser/first_run/bookmark_importer.h"
@@ -47,7 +47,7 @@
      browser_process_->Init();
    }
  
-+  helium::InitializeCrashReportingMode();
++  almotasafih::InitializeCrashReportingMode();
 +
  #if !BUILDFLAG(IS_CHROMEOS)
    std::optional<std::string> managed_by =
@@ -87,7 +87,7 @@
 +#endif
 +
 +#if defined(OFFICIAL_BUILD)
-+  return "https://crash.helium.computer/crash";
++  return "https://crash.almotasafih.computer/crash";
  #else
    return std::string();
  #endif
@@ -129,7 +129,7 @@
 +}  // namespace
 +
 +void SetUploadConsent(bool) {
-+  // Helium manages crash upload consent through SetUploadConsentFromUser(),
++  // المتصفح manages crash upload consent through SetUploadConsentFromUser(),
 +  // this function is stubbed out and the callers are ignored.
  }
  
@@ -200,8 +200,8 @@
  // running.
  void SetUploadConsent(bool consent);
  
-+// Enables or disables uploads in response to Helium's explicit user consent.
-+// Unlike SetUploadConsent(), this must only be called from Helium-owned UI.
++// Enables or disables uploads in response to المتصفح's explicit user consent.
++// Unlike SetUploadConsent(), this must only be called from المتصفح-owned UI.
 +void SetUploadConsentFromUser(bool consent);
 +
  #endif  // !BUILDFLAG(IS_CHROMEOS)
@@ -233,7 +233,7 @@
  
  namespace internal {
  
-+// Applies explicit Helium user consent in the module that owns the Crashpad
++// Applies explicit المتصفح user consent in the module that owns the Crashpad
 +// database. On Windows this is invoked through chrome_elf.dll.
 +void SetUploadConsentFromUserImpl(bool consent);
 +
@@ -246,8 +246,8 @@
    sources = [
      "crash_upload_list.cc",
      "crash_upload_list.h",
-+    "helium_crash_reporting.cc",
-+    "helium_crash_reporting.h",
++    "almotasafih_crash_reporting.cc",
++    "almotasafih_crash_reporting.h",
    ]
  
    if (is_android) {
@@ -346,7 +346,7 @@
  void SetUploadConsent_ExportThunk(bool consent);
  
 +// This function may be invoked across module boundaries to update upload
-+// consent granted explicitly through Helium's crash reporting UI.
++// consent granted explicitly through المتصفح's crash reporting UI.
 +void SetUploadConsentFromUser_ExportThunk(bool consent);
 +
  // Returns the current upload consent state.

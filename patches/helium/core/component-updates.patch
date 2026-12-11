@@ -25,8 +25,8 @@
  #include "chrome/common/chrome_paths.h"
  #include "components/component_updater/component_updater_command_line_config_policy.h"
  #include "components/component_updater/configurator_impl.h"
-+#include "components/helium_services/component_keys.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/component_keys.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "components/prefs/pref_service.h"
  #include "components/services/patch/content/patch_service.h"
  #include "components/services/unzip/content/unzip_service.h"
@@ -71,13 +71,13 @@
  std::vector<GURL> ChromeConfigurator::UpdateUrl() const {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 -  return configurator_impl_.UpdateUrl();
-+  return {helium::GetComponentUpdateURL(GetProfilePrefs())};
++  return {almotasafih::GetComponentUpdateURL(GetProfilePrefs())};
  }
  
  std::vector<GURL> ChromeConfigurator::PingUrl() const {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 -  return configurator_impl_.PingUrl();
-+  return {helium::GetComponentUpdateURL(GetProfilePrefs())};
++  return {almotasafih::GetComponentUpdateURL(GetProfilePrefs())};
  }
  
  std::string ChromeConfigurator::GetProdId() const {
@@ -86,18 +86,18 @@
  bool ChromeConfigurator::EnabledCupSigning() const {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 -  return configurator_impl_.EnabledCupSigning();
-+  // Only Helium's component server signs, see GetCupKey().
++  // Only المتصفح's component server signs, see GetCupKey().
 +  return false;
 +}
 +
 +std::optional<update_client::CupKey> ChromeConfigurator::GetCupKey(
 +    const GURL& url) const {
 +  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-+  // Other servers can't sign with Helium's key.
-+  if (!helium::IsHeliumComponentServerURL(url)) {
++  // Other servers can't sign with المتصفح's key.
++  if (!almotasafih::IsAlmotasafihComponentServerURL(url)) {
 +    return std::nullopt;
 +  }
-+  return update_client::CupKey{helium::kCupKeyVersion, helium::kCupPublicKey};
++  return update_client::CupKey{almotasafih::kCupKeyVersion, almotasafih::kCupPublicKey};
  }
  
  PrefService* ChromeConfigurator::GetPrefService() const {
@@ -140,8 +140,8 @@
        <message name="IDS_COMPONENTS_SVC_STATUS_UPDATE_ERROR" desc="Service Status">
          Update error
        </message>
-+      <message name="IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES" desc="Service Status">
-+        Component updates are disabled. See Helium services in settings.
++      <message name="IDS_COMPONENTS_SVC_STATUS_ERROR_ALMOTASAFIH_SERVICES" desc="Service Status">
++        Component updates are disabled. See المتصفح services in settings.
 +      </message>
        <message name="IDS_COMPONENTS_UNKNOWN" desc="Service Status">
          Unknown
@@ -154,7 +154,7 @@
  #include "build/build_config.h"
 +#include "chrome/browser/profiles/profile.h"
  #include "chrome/grit/generated_resources.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
 +#include "components/prefs/pref_service.h"
  #include "components/component_updater/component_updater_switches.h"
  #include "components/update_client/crx_update_item.h"
@@ -173,9 +173,9 @@
 +
 +    if (profile) {
 +      PrefService* prefs = profile->GetPrefs();
-+      if (prefs && !helium::ShouldAccessComponentUpdateService(*prefs)) {
++      if (prefs && !almotasafih::ShouldAccessComponentUpdateService(*prefs)) {
 +        return l10n_util::GetStringUTF16(
-+          IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES);
++          IDS_COMPONENTS_SVC_STATUS_ERROR_ALMOTASAFIH_SERVICES);
 +      }
 +    }
 +  }
@@ -226,7 +226,7 @@
  #include "base/threading/scoped_blocking_call.h"
  #include "components/component_updater/component_installer.h"
  #include "components/component_updater/component_updater_service.h"
-+#include "components/helium_services/component_keys.h"
++#include "components/almotasafih_services/component_keys.h"
  #include "content/public/browser/browser_thread.h"
  #include "content/public/browser/network_service_instance.h"
  #include "net/cert/crl_set.h"
@@ -250,7 +250,7 @@
  
  void CRLSetPolicy::GetHash(std::vector<uint8_t>* hash) const {
 -  hash->assign_range(kCrlSetPublicKeySHA256);
-+  hash->assign_range(helium::kOpenCRLSetPublicKeySHA256);
++  hash->assign_range(almotasafih::kOpenCRLSetPublicKeySHA256);
  }
  
  std::string CRLSetPolicy::GetName() const {
@@ -260,7 +260,7 @@
  #include "components/component_updater/component_updater_utils.h"
  #include "components/component_updater/pref_names.h"
  #include "components/component_updater/required_components_controller.h"
-+#include "components/helium_services/component_keys.h"
++#include "components/almotasafih_services/component_keys.h"
  #include "components/prefs/pref_registry_simple.h"
  #include "components/prefs/pref_service.h"
  #include "components/update_client/configurator.h"
@@ -268,10 +268,10 @@
        component.allow_updates_on_metered_connection;
  
    crx.brand = brand_;
-+  // Helium signs its own components, which carry no Google publisher proof.
++  // المتصفح signs its own components, which carry no Google publisher proof.
    crx.crx_format_requirement =
 -      crx_file::VerifierFormat::CRX3_WITH_PUBLISHER_PROOF;
-+      helium::IsSignedByHelium(component.public_key_hash)
++      almotasafih::IsSignedByالمتصفح(component.public_key_hash)
 +          ? crx_file::VerifierFormat::CRX3
 +          : crx_file::VerifierFormat::CRX3_WITH_PUBLISHER_PROOF;
  
@@ -283,7 +283,7 @@
      "//base",
      "//build:branding_buildflags",
      "//components/crx_file",
-+    "//components/helium_services",
++    "//components/almotasafih_services",
      "//components/prefs",
      "//components/update_client",
      "//components/version_info",
@@ -293,7 +293,7 @@
      "//components/commerce/core:commerce_heuristics_data",
      "//components/commerce/core:feature_list",
      "//components/embedder_support/origin_trials",
-+    "//components/helium_services",
++    "//components/almotasafih_services",
      "//components/on_device_translation/buildflags",
      "//components/optimization_guide/core",
      "//components/optimization_guide/proto:optimization_guide_proto",
@@ -398,7 +398,7 @@
 @@ -1,5 +1,6 @@
  include_rules = [
    "+components/crx_file",
-+  "+components/helium_services/component_keys.h",
++  "+components/almotasafih_services/component_keys.h",
    "+components/prefs",
    "+components/update_client",
    "+components/version_info",
@@ -408,7 +408,7 @@
    "+components/private_verification_tokens/common",
    "+components/fingerprinting_protection_filter/common",
    "+components/cdm/common",
-+  "+components/helium_services",
++  "+components/almotasafih_services",
    "+components/live_caption",
    "+components/webapps/isolated_web_apps",
    "+components/soda",

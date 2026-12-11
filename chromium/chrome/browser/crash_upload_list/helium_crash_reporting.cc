@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/crash_upload_list/helium_crash_reporting.h"
+#include "chrome/browser/crash_upload_list/almotasafih_crash_reporting.h"
 
 #include <vector>
 
@@ -16,7 +16,7 @@
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 
-namespace helium {
+namespace almotasafih {
 
 namespace {
 
@@ -49,7 +49,7 @@ CrashReportingMode GetCrashReportingMode() {
   CHECK(local_state);
 
   const int value =
-      local_state->GetInteger(prefs::kHeliumCrashReportingMode);
+      local_state->GetInteger(prefs::kAlmotasafihCrashReportingMode);
   CHECK(IsValidCrashReportingMode(value));
 
   return static_cast<CrashReportingMode>(value);
@@ -74,12 +74,12 @@ void InitializeCrashReportingMode() {
   }
 
   const int stored_mode =
-      local_state->GetInteger(prefs::kHeliumCrashReportingMode);
+      local_state->GetInteger(prefs::kAlmotasafihCrashReportingMode);
   if (!IsValidCrashReportingMode(stored_mode)) {
     LOG(ERROR) << "Invalid crash reporting mode " << stored_mode
                << "; resetting to default";
     local_state->SetInteger(
-        prefs::kHeliumCrashReportingMode,
+        prefs::kAlmotasafihCrashReportingMode,
         static_cast<int>(CrashReportingMode::kAsk));
   }
 
@@ -89,7 +89,7 @@ void InitializeCrashReportingMode() {
           metrics::prefs::kMetricsReportingEnabled)) {
     policy_registrar->Add(
         metrics::prefs::kMetricsReportingEnabled,
-        base::BindRepeating(&helium::InitializeCrashReportingMode));
+        base::BindRepeating(&almotasafih::InitializeCrashReportingMode));
   }
 
   crash_reporter::SetUploadConsentFromUser(false);
@@ -139,11 +139,11 @@ void SetCrashReportingMode(CrashReportingMode mode) {
     return;
   }
 
-  local_state->SetInteger(prefs::kHeliumCrashReportingMode,
+  local_state->SetInteger(prefs::kAlmotasafihCrashReportingMode,
                           static_cast<int>(mode));
   if (mode == CrashReportingMode::kAutomatic) {
     crash_reporter::SetUploadConsentFromUser(true);
   }
 }
 
-}  // namespace helium
+}  // namespace almotasafih

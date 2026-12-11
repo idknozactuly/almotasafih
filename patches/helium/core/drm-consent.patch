@@ -5,12 +5,12 @@
  // These are attached to the machine/installation
  
 +// Whether the user has agreed to download and use Widevine.
-+inline constexpr char kHeliumWidevineConsent[] = "helium.widevine_consent";
++inline constexpr char kAlmotasafihWidevineConsent[] = "almotasafih.widevine_consent";
 +
 +// Whether sites may play protected content. Widevine is installed for the
 +// whole browser, so this applies to every profile.
-+inline constexpr char kHeliumProtectedContentEnabled[] =
-+    "helium.protected_content_enabled";
++inline constexpr char kAlmotasafihProtectedContentEnabled[] =
++    "almotasafih.protected_content_enabled";
 +
  // A time pref storing the last time an audio input stream was created.
  inline constexpr char kAudioInputStreamLastTimeCreated[] =
@@ -23,7 +23,7 @@
    WEBAUTHN_AMBIENT_SIGNIN_DATA,
 +
 +  // Permission to use the Widevine CDM.
-+  HELIUM_DRM,
++  ALMOTASAFIH_DRM,
  };
  // LINT.ThenChange(//components/content_settings/core/common/content_settings_uma_constants.h:kContentSettingsTypeToHistogramValue)
 --- a/components/content_settings/core/browser/content_settings_registry.cc
@@ -32,7 +32,7 @@
             ContentSettingsInfo::INHERIT_IN_INCOGNITO,
             PermissionSettingsInfo::EXCEPTIONS_ON_SECURE_AND_INSECURE_ORIGINS);
  
-+  Register(ContentSettingsType::HELIUM_DRM, "helium-drm", CONTENT_SETTING_ASK,
++  Register(ContentSettingsType::ALMOTASAFIH_DRM, "almotasafih-drm", CONTENT_SETTING_ASK,
 +           WebsiteSettingsInfo::UNSYNCABLE, /*allowlisted_primary_schemes=*/{},
 +           {CONTENT_SETTING_ALLOW, CONTENT_SETTING_BLOCK, CONTENT_SETTING_ASK},
 +           WebsiteSettingsInfo::REQUESTING_ORIGIN_ONLY_SCOPE,
@@ -40,7 +40,7 @@
 +           ContentSettingsInfo::INHERIT_IF_LESS_PERMISSIVE,
 +           PermissionSettingsInfo::EXCEPTIONS_ON_SECURE_ORIGINS_ONLY);
 +
-   Register(ContentSettingsType::HELIUM_NOISE, "helium-noise",
+   Register(ContentSettingsType::ALMOTASAFIH_NOISE, "almotasafih-noise",
             CONTENT_SETTING_ALLOW, WebsiteSettingsInfo::UNSYNCABLE,
             /*allowlisted_primary_schemes=*/{},
 --- a/components/content_settings/core/common/content_settings_uma_constants.h
@@ -48,9 +48,9 @@
 @@ -21,6 +21,8 @@ namespace content_settings {
  inline constexpr auto kContentSettingsTypeToHistogramValue =
      base::MakeFixedFlatMap<ContentSettingsType, int>({
-         {ContentSettingsType::HELIUM_NOISE, 1000},
+         {ContentSettingsType::ALMOTASAFIH_NOISE, 1000},
 +        // Values above 1000 exceed the histogram bucket limit.
-+        {ContentSettingsType::HELIUM_DRM, 999},
++        {ContentSettingsType::ALMOTASAFIH_DRM, 999},
          // Cookies was previously logged to bucket 0, which is not a valid
          // bucket
          // for linear histograms.
@@ -60,8 +60,8 @@
    <int value="146" label="Inline cue menu"/>
    <int value="147" label="Suspicious site warning data"/>
    <int value="148" label="WebAuthn ambient sign-in data"/>
-+  <int value="999" label="Helium DRM"/>
-   <int value="1000" label="Helium Noise"/>
++  <int value="999" label="المتصفح DRM"/>
+   <int value="1000" label="المتصفح Noise"/>
  </enum>
  
 --- a/chrome/browser/BUILD.gn
@@ -70,7 +70,7 @@
      "//chrome/browser/lookalikes",
      "//chrome/browser/media",
      "//chrome/browser/media:audio_process_ml_model_forwarder",
-+    "//chrome/browser/media:helium_widevine",
++    "//chrome/browser/media:almotasafih_widevine",
      "//chrome/browser/media/prefs",
      "//chrome/browser/media/router",
      "//chrome/browser/media/router:media_router_feature",
@@ -88,10 +88,10 @@
    ]
  }
  
-+source_set("helium_widevine") {
++source_set("almotasafih_widevine") {
 +  sources = [
-+    "helium_widevine.cc",
-+    "helium_widevine.h",
++    "almotasafih_widevine.cc",
++    "almotasafih_widevine.h",
 +  ]
 +  public_deps = [ "//components/content_settings/core/common" ]
 +  deps = [
@@ -121,7 +121,7 @@
  #endif  // BUILDFLAG(IS_CHROMEOS)
    friend class IwaKeyDistributionComponentInstallerPolicy;
    friend class PlatformRuntimeComponentInstallerPolicy;
-+  friend class HeliumWidevineInstaller;
++  friend class AlmotasafihWidevineInstaller;
    friend void UpdateAIEmbeddingsComponentOnDemand(Priority priority,
                                                    Callback callback);
  
@@ -133,7 +133,7 @@
    if (enable_library_cdms && enable_widevine && enable_widevine_cdm_component) {
 -    public += [ "widevine_cdm_component_installer.h" ]
 +    public += [
-+      "helium_widevine_install.h",
++      "almotasafih_widevine_install.h",
 +      "widevine_cdm_component_installer.h",
 +    ]
    }
@@ -145,7 +145,7 @@
    if (enable_library_cdms && enable_widevine && enable_widevine_cdm_component) {
 -    sources += [ "widevine_cdm_component_installer.cc" ]
 +    sources += [
-+      "helium_widevine_install.cc",
++      "almotasafih_widevine_install.cc",
 +      "widevine_cdm_component_installer.cc",
 +    ]
      deps += [
@@ -157,7 +157,7 @@
  #include "base/version.h"
  #include "build/build_config.h"
  #include "build/chromeos_buildflags.h"
-+#include "chrome/browser/component_updater/helium_widevine_install.h"
++#include "chrome/browser/component_updater/almotasafih_widevine_install.h"
  #include "components/cdm/common/cdm_manifest.h"
  #include "components/component_updater/component_installer.h"
  #include "components/component_updater/component_updater_service.h"
@@ -367,7 +367,7 @@
  #include "chrome/browser/loader/keep_alive_request_tracker.h"
  #include "chrome/browser/media/audio_service_util.h"
  #include "chrome/browser/media/autoplay_policy_status_observer.h"
-+#include "chrome/browser/media/helium_widevine.h"
++#include "chrome/browser/media/almotasafih_widevine.h"
  #include "chrome/browser/media/media_engagement_service.h"
  #include "chrome/browser/media/prefs/capture_device_ranking.h"
  #include "chrome/browser/media/router/media_router_feature.h"
@@ -375,8 +375,8 @@
  // static
  void ChromeContentBrowserClient::RegisterLocalStatePrefs(
      PrefRegistrySimple* registry) {
-+  registry->RegisterBooleanPref(prefs::kHeliumWidevineConsent, false);
-+  registry->RegisterBooleanPref(prefs::kHeliumProtectedContentEnabled, true);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihWidevineConsent, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihProtectedContentEnabled, true);
    registry->RegisterFilePathPref(prefs::kDiskCacheDir, base::FilePath());
    registry->RegisterIntegerPref(prefs::kDiskCacheSize, 0);
    registry->RegisterStringPref(prefs::kIsolateOrigins, std::string());
@@ -386,7 +386,7 @@
  
 +bool ChromeContentBrowserClient::IsWidevineAllowed(
 +    content::RenderFrameHost& frame) {
-+  return helium::IsWidevineAllowed(frame);
++  return almotasafih::IsWidevineAllowed(frame);
 +}
 +
  content::MediaObserver* ChromeContentBrowserClient::GetMediaObserver() {
@@ -416,7 +416,7 @@
    // Added 11/2026.
    profile_prefs->ClearPref(kGlicPromotionSourceCohort);
  
-+  // Added 12/2026. Protected content became a browser-wide setting in Helium,
++  // Added 12/2026. Protected content became a browser-wide setting in المتصفح,
 +  // which replaces the profile one. It starts out off if a profile had turned
 +  // it off, unless the user has already chosen the browser-wide setting or
 +  // installed Widevine.
@@ -424,10 +424,10 @@
 +    profile_prefs->ClearPref(prefs::kEnableEncryptedMedia);
 +
 +    PrefService* local_state = g_browser_process->local_state();
-+    if (local_state->FindPreference(prefs::kHeliumProtectedContentEnabled)
++    if (local_state->FindPreference(prefs::kAlmotasafihProtectedContentEnabled)
 +            ->IsDefaultValue() &&
-+        !local_state->GetBoolean(prefs::kHeliumWidevineConsent)) {
-+      local_state->SetBoolean(prefs::kHeliumProtectedContentEnabled, false);
++        !local_state->GetBoolean(prefs::kAlmotasafihWidevineConsent)) {
++      local_state->SetBoolean(prefs::kAlmotasafihProtectedContentEnabled, false);
 +    }
 +  }
 +
@@ -440,7 +440,7 @@
  #include "chrome/browser/lifetime/browser_shutdown.h"
  #include "chrome/browser/media/audio_process_ml_model_forwarder.h"
  #include "chrome/browser/media/chrome_media_session_client.h"
-+#include "chrome/browser/media/helium_widevine.h"
++#include "chrome/browser/media/almotasafih_widevine.h"
  #include "chrome/browser/media/router/providers/cast/dual_media_sink_service.h"
  #include "chrome/browser/media/webrtc/webrtc_event_log_manager.h"
  #include "chrome/browser/media/webrtc/webrtc_log_uploader.h"
@@ -449,8 +449,8 @@
    MigrateObsoleteLocalStatePrefs(local_state());
    pref_change_registrar_.Init(local_state());
 +  pref_change_registrar_.Add(
-+      prefs::kHeliumProtectedContentEnabled,
-+      base::BindRepeating(&helium::OnProtectedContentChanged));
++      prefs::kAlmotasafihProtectedContentEnabled,
++      base::BindRepeating(&almotasafih::OnProtectedContentChanged));
  
  #if BUILDFLAG(IS_ANDROID)
    chrome_browser_prefs::OnLocalStatePrefsLoaded();
@@ -459,7 +459,7 @@
 @@ -158,9 +158,6 @@ void UpdateFromSystemSettings(blink::Ren
        pref_service->GetBoolean(prefs::kEnableDoNotTrack);
    prefs->enable_global_privacy_control =
-       pref_service->GetBoolean(prefs::kHeliumGlobalPrivacyControl);
+       pref_service->GetBoolean(prefs::kAlmotasafihGlobalPrivacyControl);
 -  prefs->enable_encrypted_media =
 -      pref_service->GetBoolean(prefs::kEnableEncryptedMedia);
 -
@@ -472,7 +472,7 @@
          ConvertExplicitlyAllowedNetworkPortsPref(local_state);
 +
 +    prefs->enable_encrypted_media =
-+        local_state->GetBoolean(prefs::kHeliumProtectedContentEnabled);
++        local_state->GetBoolean(prefs::kAlmotasafihProtectedContentEnabled);
    }
  
    prefs->view_source_line_wrap_enabled =
@@ -492,7 +492,7 @@
      local_state_pref_change_registrar_.Add(
          prefs::kExplicitlyAllowedNetworkPorts, renderer_callback);
 +    local_state_pref_change_registrar_.Add(
-+        prefs::kHeliumProtectedContentEnabled, renderer_callback);
++        prefs::kAlmotasafihProtectedContentEnabled, renderer_callback);
    }
  }
  

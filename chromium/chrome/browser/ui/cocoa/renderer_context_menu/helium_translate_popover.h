@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_HELIUM_TRANSLATE_POPOVER_H_
-#define CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_HELIUM_TRANSLATE_POPOVER_H_
+#ifndef CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_ALMOTASAFIH_TRANSLATE_POPOVER_H_
+#define CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_ALMOTASAFIH_TRANSLATE_POPOVER_H_
 
 #import <Cocoa/Cocoa.h>
 
@@ -12,7 +12,7 @@
 // or the source window closes. The controller keeps itself alive (NSPopover's
 // delegate is a weak reference) until the popover closes, so callers do not
 // need to retain it.
-@interface HeliumTranslatePopover : NSObject <NSPopoverDelegate>
+@interface AlmotasafihTranslatePopover : NSObject <NSPopoverDelegate>
 
 // Closes any translation popover that is currently visible. Keeps at most one
 // popover alive so repeated context menu actions do not stack popovers.
@@ -29,4 +29,4 @@
 
 @end
 
-#endif  // CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_HELIUM_TRANSLATE_POPOVER_H_
+#endif  // CHROME_BROWSER_UI_COCOA_RENDERER_CONTEXT_MENU_ALMOTASAFIH_TRANSLATE_POPOVER_H_

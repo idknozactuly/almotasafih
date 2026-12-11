@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -9,23 +9,23 @@
 #include "content/public/browser/web_ui_controller.h"
 #include "content/public/browser/webui_config.h"
 
-class HeliumOnboardingPage;
+class AlmotasafihOnboardingPage;
 
-class HeliumOnboardingPageConfig
-    : public content::DefaultWebUIConfig<HeliumOnboardingPage> {
+class AlmotasafihOnboardingPageConfig
+    : public content::DefaultWebUIConfig<AlmotasafihOnboardingPage> {
  public:
-  HeliumOnboardingPageConfig()
-      : DefaultWebUIConfig(content::kChromeUIScheme, chrome::kHeliumSetupHost) {
+  AlmotasafihOnboardingPageConfig()
+      : DefaultWebUIConfig(content::kChromeUIScheme, chrome::kAlmotasafihSetupHost) {
   }
 };
 
-class HeliumOnboardingPage : public content::WebUIController {
+class AlmotasafihOnboardingPage : public content::WebUIController {
  public:
-  explicit HeliumOnboardingPage(content::WebUI* web_ui);
+  explicit AlmotasafihOnboardingPage(content::WebUI* web_ui);
 
-  HeliumOnboardingPage(const HeliumOnboardingPage&) = delete;
-  HeliumOnboardingPage& operator=(const HeliumOnboardingPage&) = delete;
-  ~HeliumOnboardingPage() override;
+  AlmotasafihOnboardingPage(const AlmotasafihOnboardingPage&) = delete;
+  AlmotasafihOnboardingPage& operator=(const AlmotasafihOnboardingPage&) = delete;
+  ~AlmotasafihOnboardingPage() override;
 };
 
 #endif  // CHROME_BROWSER_UI_WEBUI_ONBOARDING_ONBOARDING_PAGE_UI_H_

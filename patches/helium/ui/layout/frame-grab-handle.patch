@@ -4,7 +4,7 @@
  #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/frame/window_frame_util.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/immersive/immersive_mode_controller.h"
  #include "chrome/browser/ui/layout_constants.h"
  #include "chrome/browser/ui/tabs/features.h"
@@ -28,7 +28,7 @@
 -    return gfx::Size(42, 0);
 +    // Show the grab handle only in Classic layout
 +    if (browser_) {
-+      auto* controller = HeliumLayoutStateController::From(browser_);
++      auto* controller = AlmotasafihLayoutStateController::From(browser_);
 +      if (controller && controller->IsClassicLayout()) {
 +        return gfx::Size(27, 0);
 +      }
@@ -70,7 +70,7 @@
      "//chrome/browser/ui/actions:actions_headers",
      "//chrome/browser/ui/browser_window",
      "//chrome/browser/ui/frame",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//chrome/browser/ui/immersive:immersive_mode_controller",
      "//chrome/browser/ui/tabs:features",
      "//chrome/browser/ui/tabs:tab_strip",

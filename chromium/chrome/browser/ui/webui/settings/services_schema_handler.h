@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -15,13 +15,13 @@
 class Profile;
 class PrefService;
 
-class HeliumServicesSchemaHandler : public content::WebUIMessageHandler {
+class AlmotasafihServicesSchemaHandler : public content::WebUIMessageHandler {
  public:
-  explicit HeliumServicesSchemaHandler(Profile* profile);
-  HeliumServicesSchemaHandler(const HeliumServicesSchemaHandler&) = delete;
-  HeliumServicesSchemaHandler& operator=(const HeliumServicesSchemaHandler&) =
+  explicit AlmotasafihServicesSchemaHandler(Profile* profile);
+  AlmotasafihServicesSchemaHandler(const AlmotasafihServicesSchemaHandler&) = delete;
+  AlmotasafihServicesSchemaHandler& operator=(const AlmotasafihServicesSchemaHandler&) =
       delete;
-  ~HeliumServicesSchemaHandler() override;
+  ~AlmotasafihServicesSchemaHandler() override;
 
   // SettingsPageUIHandler:
   void RegisterMessages() override;

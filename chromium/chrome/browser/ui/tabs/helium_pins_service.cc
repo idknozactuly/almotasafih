@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_service.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_service.h"
 
 #include <algorithm>
 #include <map>
@@ -22,10 +22,10 @@
 #include "chrome/browser/ui/browser_tabrestore.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
-#include "chrome/browser/ui/tabs/helium_pins_drag_tracker.h"
-#include "chrome/browser/ui/tabs/helium_pins_list.h"
-#include "chrome/browser/ui/tabs/helium_pins_tab_controller.h"
-#include "chrome/browser/ui/tabs/helium_pins_util.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_drag_tracker.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_list.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_tab_controller.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
 #include "chrome/browser/ui/tabs/pinned_tab_service.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
@@ -42,7 +42,7 @@
 #include "content/public/browser/web_contents.h"
 #include "url/url_constants.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
@@ -55,13 +55,13 @@ GURL GetNewPinUrl(content::WebContents* contents) {
 }
 
 // Returns the controllers of the pinned tabs of browser, in tab strip order.
-std::vector<HeliumPinsTabController*> GetPinnedTabControllers(
+std::vector<AlmotasafihPinsTabController*> GetPinnedTabControllers(
     BrowserWindowInterface* browser) {
-  std::vector<HeliumPinsTabController*> controllers;
+  std::vector<AlmotasafihPinsTabController*> controllers;
   TabStripModel* const model = browser->GetTabStripModel();
   for (int index = 0; index < model->IndexOfFirstNonPinnedTab(); ++index) {
     controllers.push_back(
-        HeliumPinsTabController::From(model->GetTabAtIndex(index)));
+        AlmotasafihPinsTabController::From(model->GetTabAtIndex(index)));
   }
 
   return controllers;
@@ -90,7 +90,7 @@ bool IsPreferredCopy(tabs::TabInterface* tab, tabs::TabInterface* other) {
 }
 
 // Unlinks a copy of a pin from the pin list and makes it a regular tab.
-void UnpinCopy(HeliumPinsTabController* copy) {
+void UnpinCopy(AlmotasafihPinsTabController* copy) {
   copy->ClearPin();
   tabs::TabInterface& tab = copy->tab();
   TabStripModel* const model =
@@ -100,7 +100,7 @@ void UnpinCopy(HeliumPinsTabController* copy) {
 
 // Unpins copies of pins in one window like UnpinCopy(). Their order is kept,
 // and splits made only of copies stay split.
-void UnpinCopies(std::vector<HeliumPinsTabController*> copies) {
+void UnpinCopies(std::vector<AlmotasafihPinsTabController*> copies) {
   if (copies.empty()) {
     return;
   }
@@ -108,7 +108,7 @@ void UnpinCopies(std::vector<HeliumPinsTabController*> copies) {
   TabStripModel* const model =
       copies.front()->tab().GetBrowserWindowInterface()->GetTabStripModel();
   std::vector<int> indices;
-  for (HeliumPinsTabController* copy : copies) {
+  for (AlmotasafihPinsTabController* copy : copies) {
     CHECK_EQ(copy->tab().GetBrowserWindowInterface()->GetTabStripModel(),
              model);
     copy->ClearPin();
@@ -122,7 +122,7 @@ void UnpinCopies(std::vector<HeliumPinsTabController*> copies) {
 // Closes a copy of a pin that is no longer wanted. It's unpinned first, so that
 // it stays a regular tab if its beforeunload dialog keeps it open. Rather than
 // closing a window, its last tab only becomes a regular tab.
-void UnpinAndCloseCopy(HeliumPinsTabController* copy) {
+void UnpinAndCloseCopy(AlmotasafihPinsTabController* copy) {
   UnpinCopy(copy);
   tabs::TabInterface& tab = copy->tab();
   if (tab.GetBrowserWindowInterface()->GetTabStripModel()->count() > 1) {
@@ -169,7 +169,7 @@ void SetHibernatedTitle(tabs::TabHandle handle,
 
 // Gives a copy of a pin the pinned URL url. A hibernated copy that's still at
 // its old pinned URL loads the new one once it's activated.
-void UpdateCopyPinnedUrl(HeliumPinsTabController* copy, const GURL& url) {
+void UpdateCopyPinnedUrl(AlmotasafihPinsTabController* copy, const GURL& url) {
   if (copy->pinned_url() == url) {
     return;
   }
@@ -185,7 +185,7 @@ void UpdateCopyPinnedUrl(HeliumPinsTabController* copy, const GURL& url) {
 
 }  // namespace
 
-HeliumPinsService::HeliumPinsService(Profile* profile,
+AlmotasafihPinsService::AlmotasafihPinsService(Profile* profile,
                                      PrefService* prefs,
                                      history::HistoryService* history)
     : profile_(profile), prefs_(prefs), history_(history) {
@@ -209,15 +209,15 @@ HeliumPinsService::HeliumPinsService(Profile* profile,
 
   pref_change_registrar_.Init(profile_->GetPrefs());
   pref_change_registrar_.Add(
-      prefs::kHeliumPersistentPins,
-      base::BindRepeating(&HeliumPinsService::OnPersistentPinsChanged,
+      prefs::kAlmotasafihPersistentPins,
+      base::BindRepeating(&AlmotasafihPinsService::OnPersistentPinsChanged,
                           base::Unretained(this)));
   UpdatePinnedTabService();
 }
 
-HeliumPinsService::~HeliumPinsService() = default;
+AlmotasafihPinsService::~AlmotasafihPinsService() = default;
 
-void HeliumPinsService::UnpinAll() {
+void AlmotasafihPinsService::UnpinAll() {
   pins_ = PinList();
   SavePins();
 
@@ -227,7 +227,7 @@ void HeliumPinsService::UnpinAll() {
   }
 }
 
-void HeliumPinsService::Shutdown() {
+void AlmotasafihPinsService::Shutdown() {
   // The profile's remaining windows are destroyed after this, which must not
   // change the pin list.
   browser_collection_observation_.Reset();
@@ -238,7 +238,7 @@ void HeliumPinsService::Shutdown() {
   weak_factory_.InvalidateWeakPtrs();
 }
 
-void HeliumPinsService::SetPinnedUrl(const std::string& id, const GURL& url) {
+void AlmotasafihPinsService::SetPinnedUrl(const std::string& id, const GURL& url) {
   const auto it = pins_.Find(id);
   if (it == pins_.end() || it->url == url) {
     return;
@@ -246,12 +246,12 @@ void HeliumPinsService::SetPinnedUrl(const std::string& id, const GURL& url) {
 
   it->url = url;
   SavePins();
-  for (HeliumPinsTabController* controller : GetPinCopies(id)) {
+  for (AlmotasafihPinsTabController* controller : GetPinCopies(id)) {
     UpdateCopyPinnedUrl(controller, url);
   }
 }
 
-void HeliumPinsService::OnBrowserCreated(BrowserWindowInterface* browser) {
+void AlmotasafihPinsService::OnBrowserCreated(BrowserWindowInterface* browser) {
   if (!IsSyncedBrowser(browser)) {
     return;
   }
@@ -264,7 +264,7 @@ void HeliumPinsService::OnBrowserCreated(BrowserWindowInterface* browser) {
   ScheduleReconcile(browser);
 }
 
-void HeliumPinsService::OnTabStripModelChanged(
+void AlmotasafihPinsService::OnTabStripModelChanged(
     TabStripModel* tab_strip_model,
     const TabStripModelChange& change,
     const TabStripSelectionChange& selection) {
@@ -307,8 +307,8 @@ void HeliumPinsService::OnTabStripModelChanged(
           dragged_out.push_back(handle);
         }
 
-        HeliumPinsTabController* const controller =
-            HeliumPinsTabController::From(removed.tab);
+        AlmotasafihPinsTabController* const controller =
+            AlmotasafihPinsTabController::From(removed.tab);
         if (!controller || controller->pin_id().empty()) {
           continue;
         }
@@ -367,7 +367,7 @@ void HeliumPinsService::OnTabStripModelChanged(
   }
 }
 
-void HeliumPinsService::OnTabWillBeRemoved(tabs::TabInterface* tab, int index) {
+void AlmotasafihPinsService::OnTabWillBeRemoved(tabs::TabInterface* tab, int index) {
   BrowserWindowInterface* const browser = tab->GetBrowserWindowInterface();
   if (applying_changes_ || !IsSyncedBrowser(browser)) {
     return;
@@ -377,7 +377,7 @@ void HeliumPinsService::OnTabWillBeRemoved(tabs::TabInterface* tab, int index) {
   TabStripModel* const model = browser->GetTabStripModel();
   if (!pending_removal_ || pending_removal_->model != model) {
     pending_removal_ = PendingRemoval{.model = model};
-    for (HeliumPinsTabController* controller :
+    for (AlmotasafihPinsTabController* controller :
          GetPinnedTabControllers(browser)) {
       if (!IsHibernated(controller->tab().GetContents())) {
         pending_removal_->loaded_pins.push_back(controller->tab().GetHandle());
@@ -388,10 +388,10 @@ void HeliumPinsService::OnTabWillBeRemoved(tabs::TabInterface* tab, int index) {
   // Closed tabs lose their controller before OnTabStripModelChanged() is
   // called, so their pins are noted here.
   pending_removal_->removes_pin |=
-      !HeliumPinsTabController::From(tab)->pin_id().empty();
+      !AlmotasafihPinsTabController::From(tab)->pin_id().empty();
 }
 
-void HeliumPinsService::OnTabPinnedStateChanged(tabs::TabInterface* tab,
+void AlmotasafihPinsService::OnTabPinnedStateChanged(tabs::TabInterface* tab,
                                                 int index) {
   BrowserWindowInterface* const browser = tab->GetBrowserWindowInterface();
   if (applying_changes_ || !IsSyncedBrowser(browser)) {
@@ -413,7 +413,7 @@ void HeliumPinsService::OnTabPinnedStateChanged(tabs::TabInterface* tab,
   }
 }
 
-void HeliumPinsService::OnSplitTabChanged(const SplitTabChange& change) {
+void AlmotasafihPinsService::OnSplitTabChanged(const SplitTabChange& change) {
   BrowserWindowInterface* const browser =
       change.model->delegate()->GetBrowserWindowInterface();
 
@@ -468,7 +468,7 @@ void HeliumPinsService::OnSplitTabChanged(const SplitTabChange& change) {
   }
 }
 
-void HeliumPinsService::OnPersistentPinsChanged() {
+void AlmotasafihPinsService::OnPersistentPinsChanged() {
   TabStripModelObserver::StopObservingAll(this);
   UpdatePinnedTabService();
   ProfileBrowserCollection* const browsers =
@@ -495,14 +495,14 @@ void HeliumPinsService::OnPersistentPinsChanged() {
   SavePins();
 }
 
-void HeliumPinsService::AdoptPins(BrowserWindowInterface* browser) {
-  const std::vector<HeliumPinsTabController*> controllers =
+void AlmotasafihPinsService::AdoptPins(BrowserWindowInterface* browser) {
+  const std::vector<AlmotasafihPinsTabController*> controllers =
       GetPinnedTabControllers(browser);
 
   // Pins keep their ids while sharing is off, so the ones that are still open
   // come back as they were.
   std::set<std::string> present;
-  for (HeliumPinsTabController* controller : controllers) {
+  for (AlmotasafihPinsTabController* controller : controllers) {
     const std::string& id = controller->pin_id();
     if (id.empty()) {
       continue;
@@ -515,7 +515,7 @@ void HeliumPinsService::AdoptPins(BrowserWindowInterface* browser) {
   }
 
   // Tabs pinned meanwhile need ids before their splits are taken in.
-  for (HeliumPinsTabController* controller : controllers) {
+  for (AlmotasafihPinsTabController* controller : controllers) {
     if (!controller->pin_id().empty()) {
       continue;
     }
@@ -535,7 +535,7 @@ void HeliumPinsService::AdoptPins(BrowserWindowInterface* browser) {
   UpdateSplits(browser);
 }
 
-void HeliumPinsService::UpdatePinnedTabService() {
+void AlmotasafihPinsService::UpdatePinnedTabService() {
   if (prefs_ && !ArePersistentPinsEnabled(profile_)) {
     pinned_tab_service_ = std::make_unique<PinnedTabService>(profile_);
   } else {
@@ -543,11 +543,11 @@ void HeliumPinsService::UpdatePinnedTabService() {
   }
 }
 
-bool HeliumPinsService::IsSyncedBrowser(BrowserWindowInterface* browser) const {
+bool AlmotasafihPinsService::IsSyncedBrowser(BrowserWindowInterface* browser) const {
   return HasPersistentPins(browser) && browser->GetProfile() == profile_;
 }
 
-std::vector<BrowserWindowInterface*> HeliumPinsService::GetSyncedBrowsers()
+std::vector<BrowserWindowInterface*> AlmotasafihPinsService::GetSyncedBrowsers()
     const {
   std::vector<BrowserWindowInterface*> browsers;
   ProfileBrowserCollection::GetForProfile(profile_)->ForEach(
@@ -561,11 +561,11 @@ std::vector<BrowserWindowInterface*> HeliumPinsService::GetSyncedBrowsers()
   return browsers;
 }
 
-std::vector<HeliumPinsTabController*> HeliumPinsService::GetPinCopies(
+std::vector<AlmotasafihPinsTabController*> AlmotasafihPinsService::GetPinCopies(
     const std::string& id) const {
-  std::vector<HeliumPinsTabController*> copies;
+  std::vector<AlmotasafihPinsTabController*> copies;
   for (BrowserWindowInterface* browser : GetSyncedBrowsers()) {
-    for (HeliumPinsTabController* controller :
+    for (AlmotasafihPinsTabController* controller :
          GetPinnedTabControllers(browser)) {
       if (controller->pin_id() == id) {
         copies.push_back(controller);
@@ -576,7 +576,7 @@ std::vector<HeliumPinsTabController*> HeliumPinsService::GetPinCopies(
   return copies;
 }
 
-void HeliumPinsService::SavePins() {
+void AlmotasafihPinsService::SavePins() {
   if (!prefs_) {
     return;
   }
@@ -587,10 +587,10 @@ void HeliumPinsService::SavePins() {
   prefs_->CommitPendingWrite();
 }
 
-void HeliumPinsService::AddPin(BrowserWindowInterface* browser,
+void AlmotasafihPinsService::AddPin(BrowserWindowInterface* browser,
                                tabs::TabInterface* tab) {
-  HeliumPinsTabController* const controller =
-      HeliumPinsTabController::From(tab);
+  AlmotasafihPinsTabController* const controller =
+      AlmotasafihPinsTabController::From(tab);
   if (pins_.Find(controller->pin_id()) != pins_.end()) {
     return;
   }
@@ -603,9 +603,9 @@ void HeliumPinsService::AddPin(BrowserWindowInterface* browser,
   ScheduleReconcileOthers(browser);
 }
 
-void HeliumPinsService::RemovePin(tabs::TabInterface* tab) {
-  HeliumPinsTabController* const controller =
-      HeliumPinsTabController::From(tab);
+void AlmotasafihPinsService::RemovePin(tabs::TabInterface* tab) {
+  AlmotasafihPinsTabController* const controller =
+      AlmotasafihPinsTabController::From(tab);
   if (controller->pin_id().empty()) {
     return;
   }
@@ -615,7 +615,7 @@ void HeliumPinsService::RemovePin(tabs::TabInterface* tab) {
   UnpinEverywhere(id, tab->GetBrowserWindowInterface());
 }
 
-void HeliumPinsService::UnpinEverywhere(const std::string& id,
+void AlmotasafihPinsService::UnpinEverywhere(const std::string& id,
                                         BrowserWindowInterface* source) {
   const auto it = pins_.Find(id);
   if (it == pins_.end()) {
@@ -626,7 +626,7 @@ void HeliumPinsService::UnpinEverywhere(const std::string& id,
   SavePins();
 
   base::AutoReset<bool> applying_changes(&applying_changes_, true);
-  for (HeliumPinsTabController* copy : GetPinCopies(id)) {
+  for (AlmotasafihPinsTabController* copy : GetPinCopies(id)) {
     // Loaded copies stay open as regular tabs. They are unpinned by a
     // Reconcile() instead, which keeps their splits. So are the copies in
     // source, as its tab strip may still be notifying its observers.
@@ -641,13 +641,13 @@ void HeliumPinsService::UnpinEverywhere(const std::string& id,
   }
 }
 
-void HeliumPinsService::HandleDetachedPins() {
+void AlmotasafihPinsService::HandleDetachedPins() {
   std::vector<PinDragTracker::DetachedPin> detached =
       drag_tracker_.TakeDetachedPins();
 
   // Pins that become regular tabs, by window, so that they keep their order and
   // splits.
-  std::map<BrowserWindowInterface*, std::vector<HeliumPinsTabController*>>
+  std::map<BrowserWindowInterface*, std::vector<AlmotasafihPinsTabController*>>
       to_unpin;
   std::vector<std::string> removed_ids;
   for (const PinDragTracker::DetachedPin& pin : detached) {
@@ -674,7 +674,7 @@ void HeliumPinsService::HandleDetachedPins() {
     }
 
     // A pin dropped among the pins of another window only moves there.
-    const auto is_copy_in_target = [&](HeliumPinsTabController* copy) {
+    const auto is_copy_in_target = [&](AlmotasafihPinsTabController* copy) {
       return &copy->tab() != tab &&
              copy->tab().GetBrowserWindowInterface() == target;
     };
@@ -684,7 +684,7 @@ void HeliumPinsService::HandleDetachedPins() {
     }
 
     // Anywhere else, e.g. in a new window, it becomes a regular tab.
-    to_unpin[target].push_back(HeliumPinsTabController::From(tab));
+    to_unpin[target].push_back(AlmotasafihPinsTabController::From(tab));
     removed_ids.push_back(pin.id);
   }
 
@@ -700,7 +700,7 @@ void HeliumPinsService::HandleDetachedPins() {
   }
 }
 
-void HeliumPinsService::HandleDraggedPinChanges() {
+void AlmotasafihPinsService::HandleDraggedPinChanges() {
   std::vector<tabs::TabHandle> changes = drag_tracker_.TakePinChanges();
   for (tabs::TabHandle handle : changes) {
     tabs::TabInterface* const tab = handle.Get();
@@ -720,7 +720,7 @@ void HeliumPinsService::HandleDraggedPinChanges() {
   }
 }
 
-void HeliumPinsService::HandleDraggedReorders() {
+void AlmotasafihPinsService::HandleDraggedReorders() {
   std::vector<base::WeakPtr<BrowserWindowInterface>> windows =
       drag_tracker_.TakeReorderedWindows();
   for (const base::WeakPtr<BrowserWindowInterface>& browser : windows) {
@@ -737,7 +737,7 @@ void HeliumPinsService::HandleDraggedReorders() {
   }
 }
 
-void HeliumPinsService::CloseWindowsEmptiedByDrags() {
+void AlmotasafihPinsService::CloseWindowsEmptiedByDrags() {
   // Tabs can still be dragged back while a drag is going on.
   if (!std::ranges::all_of(GetSyncedBrowsers(), CanChangePins)) {
     return;
@@ -764,11 +764,11 @@ void HeliumPinsService::CloseWindowsEmptiedByDrags() {
   }
 }
 
-void HeliumPinsService::ReorderPins(BrowserWindowInterface* browser) {
+void AlmotasafihPinsService::ReorderPins(BrowserWindowInterface* browser) {
   // Positions in the pin list of the pins in browser, and their new order.
   std::vector<size_t> positions;
   std::vector<Pin> reordered;
-  for (HeliumPinsTabController* controller : GetPinnedTabControllers(browser)) {
+  for (AlmotasafihPinsTabController* controller : GetPinnedTabControllers(browser)) {
     const auto it = pins_.Find(controller->pin_id());
 
     // A pin can have two tabs in a window for a moment, e.g. while it's
@@ -796,10 +796,10 @@ void HeliumPinsService::ReorderPins(BrowserWindowInterface* browser) {
   }
 }
 
-size_t HeliumPinsService::GetNewPinPosition(BrowserWindowInterface* browser,
+size_t AlmotasafihPinsService::GetNewPinPosition(BrowserWindowInterface* browser,
                                             tabs::TabInterface* tab) {
   size_t position = 0;
-  for (HeliumPinsTabController* controller : GetPinnedTabControllers(browser)) {
+  for (AlmotasafihPinsTabController* controller : GetPinnedTabControllers(browser)) {
     if (&controller->tab() == tab) {
       break;
     }
@@ -813,9 +813,9 @@ size_t HeliumPinsService::GetNewPinPosition(BrowserWindowInterface* browser,
   return position;
 }
 
-std::string HeliumPinsService::InsertNewPin(
+std::string AlmotasafihPinsService::InsertNewPin(
     BrowserWindowInterface* browser,
-    HeliumPinsTabController* controller) {
+    AlmotasafihPinsTabController* controller) {
   tabs::TabInterface* const tab = &controller->tab();
   const Pin pin{CreatePinId(), GetNewPinUrl(tab->GetContents())};
   pins_.insert(pins_.begin() + GetNewPinPosition(browser, tab), pin);
@@ -832,7 +832,7 @@ std::string HeliumPinsService::InsertNewPin(
   return pin.id;
 }
 
-void HeliumPinsService::ScheduleReconcile(BrowserWindowInterface* browser,
+void AlmotasafihPinsService::ScheduleReconcile(BrowserWindowInterface* browser,
                                           base::TimeDelta delay) {
   if (browser &&
       !std::ranges::contains(pending_reconciles_, browser,
@@ -844,13 +844,13 @@ void HeliumPinsService::ScheduleReconcile(BrowserWindowInterface* browser,
     reconcile_scheduled_ = true;
     base::SequencedTaskRunner::GetCurrentDefault()->PostDelayedTask(
         FROM_HERE,
-        base::BindOnce(&HeliumPinsService::ReconcilePending,
+        base::BindOnce(&AlmotasafihPinsService::ReconcilePending,
                        weak_factory_.GetWeakPtr()),
         delay);
   }
 }
 
-void HeliumPinsService::ScheduleReconcileOthers(
+void AlmotasafihPinsService::ScheduleReconcileOthers(
     BrowserWindowInterface* source) {
   for (BrowserWindowInterface* browser : GetSyncedBrowsers()) {
     if (browser != source) {
@@ -859,7 +859,7 @@ void HeliumPinsService::ScheduleReconcileOthers(
   }
 }
 
-void HeliumPinsService::ReconcilePending() {
+void AlmotasafihPinsService::ReconcilePending() {
   reconcile_scheduled_ = false;
   if (browser_shutdown::HasShutdownStarted()) {
     pending_reconciles_.clear();
@@ -896,7 +896,7 @@ void HeliumPinsService::ReconcilePending() {
   }
 }
 
-void HeliumPinsService::Reconcile(BrowserWindowInterface* browser) {
+void AlmotasafihPinsService::Reconcile(BrowserWindowInterface* browser) {
   std::erase_if(unreconciled_browsers_,
                 [browser](const base::WeakPtr<BrowserWindowInterface>& other) {
                   return !other || other.get() == browser;
@@ -906,11 +906,11 @@ void HeliumPinsService::Reconcile(BrowserWindowInterface* browser) {
   bool pins_changed = false;
 
   // Sort the pinned tabs of the window by their pin list entry.
-  std::map<std::string, HeliumPinsTabController*> present;
-  std::vector<HeliumPinsTabController*> unidentified;
-  std::vector<HeliumPinsTabController*> to_unpin;
-  std::vector<HeliumPinsTabController*> to_close;
-  for (HeliumPinsTabController* controller : GetPinnedTabControllers(browser)) {
+  std::map<std::string, AlmotasafihPinsTabController*> present;
+  std::vector<AlmotasafihPinsTabController*> unidentified;
+  std::vector<AlmotasafihPinsTabController*> to_unpin;
+  std::vector<AlmotasafihPinsTabController*> to_close;
+  for (AlmotasafihPinsTabController* controller : GetPinnedTabControllers(browser)) {
     const std::string& id = controller->pin_id();
     if (id.empty()) {
       unidentified.push_back(controller);
@@ -930,7 +930,7 @@ void HeliumPinsService::Reconcile(BrowserWindowInterface* browser) {
   }
 
   // Pins without an id, e.g. from startup or extensions, are matched by URL.
-  for (HeliumPinsTabController* controller : unidentified) {
+  for (AlmotasafihPinsTabController* controller : unidentified) {
     content::WebContents* const contents = controller->tab().GetContents();
     const GURL url = GetPinnableUrl(contents);
     auto match = std::ranges::find_if(pins_, [&](const Pin& pin) {
@@ -970,7 +970,7 @@ void HeliumPinsService::Reconcile(BrowserWindowInterface* browser) {
     pins_changed = true;
   }
 
-  for (HeliumPinsTabController* controller : to_close) {
+  for (AlmotasafihPinsTabController* controller : to_close) {
     UnpinAndCloseCopy(controller);
   }
 
@@ -1042,11 +1042,11 @@ void HeliumPinsService::Reconcile(BrowserWindowInterface* browser) {
   }
 }
 
-void HeliumPinsService::RemoveStaleSplits(BrowserWindowInterface* browser) {
+void AlmotasafihPinsService::RemoveStaleSplits(BrowserWindowInterface* browser) {
   TabStripModel* const model = browser->GetTabStripModel();
   const auto find_pin = [this](tabs::TabInterface* tab) -> const Pin* {
-    HeliumPinsTabController* const controller =
-        HeliumPinsTabController::From(tab);
+    AlmotasafihPinsTabController* const controller =
+        AlmotasafihPinsTabController::From(tab);
     const auto it = pins_.Find(controller->pin_id());
     return it == pins_.end() ? nullptr : &*it;
   };
@@ -1080,13 +1080,13 @@ void HeliumPinsService::RemoveStaleSplits(BrowserWindowInterface* browser) {
   }
 }
 
-bool HeliumPinsService::UpdateSplits(BrowserWindowInterface* browser) {
+bool AlmotasafihPinsService::UpdateSplits(BrowserWindowInterface* browser) {
   TabStripModel* const model = browser->GetTabStripModel();
 
   // The first pin of each split in browser.
   std::map<split_tabs::SplitTabId, std::string> first_pins;
   bool changed = false;
-  for (HeliumPinsTabController* controller : GetPinnedTabControllers(browser)) {
+  for (AlmotasafihPinsTabController* controller : GetPinnedTabControllers(browser)) {
     const auto it = pins_.Find(controller->pin_id());
     if (it == pins_.end()) {
       continue;
@@ -1110,10 +1110,10 @@ bool HeliumPinsService::UpdateSplits(BrowserWindowInterface* browser) {
   return changed;
 }
 
-void HeliumPinsService::ReconcileSplits(BrowserWindowInterface* browser) {
+void AlmotasafihPinsService::ReconcileSplits(BrowserWindowInterface* browser) {
   TabStripModel* const model = browser->GetTabStripModel();
   std::map<std::string, tabs::TabInterface*> pin_tabs;
-  for (HeliumPinsTabController* controller : GetPinnedTabControllers(browser)) {
+  for (AlmotasafihPinsTabController* controller : GetPinnedTabControllers(browser)) {
     pin_tabs[controller->pin_id()] = &controller->tab();
   }
 
@@ -1142,12 +1142,12 @@ void HeliumPinsService::ReconcileSplits(BrowserWindowInterface* browser) {
   }
 }
 
-bool HeliumPinsService::ImportLegacySplits(
+bool AlmotasafihPinsService::ImportLegacySplits(
     BrowserWindowInterface* browser,
-    const std::vector<HeliumPinsTabController*>& restored) {
+    const std::vector<AlmotasafihPinsTabController*>& restored) {
   TabStripModel* const model = browser->GetTabStripModel();
   bool changed = false;
-  for (HeliumPinsTabController* controller : restored) {
+  for (AlmotasafihPinsTabController* controller : restored) {
     const std::optional<split_tabs::SplitTabId> split_id =
         controller->tab().GetSplit();
     if (!split_id) {
@@ -1164,8 +1164,8 @@ bool HeliumPinsService::ImportLegacySplits(
     // Only splits of restored tabs whose pins aren't split yet are imported.
     std::vector<std::string> ids;
     for (tabs::TabInterface* member : members) {
-      HeliumPinsTabController* const member_controller =
-          HeliumPinsTabController::From(member);
+      AlmotasafihPinsTabController* const member_controller =
+          AlmotasafihPinsTabController::From(member);
       const auto it = std::ranges::contains(restored, member_controller)
                           ? pins_.Find(member_controller->pin_id())
                           : pins_.end();
@@ -1200,13 +1200,13 @@ bool HeliumPinsService::ImportLegacySplits(
   return changed;
 }
 
-void HeliumPinsService::InsertHibernatedPin(BrowserWindowInterface* browser,
+void AlmotasafihPinsService::InsertHibernatedPin(BrowserWindowInterface* browser,
                                             int index,
                                             const Pin& pin) {
   // Show the title of another copy that's still at the pinned URL. Copies made
   // before the page had a title have none.
   std::u16string title;
-  for (HeliumPinsTabController* copy : GetPinCopies(pin.id)) {
+  for (AlmotasafihPinsTabController* copy : GetPinCopies(pin.id)) {
     content::WebContents* const copy_contents = copy->tab().GetContents();
     const content::NavigationEntry* const entry =
         copy_contents->GetController().GetLastCommittedEntry();
@@ -1220,13 +1220,13 @@ void HeliumPinsService::InsertHibernatedPin(BrowserWindowInterface* browser,
   content::WebContents* const contents =
       chrome::AddDeferredTab(browser, pin.url, title, index, /*pin=*/true);
   tabs::TabInterface* const tab = tabs::TabInterface::GetFromContents(contents);
-  HeliumPinsTabController::From(tab)->SetPin(pin.id, pin.url);
+  AlmotasafihPinsTabController::From(tab)->SetPin(pin.id, pin.url);
 
   // Without a copy to take it from, the title comes from history.
   RequestHibernatedTitle(tab, pin.url);
 }
 
-void HeliumPinsService::RequestHibernatedTitle(tabs::TabInterface* tab,
+void AlmotasafihPinsService::RequestHibernatedTitle(tabs::TabInterface* tab,
                                                const GURL& url) {
   if (!history_ || !GetUntitledHibernatedEntry(tab, url)) {
     return;
@@ -1237,4 +1237,4 @@ void HeliumPinsService::RequestHibernatedTitle(tabs::TabInterface* tab,
                      &history_tasks_);
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

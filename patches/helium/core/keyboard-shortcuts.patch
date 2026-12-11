@@ -4,7 +4,7 @@
  #define IDC_WEB_APP_UPGRADE_DIALOG      34075
  #define IDC_UNINSTALL_WEB_APP           34076
  
-+// Helium commands
++// المتصفح commands
 +#define IDC_COPY_OR_INSPECT_SHORTCUT    34080
 +
  #if BUILDFLAG(IS_CHROMEOS)
@@ -22,7 +22,7 @@
 +// Boolean that indicates whether the user has enabled the keyboard shortcut
 +// for copying the current page URL to the clipboard.
 +inline constexpr char kCopyPageUrlShortcut[] =
-+    "helium.settings.a11y.copy_page_url_shortcut";
++    "almotasafih.settings.a11y.copy_page_url_shortcut";
 +
  #if BUILDFLAG(IS_MAC)
  // Boolean that indicates whether the application should show the info bar

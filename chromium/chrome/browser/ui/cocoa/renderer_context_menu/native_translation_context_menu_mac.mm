@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -9,7 +9,7 @@
 
 #include "base/apple/foundation_util.h"
 #include "base/strings/sys_string_conversions.h"
-#import "chrome/browser/ui/cocoa/renderer_context_menu/helium_translate_popover.h"
+#import "chrome/browser/ui/cocoa/renderer_context_menu/almotasafih_translate_popover.h"
 #include "content/public/browser/context_menu_params.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_widget_host.h"
@@ -265,9 +265,9 @@ void Show(content::RenderFrameHost* render_frame_host,
     return;
   }
 
-  [HeliumTranslatePopover closeActivePopovers];
-  HeliumTranslatePopover* popover_controller =
-      [[HeliumTranslatePopover alloc] initWithPopover:popover
+  [AlmotasafihTranslatePopover closeActivePopovers];
+  AlmotasafihTranslatePopover* popover_controller =
+      [[AlmotasafihTranslatePopover alloc] initWithPopover:popover
                                            sourceView:source_view];
   [popover_controller showRelativeToRect:anchor.rect
                            preferredEdge:anchor.preferred_edge];

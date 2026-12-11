@@ -1,13 +1,13 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/tabs/helium_pins_drag_tracker.h"
+#include "chrome/browser/ui/tabs/almotasafih_pins_drag_tracker.h"
 
 #include <algorithm>
 #include <utility>
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 PinDragTracker::PinDragTracker() = default;
 
@@ -64,4 +64,4 @@ bool PinDragTracker::HasPendingResults() const {
          !reordered_windows_.empty() || !windows_emptied_by_drags_.empty();
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

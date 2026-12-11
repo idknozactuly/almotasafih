@@ -7,18 +7,18 @@
 - protected:
 -  // Used for constructing fake GCMProfileService for testing purpose.
 +  // Used for constructing fake GCMProfileService for testing purpose,
-+  // and for Helium's autopush driver.
++  // and for المتصفح's autopush driver.
    explicit GCMProfileService(std::unique_ptr<GCMDriver> driver);
  
   private:
 --- a/chrome/browser/ui/browser_ui_prefs.cc
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -248,6 +248,8 @@ void RegisterBrowserUserPrefs(user_prefs
-     registry->RegisterBooleanPref(prefs::kHeliumServicesConsented, false);
-     registry->RegisterBooleanPref(prefs::kHeliumUpdateFetchingEnabled, true);
-     registry->RegisterBooleanPref(prefs::kHeliumUBlockAssetsEnabled, true);
-+    registry->RegisterBooleanPref(prefs::kHeliumWebPushEnabled, true);
-+    registry->RegisterStringPref(prefs::kHeliumPushServer, "");
+     registry->RegisterBooleanPref(prefs::kAlmotasafihServicesConsented, false);
+     registry->RegisterBooleanPref(prefs::kAlmotasafihUpdateFetchingEnabled, true);
+     registry->RegisterBooleanPref(prefs::kAlmotasafihUBlockAssetsEnabled, true);
++    registry->RegisterBooleanPref(prefs::kAlmotasafihWebPushEnabled, true);
++    registry->RegisterStringPref(prefs::kAlmotasafihPushServer, "");
    }
  
    registry->RegisterBooleanPref(
@@ -28,9 +28,9 @@
  BASE_FEATURE(kPushMessagingGcmEndpointWebpushPath,
               base::FEATURE_DISABLED_BY_DEFAULT);
  
-+// TODO: bump the Helium services schema before enabling this by default.
-+// See components/helium_services/schema.cc.
-+BASE_FEATURE(kHeliumWebPush, base::FEATURE_DISABLED_BY_DEFAULT);
++// TODO: bump the المتصفح services schema before enabling this by default.
++// See components/almotasafih_services/schema.cc.
++BASE_FEATURE(kAlmotasafihWebPush, base::FEATURE_DISABLED_BY_DEFAULT);
 +
  }  // namespace features
 --- a/components/push_messaging/push_messaging_features.h
@@ -41,7 +41,7 @@
  
 +// Delivers push messages through an autopush-compatible push service instead
 +// of GCM.
-+BASE_DECLARE_FEATURE(kHeliumWebPush);
++BASE_DECLARE_FEATURE(kAlmotasafihWebPush);
 +
  }  // namespace features
  
@@ -49,9 +49,9 @@
 --- a/chrome/browser/ui/webui/BUILD.gn
 +++ b/chrome/browser/ui/webui/BUILD.gn
 @@ -733,6 +733,7 @@ source_set("onboarding") {
-     "//components/helium_onboarding:generated_resources",
-     "//components/helium_onboarding:localized_strings",
-     "//components/helium_services",
+     "//components/almotasafih_onboarding:generated_resources",
+     "//components/almotasafih_onboarding:localized_strings",
+     "//components/almotasafih_services",
 +    "//components/push_messaging",
      "//extensions/common",
      "//ui/webui",
@@ -63,7 +63,7 @@
  GURL CreateEndpoint(version_info::Channel channel,
                      const std::string& subscription_id) {
 -  const GURL endpoint(GetGcmEndpointForChannel(channel) + subscription_id);
-+  // Helium's autopush driver uses the full push endpoint as the token.
++  // المتصفح's autopush driver uses the full push endpoint as the token.
 +  const GURL endpoint(subscription_id);
    DCHECK(endpoint.is_valid());
    return endpoint;
@@ -161,7 +161,7 @@
      "//chrome/common:version_header",
 +    "//components/fcm/base",
      "//components/gcm_driver/instance_id",
-+    "//components/helium_services",
++    "//components/almotasafih_services",
      "//components/offline_pages/buildflags",
      "//components/pref_registry",
      "//components/prefs",
@@ -210,7 +210,7 @@
    service = std::make_unique<GCMProfileService>(profile->GetPath(),
                                                  blocking_task_runner);
  #else
-+  if (base::FeatureList::IsEnabled(features::kHeliumWebPush)) {
++  if (base::FeatureList::IsEnabled(features::kAlmotasafihWebPush)) {
 +    return std::make_unique<GCMProfileService>(
 +        std::make_unique<AutopushDriver>(profile, blocking_task_runner));
 +  }

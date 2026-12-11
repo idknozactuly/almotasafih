@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -17,8 +17,8 @@ import {getHtml} from './appearance_layout_page.html.js';
 
 type PrefObject<T> = chrome.settingsPrivate.PrefObject<T>;
 
-// This must be kept in sync with the HeliumLayoutType enum in
-// chrome/browser/ui/helium/helium_layout_state_controller.h.
+// This must be kept in sync with the AlmotasafihLayoutType enum in
+// chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h.
 enum BrowserLayout {
   CLASSIC = 0,
   COMPACT = 1,
@@ -95,9 +95,9 @@ export class SettingsAppearanceLayoutPageElement extends
     super.connectedCallback();
 
     this.mirrorPrefs({
-      'helium.browser.layout': 'browserLayoutPref_',
-      'helium.browser.zen_mode': 'zenModePref_',
-      'helium.browser.zen_mode_sidebar_pinned': 'zenModeSidebarPinnedPref_',
+      'almotasafih.browser.layout': 'browserLayoutPref_',
+      'almotasafih.browser.zen_mode': 'zenModePref_',
+      'almotasafih.browser.zen_mode_sidebar_pinned': 'zenModeSidebarPinnedPref_',
     });
   }
 

@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -129,12 +129,12 @@ class TranslationProvider {
 // profiles are created, as their default translate prefs depend on it.
 void RegisterTranslationProvider(std::unique_ptr<TranslationProvider> provider);
 
-// Whether a provider is registered and kHeliumTranslate is enabled, even if
+// Whether a provider is registered and kAlmotasafihTranslate is enabled, even if
 // none is available right now. For UI that is built once, like browser actions.
 bool HasTranslationProvider();
 
 // Returns the first available provider, or nullptr if there is none or
-// kHeliumTranslate is disabled.
+// kAlmotasafihTranslate is disabled.
 TranslationProvider* GetTranslationProvider();
 
 }  // namespace translate

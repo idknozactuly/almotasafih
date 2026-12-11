@@ -4,7 +4,7 @@
  // type of ad such as popup, sticky, or video.
  BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAdHighlightLabel);
  
-+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumMiddleClickAutoscroll);
++BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihMiddleClickAutoscroll);
 +
  // Controls whether to include information about the page's open popup in
  // AIPageContent.
@@ -15,8 +15,8 @@
  
  namespace blink::features {
  
-+BASE_FEATURE(kHeliumMiddleClickAutoscroll,
-+             "HeliumMiddleClickAutoscroll",
++BASE_FEATURE(kAlmotasafihMiddleClickAutoscroll,
++             "AlmotasafihMiddleClickAutoscroll",
 +#if BUILDFLAG(IS_WIN)
 +             base::FEATURE_ENABLED_BY_DEFAULT
 +#else
@@ -41,7 +41,7 @@
 -  }
 -#endif
 +  RuntimeEnabledFeatures::SetMiddleClickAutoscrollEnabled(
-+    base::FeatureList::IsEnabled(features::kHeliumMiddleClickAutoscroll)
++    base::FeatureList::IsEnabled(features::kAlmotasafihMiddleClickAutoscroll)
 +  );
  
    RuntimeEnabledFeatures::SetTranslateServiceEnabled(

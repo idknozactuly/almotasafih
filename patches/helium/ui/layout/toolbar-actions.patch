@@ -2,17 +2,17 @@
 +++ b/chrome/common/pref_names.h
 @@ -614,6 +614,16 @@ inline constexpr char kShowMenuButton[]
  // the toolbar.
- inline constexpr char kShowMediaButton[] = "helium.browser.show_media_button";
+ inline constexpr char kShowMediaButton[] = "almotasafih.browser.show_media_button";
  
 +// A boolean pref set to true if the Vertical Tabs collapse button should be
-+// visible on the toolbar when the vertical Helium layout is active.
++// visible on the toolbar when the vertical المتصفح layout is active.
 +inline constexpr char kShowVerticalTabsCollapseButton[] =
-+    "helium.browser.show_vertical_tabs_collapse_button";
++    "almotasafih.browser.show_vertical_tabs_collapse_button";
 +
 +// A boolean pref set to true if the New Tab button should be visible on the
-+// toolbar when the dynamic Helium layout is active.
++// toolbar when the dynamic المتصفح layout is active.
 +inline constexpr char kShowDynamicNewTabButton[] =
-+    "helium.browser.show_dynamic_new_tab_button";
++    "almotasafih.browser.show_dynamic_new_tab_button";
 +
  // An int pref that controls the voice typing feature. This is managed by
  // enterprise policy.
@@ -93,7 +93,7 @@
    // Media Picker screen scroll view.
    VIEW_ID_MEDIA_PICKER_SCREEN_SCROLL_VIEW,
 +
-+  // Helium toolbar buttons.
++  // المتصفح toolbar buttons.
 +  VIEW_ID_DYNAMIC_NEW_TAB_BUTTON,
 +  VIEW_ID_COLLAPSE_VERTICAL_TABS_BUTTON,
  };
@@ -379,13 +379,13 @@
  
 +bool ToolbarView::IsDynamicLayout() const {
 +  auto* controller =
-+      HeliumLayoutStateController::From(browser_view_->browser());
++      AlmotasafihLayoutStateController::From(browser_view_->browser());
 +  return controller && controller->IsDynamicLayout();
 +}
 +
 +bool ToolbarView::IsVerticalLayout() const {
 +  auto* controller =
-+      HeliumLayoutStateController::From(browser_view_->browser());
++      AlmotasafihLayoutStateController::From(browser_view_->browser());
 +  return controller && controller->IsVerticalLayout();
 +}
 +
@@ -457,7 +457,7 @@
  #include "chrome/browser/ui/views/frame/browser_root_view.h"
 @@ -318,6 +319,12 @@ class ToolbarView : public views::Access
  
-   // Returns whether the Helium layout is Compact.
+   // Returns whether the المتصفح layout is Compact.
    bool IsCompactLayout() const;
 +  bool IsDynamicLayout() const;
 +  bool IsVerticalLayout() const;

@@ -1,12 +1,12 @@
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -522,6 +522,10 @@ inline constexpr char kHeliumVerticalRig
- inline constexpr char kHeliumCenteredLocationBar[] =
-     "helium.browser.centered_location_bar";
+@@ -522,6 +522,10 @@ inline constexpr char kAlmotasafihVerticalRig
+ inline constexpr char kAlmotasafihCenteredLocationBar[] =
+     "almotasafih.browser.centered_location_bar";
  
 +// A boolean pref set to true if the minimal location bar should be used.
-+inline constexpr char kHeliumMinimalLocationBar[] =
-+    "helium.browser.minimal_location_bar";
++inline constexpr char kAlmotasafihMinimalLocationBar[] =
++    "almotasafih.browser.minimal_location_bar";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.
@@ -15,9 +15,9 @@
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -140,6 +140,8 @@ void RegisterBrowserUserPrefs(user_prefs
  
-   registry->RegisterBooleanPref(prefs::kHeliumCenteredLocationBar, false);
+   registry->RegisterBooleanPref(prefs::kAlmotasafihCenteredLocationBar, false);
  
-+  registry->RegisterBooleanPref(prefs::kHeliumMinimalLocationBar, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihMinimalLocationBar, false);
 +
    registry->RegisterBooleanPref(prefs::kHomePageIsNewTabPage, true,
                                  pref_registration_flags);
@@ -41,7 +41,7 @@
 +  OmniboxEditModel* edit_model =
 +      omnibox_controller ? omnibox_controller->edit_model() : nullptr;
 +  return edit_model && edit_model->focus_state() == OMNIBOX_FOCUS_NONE &&
-+         GetPrefs()->GetBoolean(prefs::kHeliumMinimalLocationBar);
++         GetPrefs()->GetBoolean(prefs::kAlmotasafihMinimalLocationBar);
 +}
 +
  std::unique_ptr<AutocompleteProviderClient>
@@ -67,7 +67,7 @@
    if (!location_bar_->GetWebContents()) {
      return;
    }
-+  if (GetPrefs()->GetBoolean(prefs::kHeliumMinimalLocationBar)) {
++  if (GetPrefs()->GetBoolean(prefs::kAlmotasafihMinimalLocationBar)) {
 +    location_bar_->UpdateWithoutTabRestore();
 +  }
    if (auto* helper =
@@ -109,7 +109,7 @@
      pref_change_registrar_.Init(
          location_bar_view_->browser()->GetProfile()->GetPrefs());
      pref_change_registrar_.Add(
-+        prefs::kHeliumMinimalLocationBar,
++        prefs::kAlmotasafihMinimalLocationBar,
 +        base::BindRepeating(&OmniboxViewViews::Update, base::Unretained(this)));
 +    pref_change_registrar_.Add(
          omnibox::kPreventUrlElisionsInOmnibox,
@@ -150,7 +150,7 @@
 +      !controller()->edit_model()->user_input_in_progress() &&
 +      location_bar_view_ && location_bar_view_->GetProfile()) {
 +    center_text = location_bar_view_->GetProfile()->GetPrefs()->GetBoolean(
-+        prefs::kHeliumMinimalLocationBar);
++        prefs::kAlmotasafihMinimalLocationBar);
 +  }
 +
 +  SetHorizontalAlignment(center_text ? gfx::ALIGN_CENTER : gfx::ALIGN_LEFT);
@@ -267,9 +267,9 @@
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -228,6 +228,8 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
        settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumCenteredLocationBar] =
+   (*s_allowlist)[::prefs::kAlmotasafihCenteredLocationBar] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumMinimalLocationBar] =
++  (*s_allowlist)[::prefs::kAlmotasafihMinimalLocationBar] =
 +      settings_api::PrefType::kBoolean;
  
    // Miscellaneous

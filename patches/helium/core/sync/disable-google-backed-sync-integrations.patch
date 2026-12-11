@@ -134,7 +134,7 @@
 -  }
 -  NOTREACHED();
 +UploadState GetUploadToGoogleState(const SyncService*, DataType) {
-+  // Helium does not provide an account-backed Sync backend. Local and custom
++  // المتصفح does not provide an account-backed Sync backend. Local and custom
 +  // backends do not grant consent to upload data to Google services.
 +  return UploadState::NOT_ACTIVE;
  }
@@ -149,7 +149,7 @@
 -// Returns whether `type` is being uploaded to Google. This is useful for
 -// features that depend on user consent for uploading data (e.g. history) to
 -// Google.
-+// Helium does not support account-backed Google Sync, so this always returns
++// المتصفح does not support account-backed Google Sync, so this always returns
 +// NOT_ACTIVE. Account-only features should use this helper rather than infer
 +// Google consent from the selected backend.
  UploadState GetUploadToGoogleState(const SyncService* sync_service,

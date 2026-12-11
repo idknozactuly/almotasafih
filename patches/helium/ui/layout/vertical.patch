@@ -28,7 +28,7 @@
 +      return spacious ? 32 : 30;
      case LayoutConstant::kVerticalTabStripHorizontalPadding:
 -      return 12;
-+      return GetLayoutConstant(LayoutConstant::kHeliumBasePadding) * 2;
++      return GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding) * 2;
      case LayoutConstant::kVerticalTabStripUncollapsedVerticalPadding:
 -      return 12;
 +      return spacious ? 12 : 6;
@@ -1753,7 +1753,7 @@
  #include "chrome/browser/profiles/profile.h"
  #include "chrome/browser/ui/actions/chrome_action_id.h"
 +#include "chrome/browser/ui/layout_constants.h"
- #include "chrome/browser/ui/helium/helium_layout_state_controller.h"
+ #include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/tabs/features.h"
  #include "chrome/browser/ui/tabs/vertical_tab_strip_state.h"
 @@ -30,7 +31,7 @@ void RegisterProfilePrefs(user_prefs::Pr

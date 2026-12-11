@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# Copyright (c) 2026 The Helium Authors
+# Copyright (c) 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Mounts the Helium-owned source files in chromium/ into a Chromium source tree"""
+"""Mounts the المتصفح-owned source files in chromium/ into a Chromium source tree"""
 
 import argparse
 import os
@@ -270,12 +270,12 @@ def main():
     subparsers = parser.add_subparsers()
 
     mount_parser = subparsers.add_parser(
-        'mount', help='Copies or links the Helium sources into the specified source tree')
+        'mount', help='Copies or links the المتصفح sources into the specified source tree')
     mount_parser.add_argument('-d',
                               '--dir',
                               type=Path,
                               default=Path(__file__).resolve().parent.parent / SOURCES_DIR,
-                              help='The directory of Helium sources to mount. Default: %(default)s')
+                              help='The directory of المتصفح sources to mount. Default: %(default)s')
     mount_parser.add_argument('-s',
                               '--symlink',
                               action='store_true',

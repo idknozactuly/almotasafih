@@ -2,12 +2,12 @@
 +++ b/chrome/common/pref_names.h
 @@ -785,6 +785,11 @@ inline constexpr char kPrefersDefaultScr
  inline constexpr char kCopyPageUrlShortcut[] =
-     "helium.settings.a11y.copy_page_url_shortcut";
+     "almotasafih.settings.a11y.copy_page_url_shortcut";
  
 +// Boolean that indicates whether the user has enabled the keyboard shortcut
 +// for toggling vertical tabs in vertical layout.
 +inline constexpr char kVerticalCollapseShortcut[] =
-+    "helium.settings.behavior.vertical_collapse_shortcut";
++    "almotasafih.settings.behavior.vertical_collapse_shortcut";
 +
  #if BUILDFLAG(IS_MAC)
  // Boolean that indicates whether the application should show the info bar
@@ -39,7 +39,7 @@
  #include "chrome/browser/ui/customize_chrome/side_panel_controller.h"
  #include "chrome/browser/ui/dialogs/browser_dialogs.h"
  #include "chrome/browser/ui/fullscreen/browser_window_fullscreen_controller.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/lens/lens_overlay_controller.h"
  #include "chrome/browser/ui/managed_ui.h"
  #include "chrome/browser/ui/navigator/browser_navigator.h"
@@ -49,8 +49,8 @@
  
 +bool ShouldToggleVerticalCollapse(PrefService* prefs) {
 +  return prefs->GetBoolean(prefs::kVerticalCollapseShortcut) &&
-+         prefs->GetInteger(prefs::kHeliumLayout) ==
-+             std::to_underlying(HeliumLayoutType::kVertical);
++         prefs->GetInteger(prefs::kAlmotasafihLayout) ==
++             std::to_underlying(AlmotasafihLayoutType::kVertical);
 +}
 +
  }  // namespace
@@ -61,7 +61,7 @@
            &BrowserCommandController::UpdateCommandsForIncognitoAvailability,
            base::Unretained(this)));
 +  profile_pref_registrar_.AddMultiple(
-+      {prefs::kHeliumLayout, prefs::kVerticalCollapseShortcut},
++      {prefs::kAlmotasafihLayout, prefs::kVerticalCollapseShortcut},
 +      base::BindRepeating(&BrowserCommandController::UpdateSaveAsState,
 +                          base::Unretained(this)));
  #if BUILDFLAG(ENABLE_PRINTING)

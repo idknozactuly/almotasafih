@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -10,10 +10,10 @@
 #include <utility>
 
 #include "base/threading/simple_thread.h"
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 #include "chrome/installer/util/installer_util_strings.h"
 
-namespace helium_updater {
+namespace almotasafih_updater {
 
 namespace {
 
@@ -71,7 +71,7 @@ HRESULT CALLBACK ProgressDialogCallback(HWND hwnd,
 int InstallWithProgressUI(const base::FilePath& payload,
                           const std::string& signature) {
   InstallJob job(payload, signature);
-  base::DelegateSimpleThread thread(&job, "HeliumInstall");
+  base::DelegateSimpleThread thread(&job, "AlmotasafihInstall");
   thread.Start();
 
   const std::wstring title = LocalizedString(IDS_PRODUCT_NAME_BASE);
@@ -105,4 +105,4 @@ void ShowUpdateFailedDialog() {
   ::TaskDialogIndirect(&config, nullptr, nullptr, nullptr);
 }
 
-}  // namespace helium_updater
+}  // namespace almotasafih_updater

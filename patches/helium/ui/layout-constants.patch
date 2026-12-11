@@ -1,12 +1,12 @@
 --- a/chrome/browser/ui/layout_constants.cc
 +++ b/chrome/browser/ui/layout_constants.cc
-@@ -38,7 +38,10 @@ HeliumUiDensity GetHeliumUiDensity() {
+@@ -38,7 +38,10 @@ AlmotasafihUiDensity GetAlmotasafihUiDensity() {
  
  int GetLayoutConstant(LayoutConstant constant) {
    const bool touch_ui = ui::TouchUiController::Get()->touch_ui();
 +  const bool spacious = IsSpaciousUiDensity();
    switch (constant) {
-+    case LayoutConstant::kHeliumBasePadding:
++    case LayoutConstant::kAlmotasafihBasePadding:
 +      return spacious ? 4 : 3;
      case LayoutConstant::kAppMenuProfileRowAvatarIconSize:
        return 24;
@@ -17,7 +17,7 @@
        // to the white space above and below.
 -      const int bookmark_bar_attached_vertical_margin = 6;
 +      const int bookmark_bar_attached_vertical_margin =
-+          GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++          GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
        return GetLayoutConstant(LayoutConstant::kBookmarkBarButtonHeight) +
               bookmark_bar_attached_vertical_margin;
      }
@@ -84,7 +84,7 @@
               GetLayoutConstant(LayoutConstant::kTabStripPadding);
      case LayoutConstant::kTabStripPadding:
 -      return 6;
-+      return GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++      return GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
      case LayoutConstant::kTabSeparatorHeight:
        return touch_ui ? 24 : 20;
      case LayoutConstant::kTabPreTitlePadding:
@@ -110,21 +110,21 @@
        return touch_ui ? 20 : 16;
      case LayoutConstant::kToolbarDividerSpacing:
 -      return 9;
-+      return GetLayoutConstant(LayoutConstant::kHeliumBasePadding) * 2;
++      return GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding) * 2;
      case LayoutConstant::kToolbarDividerWidth:
 -      return 2;
 +      return 1;
      case LayoutConstant::kToolbarElementPadding:
 -      return touch_ui ? 0 : 4;
-+      return touch_ui ? 0 : GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++      return touch_ui ? 0 : GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
      case LayoutConstant::kToolbarIconDefaultMargin:
 -      return touch_ui ? 0 : 2;
-+      return touch_ui ? 0 : GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++      return touch_ui ? 0 : GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
      case LayoutConstant::kToolbarButtonRefreshExpandedMargin:
        return 5;
      case LayoutConstant::kLocationBarMargin:
 -      return touch_ui ? 12 : 9;
-+      return touch_ui ? 12 : GetLayoutConstant(LayoutConstant::kHeliumBasePadding) * 2;
++      return touch_ui ? 12 : GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding) * 2;
      case LayoutConstant::kSidePanelInset:
        return 8;
      case LayoutConstant::kPageInfoIconSize:
@@ -192,7 +192,7 @@
 -    case TOOLBAR_INTERIOR_MARGIN:
 -      return touch_ui ? gfx::Insets::VH(4, 0) : gfx::Insets::VH(6, 6);
 +    case TOOLBAR_INTERIOR_MARGIN: {
-+      const int base = GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++      const int base = GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
 +      if (spacious) {
 +        return touch_ui ? gfx::Insets::VH(4, 0) : gfx::Insets::VH(base, 6);
 +      }
@@ -207,8 +207,8 @@
  #include "ui/gfx/geometry/size.h"
  
  enum class LayoutConstant {
-+  // The base padding used in Helium UI.
-+  kHeliumBasePadding,
++  // The base padding used in المتصفح UI.
++  kAlmotasafihBasePadding,
 +
    // The size of the avatar icon in the profile row of the app menu.
    kAppMenuProfileRowAvatarIconSize,
@@ -219,8 +219,8 @@
  std::string_view LayoutConstantToCssVarName(LayoutConstant layout_constant) {
    using enum LayoutConstant;
    switch (layout_constant) {
-+    case kHeliumBasePadding:
-+      return "--helium-base-padding";
++    case kAlmotasafihBasePadding:
++      return "--almotasafih-base-padding";
      case kAppMenuProfileRowAvatarIconSize:
        return "--app-menu-profile-row-avatar-icon-size";
      case kAppMenuMaximumCharacterLength:

@@ -1,30 +1,30 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#import "chrome/browser/ui/cocoa/renderer_context_menu/helium_translate_popover.h"
+#import "chrome/browser/ui/cocoa/renderer_context_menu/almotasafih_translate_popover.h"
 
 namespace {
 
 // Strongly holds every visible controller so it stays alive until its popover
 // closes. NSPopover.delegate is a weak reference, so without this the controller
 // could be deallocated while its event monitors are still installed.
-NSMutableSet<HeliumTranslatePopover*>* ActiveTranslatePopovers() {
-  static NSMutableSet<HeliumTranslatePopover*>* controllers =
+NSMutableSet<AlmotasafihTranslatePopover*>* ActiveTranslatePopovers() {
+  static NSMutableSet<AlmotasafihTranslatePopover*>* controllers =
       [[NSMutableSet alloc] init];
   return controllers;
 }
 
 }  // namespace
 
-@interface HeliumTranslatePopover ()
+@interface AlmotasafihTranslatePopover ()
 - (void)close;
 - (void)installEventMonitors;
 - (void)tearDown;
 - (void)closeForScrollEvent:(NSEvent*)event inWindow:(NSWindow*)window;
 @end
 
-@implementation HeliumTranslatePopover {
+@implementation AlmotasafihTranslatePopover {
   NSPopover* _popover;
   NSView* _sourceView;
   id _scrollMonitor;
@@ -32,7 +32,7 @@ NSMutableSet<HeliumTranslatePopover*>* ActiveTranslatePopovers() {
 }
 
 + (void)closeActivePopovers {
-  for (HeliumTranslatePopover* controller in
+  for (AlmotasafihTranslatePopover* controller in
        [ActiveTranslatePopovers() allObjects]) {
     [controller close];
   }
@@ -70,7 +70,7 @@ NSMutableSet<HeliumTranslatePopover*>* ActiveTranslatePopovers() {
 
 - (void)installEventMonitors {
   NSWindow* sourceWindow = _sourceView.window;
-  __weak HeliumTranslatePopover* weakSelf = self;
+  __weak AlmotasafihTranslatePopover* weakSelf = self;
 
   // Transient popovers close for many normal AppKit interactions, but scrolling
   // inside the web contents does not necessarily dismiss this private view.

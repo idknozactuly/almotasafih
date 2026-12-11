@@ -1,4 +1,4 @@
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """The sites of the browsing workload, and what is done on them."""
@@ -113,6 +113,6 @@ def page_config(only=None):
     for name, (url, actions) in SITES.items():
         if only is None or name in only:
             # crossbench swaps a page named like one of its own for that one
-            pages[f'helium-{name}'] = [get(url), *actions]
+            pages[f'almotasafih-{name}'] = [get(url), *actions]
 
     return {'pages': pages}

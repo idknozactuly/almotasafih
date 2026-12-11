@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef COMPONENTS_HELIUM_SERVICES_COMPONENT_KEYS_H_
-#define COMPONENTS_HELIUM_SERVICES_COMPONENT_KEYS_H_
+#ifndef COMPONENTS_ALMOTASAFIH_SERVICES_COMPONENT_KEYS_H_
+#define COMPONENTS_ALMOTASAFIH_SERVICES_COMPONENT_KEYS_H_
 
 #include <stdint.h>
 
@@ -12,7 +12,7 @@
 
 #include "base/containers/span.h"
 
-namespace helium {
+namespace almotasafih {
 
 // The SHA256 of the SubjectPublicKeyInfo used to sign opencrlset.
 // The extension id is: djdljekfdkmgooegnajndfmbnjnalnlj
@@ -22,13 +22,13 @@ inline constexpr std::array<uint8_t, 32> kOpenCRLSetPublicKeySHA256 = {
     0x16, 0x8e, 0x7e, 0x9e, 0xee, 0xcb, 0x9e, 0x10, 0xae, 0x22,
 };
 
-// Whether a component is signed by Helium's components server instead of
+// Whether a component is signed by المتصفح's components server instead of
 // published by Google, so it carries no Google publisher proof.
-inline bool IsSignedByHelium(base::span<const uint8_t> public_key_sha256) {
+inline bool IsSignedByالمتصفح(base::span<const uint8_t> public_key_sha256) {
   return std::ranges::equal(public_key_sha256, kOpenCRLSetPublicKeySHA256);
 }
 
-// The ML-DSA-44 SubjectPublicKeyInfo that Helium's components server signs
+// The ML-DSA-44 SubjectPublicKeyInfo that المتصفح's components server signs
 // update responses with, and its CUP key version.
 inline constexpr int kCupKeyVersion = 1;
 inline constexpr auto kCupPublicKey = std::to_array<uint8_t>({
@@ -146,6 +146,6 @@ inline constexpr auto kCupPublicKey = std::to_array<uint8_t>({
     0xd6, 0xdb,
 });
 
-}  // namespace helium
+}  // namespace almotasafih
 
-#endif  // COMPONENTS_HELIUM_SERVICES_COMPONENT_KEYS_H_
+#endif  // COMPONENTS_ALMOTASAFIH_SERVICES_COMPONENT_KEYS_H_

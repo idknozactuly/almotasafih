@@ -1,16 +1,16 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_HELIUM_PINS_DRAG_UTIL_H_
-#define CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_HELIUM_PINS_DRAG_UTIL_H_
+#ifndef CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_ALMOTASAFIH_PINS_DRAG_UTIL_H_
+#define CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_ALMOTASAFIH_PINS_DRAG_UTIL_H_
 
 #include <vector>
 
 class TabStripModel;
 struct TabDragData;
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 // Pins or unpins the dragged tabs in `model`.
 void SetDraggedTabsPinned(TabStripModel& model,
@@ -22,6 +22,6 @@ void SetDraggedTabsPinned(TabStripModel& model,
 void RestoreDraggedTabsPinned(TabStripModel& model,
                               const std::vector<TabDragData>& tab_drag_data);
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins
 
-#endif  // CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_HELIUM_PINS_DRAG_UTIL_H_
+#endif  // CHROME_BROWSER_UI_VIEWS_TABS_DRAGGING_ALMOTASAFIH_PINS_DRAG_UTIL_H_

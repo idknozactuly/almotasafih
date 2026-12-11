@@ -16,12 +16,12 @@
      const GURL& url) {
    if (!url.has_host() || url.HostIsIPAddress()) {
 -    return u"chrome_screenshot.png";
-+    return u"helium_screenshot.png";
++    return u"almotasafih_screenshot.png";
    }
  
    return base::ASCIIToUTF16(
 -      base::StrCat({"chrome_screenshot_", url.GetHost(), ".png"}));
-+      base::StrCat({"helium_screenshot_", url.GetHost(), ".png"}));
++      base::StrCat({"almotasafih_screenshot_", url.GetHost(), ".png"}));
  }
  
  void ScreenshotCapturedBubble::DownloadButtonPressed() {

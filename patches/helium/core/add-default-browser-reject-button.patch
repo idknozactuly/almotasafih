@@ -6,8 +6,8 @@
  
 +// Boolean indicating that the user has rejected setting
 +// the browser as default for an indefinite amount of time.
-+inline constexpr char kHeliumDefaultBrowserRejected[] =
-+    "helium.browser.default_browser_infobar_rejected";
++inline constexpr char kAlmotasafihDefaultBrowserRejected[] =
++    "almotasafih.browser.default_browser_infobar_rejected";
 +
  // base::Time containing time at which the default browser infobar was last
  // dismissed by the user.
@@ -18,7 +18,7 @@
    registry->RegisterIntegerPref(prefs::kDefaultBrowserDeclinedCount, 0);
    registry->RegisterTimePref(prefs::kDefaultBrowserFirstShownTime,
                               base::Time());
-+  registry->RegisterBooleanPref(prefs::kHeliumDefaultBrowserRejected, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihDefaultBrowserRejected, false);
 +
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
    registry->RegisterTimePref(prefs::kPdfInfoBarLastShown, base::Time());
@@ -30,7 +30,7 @@
  #endif
  
 +  PrefService* local_state = g_browser_process->local_state();
-+  if (local_state && local_state->GetBoolean(prefs::kHeliumDefaultBrowserRejected)) {
++  if (local_state && local_state->GetBoolean(prefs::kAlmotasafihDefaultBrowserRejected)) {
 +    return;
 +  }
 +
@@ -87,7 +87,7 @@
 +    return true;
 +  }
 +
-+  local_state->SetBoolean(prefs::kHeliumDefaultBrowserRejected, true);
++  local_state->SetBoolean(prefs::kAlmotasafihDefaultBrowserRejected, true);
 +  ConfirmInfoBarDelegate::InfoBarDismissed();
 +
 +  return ConfirmInfoBarDelegate::Cancel();

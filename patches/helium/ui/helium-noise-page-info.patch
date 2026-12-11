@@ -39,7 +39,7 @@
    PresentSitePermissions();
  }
  
-+void PageInfo::OnHeliumNoiseSettingChanged() {
++void PageInfo::OnAlmotasafihNoiseSettingChanged() {
 +  show_info_bar_ = true;
 +}
 +
@@ -52,9 +52,9 @@
                                 std::optional<url::Origin> requesting_origin,
                                 bool is_one_time);
  
-+  // Marks the current page for a reload prompt after its Helium Noise setting
++  // Marks the current page for a reload prompt after its المتصفح Noise setting
 +  // changes. The setting itself is owned by the Chrome-layer Noise helper.
-+  void OnHeliumNoiseSettingChanged();
++  void OnAlmotasafihNoiseSettingChanged();
 +
    // This method is called whenever access to an object is revoked.
    void OnSiteChosenObjectDeleted(const ChooserUIInfo& ui_info,
@@ -65,23 +65,23 @@
      Your organization has blocked this site because it violates a policy.
    </message>
  
-+  <!-- Helium Noise strings -->
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_HEADER" desc="The title of the fingerprinting protection row and subpage in Page Info.">
++  <!-- المتصفح Noise strings -->
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_HEADER" desc="The title of the fingerprinting protection row and subpage in Page Info.">
 +    Fingerprinting protection
 +  </message>
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP" desc="Tooltip for the fingerprinting protection row in Page Info.">
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_TOOLTIP" desc="Tooltip for the fingerprinting protection row in Page Info.">
 +    Manage fingerprinting protection for this site
 +  </message>
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION" desc="Explanation of how Helium fingerprinting protection works.">
-+    When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_DESCRIPTION" desc="Explanation of how المتصفح fingerprinting protection works.">
++    When fingerprinting protection is enabled, المتصفح adds noise to certain browser features to make it harder for sites to track and profile you.
 +  </message>
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE" desc="Explanation of how disabling Helium's fingerprinting protection may fix privacy-invasive websites, but will reduce user's privacy.">
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_BREAKAGE" desc="Explanation of how disabling المتصفح's fingerprinting protection may fix privacy-invasive websites, but will reduce user's privacy.">
 +    Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.
 +  </message>
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED" desc="Explanation shown when the site toggle is unavailable because fingerprinting protection is disabled globally.">
-+    Fingerprinting protection is turned off in Helium settings.
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_GLOBALLY_DISABLED" desc="Explanation shown when the site toggle is unavailable because fingerprinting protection is disabled globally.">
++    Fingerprinting protection is turned off in المتصفح settings.
 +  </message>
-+  <message name="IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON" desc="A button label that opens Helium's global fingerprinting protection settings page.">
++  <message name="IDS_PAGE_INFO_ALMOTASAFIH_NOISE_SETTINGS_BUTTON" desc="A button label that opens المتصفح's global fingerprinting protection settings page.">
 +    Manage fingerprinting protection
 +  </message>
  </grit-part>
@@ -131,7 +131,7 @@
 +std::unique_ptr<views::View> PageInfoViewFactory::CreateNoisePageView() {
 +  return std::make_unique<PageInfoSubpageView>(
 +      CreateSubpageHeader(
-+          l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_HEADER),
++          l10n_util::GetStringUTF16(IDS_PAGE_INFO_ALMOTASAFIH_NOISE_HEADER),
 +          presenter_->GetSubjectNameForDisplay()),
 +      std::make_unique<PageInfoNoiseContentView>(presenter_, ui_delegate_));
 +}
@@ -166,7 +166,7 @@
      VIEW_ID_PAGE_INFO_SUSPICIOUS_SITE_BACK_TO_SAFETY_BUTTON,
      VIEW_ID_PAGE_INFO_ONE_QWAC_INFORMATION,
      VIEW_ID_PAGE_INFO_LINK_OR_BUTTON_TWO_QWAC_CERTIFICATE_VIEWER,
-+    VIEW_ID_PAGE_INFO_HELIUM_NOISE_TOGGLE,
++    VIEW_ID_PAGE_INFO_ALMOTASAFIH_NOISE_TOGGLE,
    };
  
    // Creates a separator view with padding on top and bottom. Use with flex
@@ -174,7 +174,7 @@
    // Returns the icon for the secure connection button.
    static const ui::ImageModel GetConnectionSecureIcon();
  
-+  // Returns the Helium Noise icon for the given enabled state.
++  // Returns the المتصفح Noise icon for the given enabled state.
 +  static const ui::ImageModel GetNoiseIcon(bool enabled);
 +
    // Returns the icon for a button which opens a subpage within page info.
@@ -210,7 +210,7 @@
 +  noise_page_view->SetID(PageInfoViewFactory::VIEW_ID_PAGE_INFO_CURRENT_VIEW);
 +  page_container_->SwitchToPage(std::move(noise_page_view));
 +  AnnouncePageOpened(
-+      l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_HEADER));
++      l10n_util::GetStringUTF16(IDS_PAGE_INFO_ALMOTASAFIH_NOISE_HEADER));
 +}
 +
  void PageInfoBubbleView::OpenMerchantTrustPage() {
@@ -232,7 +232,7 @@
  #include "base/strings/utf_string_conversions.h"
  #include "build/build_config.h"
  #include "chrome/browser/browser_process.h"
-+#include "chrome/browser/helium_noise/helium_noise_settings.h"
++#include "chrome/browser/almotasafih_noise/almotasafih_noise_settings.h"
  #include "chrome/browser/lookalikes/safety_tip_ui_helper.h"
  #include "chrome/browser/page_info/page_info_features.h"
  #include "chrome/browser/ui/color/chrome_color_id.h"
@@ -259,18 +259,18 @@
 +void PageInfoMainView::MaybeAddNoiseButton() {
 +  content::WebContents* web_contents = ui_delegate_->GetWebContents();
 +  if (!web_contents ||
-+      !helium_noise::CanSetHeliumNoiseForOrigin(presenter_->site_url())) {
++      !almotasafih_noise::CanSetAlmotasafihNoiseForOrigin(presenter_->site_url())) {
 +    return;
 +  }
 +
-+  const helium_noise::HeliumNoiseState noise_state =
-+      helium_noise::GetHeliumNoiseState(web_contents->GetBrowserContext(),
++  const almotasafih_noise::AlmotasafihNoiseState noise_state =
++      almotasafih_noise::GetAlmotasafihNoiseState(web_contents->GetBrowserContext(),
 +                                        presenter_->site_url());
-+  if (noise_state == helium_noise::HeliumNoiseState::kUnavailable) {
++  if (noise_state == almotasafih_noise::AlmotasafihNoiseState::kUnavailable) {
 +    return;
 +  }
 +  const bool noise_enabled =
-+      noise_state == helium_noise::HeliumNoiseState::kEnabled;
++      noise_state == almotasafih_noise::AlmotasafihNoiseState::kEnabled;
 +
 +  noise_container_view_ = AddChildView(CreateContainerView());
 +  auto* noise_button =
@@ -278,11 +278,11 @@
 +          base::BindRepeating(&PageInfoNavigationHandler::OpenNoisePage,
 +                              base::Unretained(navigation_handler_)),
 +          PageInfoViewFactory::GetNoiseIcon(noise_enabled),
-+          l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_HEADER),
++          l10n_util::GetStringUTF16(IDS_PAGE_INFO_ALMOTASAFIH_NOISE_HEADER),
 +          /*subtitle_text=*/std::u16string(),
 +          PageInfoViewFactory::GetOpenSubpageIcon()));
 +  noise_button->SetTooltipText(
-+      l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP));
++      l10n_util::GetStringUTF16(IDS_PAGE_INFO_ALMOTASAFIH_NOISE_TOOLTIP));
 +  noise_button->SetID(
 +      PageInfoViewFactory::VIEW_ID_PAGE_INFO_LINK_OR_BUTTON_NOISE_SUBPAGE);
 +  noise_button->SetTitleTextStyleAndColor(views::style::STYLE_BODY_3_MEDIUM,

@@ -69,7 +69,7 @@
 +        limits.max_segments, limits.max_characters);
 +    script.append(
 +        ui::ResourceBundle::GetSharedInstance().LoadDataResourceString(
-+            IDR_HELIUM_TRANSLATE_JS));
++            IDR_ALMOTASAFIH_TRANSLATE_JS));
 +    DoTranslatePage(script, source_lang, target_lang);
 +    return;
 +  }

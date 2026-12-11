@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#import "chrome/browser/ui/views/helium/fullscreen_window_controls_mac.h"
+#import "chrome/browser/ui/views/almotasafih/fullscreen_window_controls_mac.h"
 
 #include <array>
 
@@ -11,11 +11,11 @@
 
 // Native titlebar buttons cache their presentation separately from NSView's
 // display invalidation. Let AppKit refresh that state when group hover changes.
-@interface NSButton (HeliumFullscreenWindowControlsHover)
+@interface NSButton (AlmotasafihFullscreenWindowControlsHover)
 - (void)mouseEnteredOrExited;
 @end
 
-@implementation HeliumFullscreenWindowControls {
+@implementation AlmotasafihFullscreenWindowControls {
   BrowserNativeWidgetWindow* __weak _browserWindow;
   NSDictionary<NSNumber*, NSNumber*>* _originalWindowButtonHiddenStates;
   BOOL _mouseInsideControls;
@@ -53,7 +53,7 @@
   _originalWindowButtonHiddenStates = hiddenStates;
 
   // Create ordinary window buttons even while AppKit's fullscreen titlebar
-  // is hidden. Their visibility is controlled by Helium's toolbar instead.
+  // is hidden. Their visibility is controlled by المتصفح's toolbar instead.
   const bool rtl = window.windowTitlebarLayoutDirection ==
                    NSUserInterfaceLayoutDirectionRightToLeft;
   for (size_t i = 0; i < buttons.size(); ++i) {

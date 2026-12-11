@@ -61,12 +61,12 @@
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -230,6 +230,11 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
        settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumMinimalLocationBar] =
+   (*s_allowlist)[::prefs::kAlmotasafihMinimalLocationBar] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumZenMode] = settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumZenModeSidebarPinned] =
++  (*s_allowlist)[::prefs::kAlmotasafihZenMode] = settings_api::PrefType::kBoolean;
++  (*s_allowlist)[::prefs::kAlmotasafihZenModeSidebarPinned] =
 +      settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumZenModeTopChromePinned] =
++  (*s_allowlist)[::prefs::kAlmotasafihZenModeTopChromePinned] =
 +      settings_api::PrefType::kBoolean;
  
    // Miscellaneous
@@ -74,35 +74,35 @@
 --- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
 +++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
 @@ -38,6 +38,9 @@ void RegisterProfilePrefs(user_prefs::Pr
-   registry->RegisterIntegerPref(prefs::kHeliumLayout,
-                                 std::to_underlying(HeliumLayoutType::kClassic));
-   registry->RegisterBooleanPref(prefs::kHeliumVerticalRightAligned, false);
-+  registry->RegisterBooleanPref(prefs::kHeliumZenMode, false);
-+  registry->RegisterBooleanPref(prefs::kHeliumZenModeSidebarPinned, false);
-+  registry->RegisterBooleanPref(prefs::kHeliumZenModeTopChromePinned, false);
+   registry->RegisterIntegerPref(prefs::kAlmotasafihLayout,
+                                 std::to_underlying(AlmotasafihLayoutType::kClassic));
+   registry->RegisterBooleanPref(prefs::kAlmotasafihVerticalRightAligned, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihZenMode, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihZenModeSidebarPinned, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihZenModeTopChromePinned, false);
  }
  
  void MigrateHoverCardMemoryPref(PrefService* local_prefs) {
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -517,6 +517,17 @@ inline constexpr char kHeliumLayout[] =
- inline constexpr char kHeliumVerticalRightAligned[] =
-     "helium.browser.vertical_right_aligned";
+@@ -517,6 +517,17 @@ inline constexpr char kAlmotasafihLayout[] =
+ inline constexpr char kAlmotasafihVerticalRightAligned[] =
+     "almotasafih.browser.vertical_right_aligned";
  
 +// A boolean pref set to true if zen mode is enabled.
-+inline constexpr char kHeliumZenMode[] = "helium.browser.zen_mode";
++inline constexpr char kAlmotasafihZenMode[] = "almotasafih.browser.zen_mode";
 +
 +// A boolean pref set to true if the VTS is pinned (non-floating) in zen mode.
-+inline constexpr char kHeliumZenModeSidebarPinned[] =
-+    "helium.browser.zen_mode_sidebar_pinned";
++inline constexpr char kAlmotasafihZenModeSidebarPinned[] =
++    "almotasafih.browser.zen_mode_sidebar_pinned";
 +
 +// A boolean pref set to true if the top toolbar is pinned in zen mode.
-+inline constexpr char kHeliumZenModeTopChromePinned[] =
-+    "helium.browser.zen_mode_top_chrome_pinned";
++inline constexpr char kAlmotasafihZenModeTopChromePinned[] =
++    "almotasafih.browser.zen_mode_top_chrome_pinned";
 +
  // A boolean pref set to true if the address bar should be centered.
  // When false, the address bar uses the full available width.
- inline constexpr char kHeliumCenteredLocationBar[] =
+ inline constexpr char kAlmotasafihCenteredLocationBar[] =
 --- a/chrome/browser/ui/views/frame/browser_native_widget_mac.mm
 +++ b/chrome/browser/ui/views/frame/browser_native_widget_mac.mm
 @@ -469,6 +469,8 @@ void BrowserNativeWidgetMac::ValidateUse
@@ -161,7 +161,7 @@
 @@ -2146,6 +2146,9 @@ void BrowserCommandController::InitComma
    // These are always enabled; the menu determines their menu item visibility.
    command_updater_->UpdateCommandEnabled(IDC_UPGRADE_DIALOG, true);
-   command_updater_->UpdateCommandEnabled(IDC_HELIUM_SERVICES_OPEN, true);
+   command_updater_->UpdateCommandEnabled(IDC_ALMOTASAFIH_SERVICES_OPEN, true);
 +  command_updater_->UpdateCommandEnabled(IDC_TOGGLE_ZEN_MODE_TOP_CHROME_PIN,
 +                                         false);
 +  command_updater_->UpdateCommandEnabled(IDC_TOGGLE_ZEN_MODE, normal_window);
@@ -231,7 +231,7 @@
      },
      {
 +      // Shows expand on hover as on while Zen mode forces it.
-+      key: 'synthetic.settings.helium.forced_expand_on_hover',
++      key: 'synthetic.settings.almotasafih.forced_expand_on_hover',
 +      type: chrome.settingsPrivate.PrefType.BOOLEAN,
 +      value: true,
 +    },

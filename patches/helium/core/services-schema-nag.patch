@@ -4,8 +4,8 @@
          Customize and control Chromium. Update is available.
        </message>
  
-+      <message name="IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE" desc="The tooltip to show for the browser menu when Helium services schema changes">
-+        Helium services have been updated. Please review the changes.
++      <message name="IDS_APPMENU_TOOLTIP_ALMOTASAFIH_SERVICES_UPDATE" desc="The tooltip to show for the browser menu when المتصفح services schema changes">
++        المتصفح services have been updated. Please review the changes.
 +      </message>
 +
        <message name="IDS_APPMENU_TOOLTIP_ALERT" desc="The tooltip to show for the browser menu when a non-update alert is displayed">
@@ -15,9 +15,9 @@
          Chromium couldn't update to the latest version, so you're missing out on new features and security fixes.
        </message>
  
-+      <!-- Helium services schema change bubble -->
-+      <message name="IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM" desc="Text for the bubble that notifies the user of a schema change in Helium services.">
-+        Review Helium services updates
++      <!-- المتصفح services schema change bubble -->
++      <message name="IDS_ALMOTASAFIH_SERVICES_SCHEMA_MENU_ITEM" desc="Text for the bubble that notifies the user of a schema change in المتصفح services.">
++        Review المتصفح services updates
 +      </message>
 +
        <!-- User menu errors -->
@@ -29,7 +29,7 @@
        <message name="IDS_APP_MENU_BUTTON_UPDATE" desc="Short label next to app-menu button when an update is available.">
          Update
        </message>
-+      <message name="IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE" desc="Short label next to app-menu button when Helium services behavior changes.">
++      <message name="IDS_APP_MENU_BUTTON_ALMOTASAFIH_SERVICES_UPDATE" desc="Short label next to app-menu button when المتصفح services behavior changes.">
 +        Services updated
 +      </message>
        <if expr="is_win or is_macosx or is_linux">
@@ -41,7 +41,7 @@
  #define IDC_SHOW_TTC_MENU 40306
  #define IDC_OPEN_OTHER_DEVICE_TAB 40307
  
-+#define IDC_HELIUM_SERVICES_OPEN 40700
++#define IDC_ALMOTASAFIH_SERVICES_OPEN 40700
 +
  // Spell-check
  #define IDC_SPELLCHECK_SUGGESTION_0     41000
@@ -52,7 +52,7 @@
      safe_browsing::SafeBrowsingSettingReferralMethod referral_method);
  void ShowImportDialog(BrowserWindowInterface* browser);
  void ShowAboutChrome(BrowserWindowInterface* browser);
-+void ShowHeliumServices(BrowserWindowInterface* browser);
++void ShowAlmotasafihServices(BrowserWindowInterface* browser);
  void ShowSearchEngineSettings(BrowserWindowInterface* browser);
  void ShowWebStore(BrowserWindowInterface* browser,
                    std::string_view utm_source_value);
@@ -62,7 +62,7 @@
    ShowSingletonTabIgnorePathOverwriteNTP(browser, GURL(kChromeUIHelpURL));
  }
  
-+void ShowHeliumServices(BrowserWindowInterface* browser) {
++void ShowAlmotasafihServices(BrowserWindowInterface* browser) {
 +  ShowSingletonTabIgnorePathOverwriteNTP(
 +      browser, GURL("chrome://settings/privacy/services"));
 +}
@@ -76,8 +76,8 @@
      case IDC_UPGRADE_DIALOG:
        MaybeUpdateChrome(browser_);
        break;
-+    case IDC_HELIUM_SERVICES_OPEN:
-+      ShowHeliumServices(webui::GetBrowserForOpeningWebUi(browser_));
++    case IDC_ALMOTASAFIH_SERVICES_OPEN:
++      ShowAlmotasafihServices(webui::GetBrowserForOpeningWebUi(browser_));
 +      break;
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
      case IDC_SCHEDULED_RESTART_DIALOG:
@@ -86,7 +86,7 @@
  
    // These are always enabled; the menu determines their menu item visibility.
    command_updater_->UpdateCommandEnabled(IDC_UPGRADE_DIALOG, true);
-+  command_updater_->UpdateCommandEnabled(IDC_HELIUM_SERVICES_OPEN, true);
++  command_updater_->UpdateCommandEnabled(IDC_ALMOTASAFIH_SERVICES_OPEN, true);
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
    command_updater_->UpdateCommandEnabled(IDC_SCHEDULED_RESTART_DIALOG, true);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -96,8 +96,8 @@
    // boolean indicating whether any menu items were added.
    bool AddDefaultBrowserMenuItems();
  
-+  // Adds a nag to review Helium services permission changes
-+  bool AddHeliumSchemaItem();
++  // Adds a nag to review المتصفح services permission changes
++  bool AddAlmotasafihSchemaItem();
 +
    // Adds the Safety Hub menu notifications to the menu. Returns a boolean
    // indicating whether any menu items were added.
@@ -108,7 +108,7 @@
  #include "components/contextual_tasks/public/features.h"
  #include "components/feature_engagement/public/event_constants.h"
  #include "components/feature_engagement/public/feature_constants.h"
-+#include "components/helium_services/schema.h"
++#include "components/almotasafih_services/schema.h"
  #include "components/lens/lens_features.h"
  #include "components/omnibox/browser/vector_icons.h"
  #include "components/password_manager/content/common/web_ui_constants.h"
@@ -117,7 +117,7 @@
        GlobalErrorServiceFactory::GetForProfile(browser_->GetProfile())
            ->errors();
 -  bool menu_items_added = false;
-+  bool menu_items_added = AddHeliumSchemaItem();
++  bool menu_items_added = AddAlmotasafihSchemaItem();
    for (GlobalError* error : errors) {
      CHECK(error, base::NotFatalUntil::M162);
      if (error->HasMenuItem()) {
@@ -125,8 +125,8 @@
    return true;
  }
  
-+bool AppMenuModel::AddHeliumSchemaItem() {
-+  if (!helium::ShouldShowSchemaNotification(
++bool AppMenuModel::AddAlmotasafihSchemaItem() {
++  if (!almotasafih::ShouldShowSchemaNotification(
 +          *browser()->GetProfile()->GetPrefs())) {
 +    return false;
 +  }
@@ -134,8 +134,8 @@
 +  const auto update_icon = ui::ImageModel::FromVectorIcon(
 +      omnibox::kProductChromeRefreshOldIcon, ui::kColorMenuIcon, kDefaultIconSize);
 +  AddItemWithIcon(
-+      IDC_HELIUM_SERVICES_OPEN,
-+      l10n_util::GetStringUTF16(IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM),
++      IDC_ALMOTASAFIH_SERVICES_OPEN,
++      l10n_util::GetStringUTF16(IDS_ALMOTASAFIH_SERVICES_SCHEMA_MENU_ITEM),
 +      update_icon);
 +
 +  return true;
@@ -158,8 +158,8 @@
  #include "chrome/common/chrome_features.h"
  #include "chrome/grit/branded_strings.h"
  #include "chrome/grit/generated_resources.h"
-+#include "components/helium_services/pref_names.h"
-+#include "components/helium_services/schema.h"
++#include "components/almotasafih_services/pref_names.h"
++#include "components/almotasafih_services/schema.h"
 +#include "components/prefs/pref_change_registrar.h"
  #include "components/version_info/channel.h"
  #include "ui/base/l10n/l10n_util.h"
@@ -172,7 +172,7 @@
 +  if (auto* prefs = profile->GetPrefs()) {
 +    registrar_.Init(prefs);
 +    registrar_.Add(
-+        prefs::kHeliumSchemaVersion,
++        prefs::kAlmotasafihSchemaVersion,
 +        base::BindRepeating(&AppMenuIconController::OnGlobalErrorsChanged,
 +                            base::Unretained(this)));
 +  }
@@ -185,8 +185,8 @@
    }
 +
 +  if (auto* prefs = profile_->GetPrefs()) {
-+    if (helium::ShouldShowSchemaNotification(*prefs)) {
-+      return {IconType::kHeliumServicesUpdate, Severity::kLow};
++    if (almotasafih::ShouldShowSchemaNotification(*prefs)) {
++      return {IconType::kAlmotasafihServicesUpdate, Severity::kLow};
 +    }
 +  }
  #endif
@@ -196,9 +196,9 @@
  #else
      return l10n_util::GetStringUTF16(IDS_APP_MENU_BUTTON_UPDATE);
  #endif
-+  } else if (type == IconType::kHeliumServicesUpdate) {
++  } else if (type == IconType::kAlmotasafihServicesUpdate) {
 +    return l10n_util::GetStringUTF16(
-+        IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE);
++        IDS_APP_MENU_BUTTON_ALMOTASAFIH_SERVICES_UPDATE);
    } else {
      const int text_id = severity == Severity::kLow
                              ? IDS_APP_MENU_BUTTON_ACTION_REQUIRED
@@ -206,8 +206,8 @@
      }
  #endif
      return l10n_util::GetStringUTF16(IDS_APPMENU_TOOLTIP_UPDATE_AVAILABLE);
-+  } else if (type == IconType::kHeliumServicesUpdate) {
-+    return l10n_util::GetStringUTF16(IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE);
++  } else if (type == IconType::kAlmotasafihServicesUpdate) {
++    return l10n_util::GetStringUTF16(IDS_APPMENU_TOOLTIP_ALMOTASAFIH_SERVICES_UPDATE);
    } else {
      return l10n_util::GetStringUTF16(IDS_APPMENU_TOOLTIP_ALERT);
    }
@@ -225,7 +225,7 @@
    enum class IconType {
      kNone,
      kUpgradeNotification,
-+    kHeliumServicesUpdate,
++    kAlmotasafihServicesUpdate,
      kGlobalError,
    };
    enum class Severity {
@@ -243,7 +243,7 @@
    switch (type) {
      case AppMenuIconController::IconType::kNone:
        return toolbar_ui_api::mojom::AppMenuIconType::kNone;
-+    case AppMenuIconController::IconType::kHeliumServicesUpdate:
++    case AppMenuIconController::IconType::kAlmotasafihServicesUpdate:
      case AppMenuIconController::IconType::kUpgradeNotification:
        return toolbar_ui_api::mojom::AppMenuIconType::kUpgradeNotification;
      case AppMenuIconController::IconType::kGlobalError:

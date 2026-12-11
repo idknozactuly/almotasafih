@@ -4,28 +4,28 @@
      <message name="IDS_SETTINGS_SITE_SETTINGS_POPUPS_BLOCKED_EXCEPTIONS" desc="Label for the blocked exceptions site list of the pop-ups content setting.">
        Not allowed to send pop-ups or use redirects
      </message>
-+    <message name="IDS_SETTINGS_HELIUM_PROTECTED_CONTENT" desc="Name of the protected content site settings page">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT" desc="Name of the protected content site settings page">
 +      Protected content
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_PROTECTED_CONTENT_TOGGLE" desc="Toggle that turns protected content playback on or off for all sites">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT_TOGGLE" desc="Toggle that turns protected content playback on or off for all sites">
 +      Allow sites to play protected content
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_PROTECTED_CONTENT_TOGGLE_DESCRIPTION" desc="Description of the toggle that turns protected content playback on or off. The setting is shared by all browser profiles, and turning it off removes the downloaded Widevine component.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT_TOGGLE_DESCRIPTION" desc="Description of the toggle that turns protected content playback on or off. The setting is shared by all browser profiles, and turning it off removes the downloaded Widevine component.">
 +      This applies to all profiles. If Widevine DRM is installed, turning this off deletes it. You'll be asked before it's downloaded again.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_DRM_DESCRIPTION" desc="Description of the Widevine DRM site permission section on the protected content settings page. Widevine is a product name.">
-+      Some streaming sites need Widevine to play protected video and audio. Helium downloads it the first time you allow a site to use it.
++    <message name="IDS_SETTINGS_ALMOTASAFIH_DRM_DESCRIPTION" desc="Description of the Widevine DRM site permission section on the protected content settings page. Widevine is a product name.">
++      Some streaming sites need Widevine to play protected video and audio. المتصفح downloads it the first time you allow a site to use it.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_DRM_ASK" desc="Label for the ask-before-use option of the Widevine DRM site permission.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_DRM_ASK" desc="Label for the ask-before-use option of the Widevine DRM site permission.">
 +      Sites can ask to use Widevine
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_DRM_OFF" desc="Label for the disabled option of the Widevine DRM site permission.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_DRM_OFF" desc="Label for the disabled option of the Widevine DRM site permission.">
 +      Don't allow sites to use Widevine
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_DRM_ALLOWED" desc="Heading of the list of sites that are allowed to use Widevine DRM.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_DRM_ALLOWED" desc="Heading of the list of sites that are allowed to use Widevine DRM.">
 +      Allowed to use Widevine
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_DRM_BLOCKED" desc="Heading of the list of sites that are not allowed to use Widevine DRM.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_DRM_BLOCKED" desc="Heading of the list of sites that are not allowed to use Widevine DRM.">
 +      Not allowed to use Widevine
 +    </message>
      <message name="IDS_SETTINGS_SITE_SETTINGS_PROTECTED_CONTENT_ALLOWED" desc="Label for the enabled option of the protected content content setting.">
@@ -37,16 +37,16 @@
  void AddSiteSettingsStrings(content::WebUIDataSource* html_source,
                              Profile* profile) {
    static constexpr webui::LocalizedString kLocalizedStrings[] = {
-+      {"heliumProtectedContentToggle",
-+       IDS_SETTINGS_HELIUM_PROTECTED_CONTENT_TOGGLE},
-+      {"heliumProtectedContentToggleDescription",
-+       IDS_SETTINGS_HELIUM_PROTECTED_CONTENT_TOGGLE_DESCRIPTION},
-+      {"heliumDrmTitle", IDS_SITE_SETTINGS_TYPE_HELIUM_DRM},
-+      {"heliumDrmDescription", IDS_SETTINGS_HELIUM_DRM_DESCRIPTION},
-+      {"heliumDrmAsk", IDS_SETTINGS_HELIUM_DRM_ASK},
-+      {"heliumDrmOff", IDS_SETTINGS_HELIUM_DRM_OFF},
-+      {"heliumDrmAllowed", IDS_SETTINGS_HELIUM_DRM_ALLOWED},
-+      {"heliumDrmBlocked", IDS_SETTINGS_HELIUM_DRM_BLOCKED},
++      {"almotasafihProtectedContentToggle",
++       IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT_TOGGLE},
++      {"almotasafihProtectedContentToggleDescription",
++       IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT_TOGGLE_DESCRIPTION},
++      {"almotasafihDrmTitle", IDS_SITE_SETTINGS_TYPE_ALMOTASAFIH_DRM},
++      {"almotasafihDrmDescription", IDS_SETTINGS_ALMOTASAFIH_DRM_DESCRIPTION},
++      {"almotasafihDrmAsk", IDS_SETTINGS_ALMOTASAFIH_DRM_ASK},
++      {"almotasafihDrmOff", IDS_SETTINGS_ALMOTASAFIH_DRM_OFF},
++      {"almotasafihDrmAllowed", IDS_SETTINGS_ALMOTASAFIH_DRM_ALLOWED},
++      {"almotasafihDrmBlocked", IDS_SETTINGS_ALMOTASAFIH_DRM_BLOCKED},
        {"addSite", IDS_SETTINGS_ADD_SITE},
        {"addSiteTitle", IDS_SETTINGS_ADD_SITE_TITLE},
        {"addSitesTitle", IDS_SETTINGS_ADD_SITES_TITLE},
@@ -56,7 +56,7 @@
         IDS_SETTINGS_SITE_SETTINGS_PDF_DOWNLOAD_PDFS},
 -      {"siteSettingsProtectedContent",
 -       IDS_SITE_SETTINGS_TYPE_PROTECTED_MEDIA_ID},
-+      {"siteSettingsProtectedContent", IDS_SETTINGS_HELIUM_PROTECTED_CONTENT},
++      {"siteSettingsProtectedContent", IDS_SETTINGS_ALMOTASAFIH_PROTECTED_CONTENT},
        {"siteSettingsProtectedContentMidSentence",
         IDS_SITE_SETTINGS_TYPE_PROTECTED_MEDIA_ID_MID_SENTENCE},
        {"siteSettingsProtectedContentIdentifiers",
@@ -84,10 +84,10 @@
 --- a/chrome/browser/ui/webui/settings/site_settings_helper.cc
 +++ b/chrome/browser/ui/webui/settings/site_settings_helper.cc
 @@ -256,6 +256,7 @@ constexpr auto kContentSettingsTypeGroup
-     {ContentSettingsType::HELIUM_NOISE, "helium-noise"},
+     {ContentSettingsType::ALMOTASAFIH_NOISE, "almotasafih-noise"},
      {ContentSettingsType::SUSPICIOUS_SITE_WARNING_DATA, nullptr},
      {ContentSettingsType::WEBAUTHN_AMBIENT_SIGNIN_DATA, nullptr},
-+    {ContentSettingsType::HELIUM_DRM, "helium-drm"},
++    {ContentSettingsType::ALMOTASAFIH_DRM, "almotasafih-drm"},
  });
  
  static_assert(
@@ -95,7 +95,7 @@
        ContentSettingsType::CLIPBOARD_READ_WRITE,
        ContentSettingsType::FILE_SYSTEM_WRITE_GUARD,
        ContentSettingsType::GEOLOCATION,
-+      ContentSettingsType::HELIUM_DRM,
++      ContentSettingsType::ALMOTASAFIH_DRM,
        ContentSettingsType::HID_GUARD,
        ContentSettingsType::IDLE_DETECTION,
        ContentSettingsType::IMAGES,
@@ -106,7 +106,7 @@
  
    // Miscellaneous. TODO(stevenjb): categorize.
 -  (*s_allowlist)[::prefs::kEnableEncryptedMedia] =
-+  (*s_allowlist)[::prefs::kHeliumProtectedContentEnabled] =
++  (*s_allowlist)[::prefs::kAlmotasafihProtectedContentEnabled] =
        settings_api::PrefType::kBoolean;
    (*s_allowlist)[::language::prefs::kApplicationLocale] =
        settings_api::PrefType::kString;
@@ -116,8 +116,8 @@
    FILE_SYSTEM_WRITE = 'file-system-write',
    GEOLOCATION = 'location',
    HAND_TRACKING = 'hand-tracking',
-+  HELIUM_DRM = 'helium-drm',
-   HELIUM_NOISE = 'helium-noise',
++  ALMOTASAFIH_DRM = 'almotasafih-drm',
+   ALMOTASAFIH_NOISE = 'almotasafih-noise',
    HID_DEVICES = 'hid-devices',
    IDLE_DETECTION = 'idle-detection',
 --- a/chrome/browser/resources/settings_shared/prefs2/pref_service.ts
@@ -126,7 +126,7 @@
    'federated-identity-api',
    'file-system-write',
    'hand-tracking',
-+  'helium-drm',
++  'almotasafih-drm',
    'hid-devices',
    'idle-detection',
    'images',
@@ -187,9 +187,9 @@
 -    </settings-radio-group>
 -  </div>
 +  <settings-toggle-button
-+      pref-key="helium.protected_content_enabled"
-+      label="$i18n{heliumProtectedContentToggle}"
-+      sub-label="$i18n{heliumProtectedContentToggleDescription}"
++      pref-key="almotasafih.protected_content_enabled"
++      label="$i18n{almotasafihProtectedContentToggle}"
++      sub-label="$i18n{almotasafihProtectedContentToggleDescription}"
 +      disabled$="[[isGuest_]]">
 +  </settings-toggle-button>
  <if expr="is_chromeos or is_win">
@@ -205,19 +205,19 @@
  </if>
 +  <template is="dom-if" if="[[showWidevine_]]">
 +    <settings-category-default-radio-group
-+        header="$i18n{heliumDrmTitle}"
-+        description="$i18n{heliumDrmDescription}"
-+        category="[[contentSettingsTypesEnum_.HELIUM_DRM]]"
-+        ask-option-label="$i18n{heliumDrmAsk}"
++        header="$i18n{almotasafihDrmTitle}"
++        description="$i18n{almotasafihDrmDescription}"
++        category="[[contentSettingsTypesEnum_.ALMOTASAFIH_DRM]]"
++        ask-option-label="$i18n{almotasafihDrmAsk}"
 +        ask-option-icon="privacy:sync-saved-locally"
-+        block-option-label="$i18n{heliumDrmOff}"
++        block-option-label="$i18n{almotasafihDrmOff}"
 +        block-option-icon="privacy:sync-saved-locally-off">
 +    </settings-category-default-radio-group>
 +    <category-setting-exceptions
-+        category="[[contentSettingsTypesEnum_.HELIUM_DRM]]"
++        category="[[contentSettingsTypesEnum_.ALMOTASAFIH_DRM]]"
 +        description="$i18n{siteSettingsCustomizedBehaviorsDescriptionShort}"
-+        allow-header="$i18n{heliumDrmAllowed}"
-+        block-header="$i18n{heliumDrmBlocked}" search-filter="[[searchTerm]]">
++        allow-header="$i18n{almotasafihDrmAllowed}"
++        block-header="$i18n{almotasafihDrmBlocked}" search-filter="[[searchTerm]]">
 +    </category-setting-exceptions>
 +  </template>
  </settings-subpage>
@@ -281,7 +281,7 @@
 +    super.connectedCallback();
 +
 +    this.addPrefObserver<boolean>(
-+        'helium.protected_content_enabled', pref => {
++        'almotasafih.protected_content_enabled', pref => {
 +          this.drmEnabled_ = pref.value;
 +        });
 +  }
@@ -305,8 +305,8 @@
            icon="cr:sync" label="$i18n{siteSettingsBackgroundSync}">
        </site-details-permission>
 +      <site-details-permission
-+          category="[[contentSettingsTypesEnum_.HELIUM_DRM]]"
-+          icon="privacy:sync-saved-locally" label="$i18n{heliumDrmTitle}">
++          category="[[contentSettingsTypesEnum_.ALMOTASAFIH_DRM]]"
++          icon="privacy:sync-saved-locally" label="$i18n{almotasafihDrmTitle}">
 +      </site-details-permission>
        <site-details-permission category="[[contentSettingsTypesEnum_.SOUND]]"
            icon="privacy:volume-up" label="$i18n{siteSettingsSound}"
@@ -317,8 +317,8 @@
        return 'siteSettingsPointerLockMidSentence';
      case ContentSettingsTypes.POPUPS:
        return 'siteSettingsPopupsMidSentence';
-+    case ContentSettingsTypes.HELIUM_DRM:
-+      return 'heliumDrmTitle';
++    case ContentSettingsTypes.ALMOTASAFIH_DRM:
++      return 'almotasafihDrmTitle';
      case ContentSettingsTypes.PROTECTED_CONTENT:
        return 'siteSettingsProtectedContentMidSentence';
      case ContentSettingsTypes.PROTOCOL_HANDLERS:
@@ -328,7 +328,7 @@
    <message name="IDS_SITE_SETTINGS_TYPE_PROTECTED_MEDIA_ID_MID_SENTENCE" desc="The label used for the protected media identifier site setting that controls content controlled by DRM (e.g. paid subscriptions) when used mid-sentence. Protected content refers to DRM-controlled content. IDs is short for identifiers; use abbreviation to avoid truncation.">
      protected content IDs
    </message>
-+  <message name="IDS_SITE_SETTINGS_TYPE_HELIUM_DRM" desc="The label used for the Widevine DRM site settings controls, also used mid-sentence. Widevine is a product name.">
++  <message name="IDS_SITE_SETTINGS_TYPE_ALMOTASAFIH_DRM" desc="The label used for the Widevine DRM site settings controls, also used mid-sentence. Widevine is a product name.">
 +    Widevine DRM
 +  </message>
    <message name="IDS_SITE_SETTINGS_TYPE_SOUND" desc="The label used for the sound site settings controls.">

@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -16,8 +16,8 @@
 #include "chrome/browser/profiles/profile_manager.h"
 #include "chrome/browser/profiles/profiles_state.h"
 #include "extensions/browser/webstore_install_result.h"
-#include "components/helium_services/pref_names.h"
-#include "components/helium_services/schema.h"
+#include "components/almotasafih_services/pref_names.h"
+#include "components/almotasafih_services/schema.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/web_contents.h"
@@ -39,7 +39,7 @@ OnboardingMessageHandler::OnboardingMessageHandler(
 
   for (const auto [key, _] : GetPreferencesDict()) {
     pref_change_registrar_.Add(
-        prefs::kHeliumPrefPrefix + key,
+        prefs::kAlmotasafihPrefPrefix + key,
         base::BindRepeating(&OnboardingMessageHandler::OnPreferencesChanged,
                             base::Unretained(this)));
   }
@@ -53,12 +53,12 @@ base::DictValue OnboardingMessageHandler::GetPreferencesDict() {
   base::DictValue output;
 
   for (const auto& [name, value, _] : values) {
-    if (!base::StartsWith(name, prefs::kHeliumPrefPrefix,
+    if (!base::StartsWith(name, prefs::kAlmotasafihPrefPrefix,
                           base::CompareCase::SENSITIVE)) {
       continue;
     }
 
-    output.Set(name.substr(sizeof(prefs::kHeliumPrefPrefix) - 1),
+    output.Set(name.substr(sizeof(prefs::kAlmotasafihPrefPrefix) - 1),
                value.Clone());
   }
 
@@ -67,7 +67,7 @@ base::DictValue OnboardingMessageHandler::GetPreferencesDict() {
 
 void OnboardingMessageHandler::OnPreferencesChanged() {
   AllowJavascript();
-  FireWebUIListener("helium-prefs-changed", GetPreferencesDict());
+  FireWebUIListener("almotasafih-prefs-changed", GetPreferencesDict());
 }
 
 void OnboardingMessageHandler::OnExtensionLoaded(
@@ -273,7 +273,7 @@ void OnboardingMessageHandler::HandleSetPreference(
     return RejectJavascriptCallback(callback_id, "pref is not a string");
   }
 
-  const auto& pref_name = prefs::kHeliumPrefPrefix + args[1].GetString();
+  const auto& pref_name = prefs::kAlmotasafihPrefPrefix + args[1].GetString();
   auto* pref = pref_service_->FindPreference(pref_name);
   if (!pref) {
     return RejectJavascriptCallback(callback_id, pref_name + " does not exist");
@@ -289,7 +289,7 @@ void OnboardingMessageHandler::HandleSetPreference(
 }
 
 void OnboardingMessageHandler::HandleAcceptSchema(const base::ListValue&) {
-  helium::AcceptCurrentSchema(*pref_service_);
+  almotasafih::AcceptCurrentSchema(*pref_service_);
 }
 
 #if BUILDFLAG(IS_MAC)

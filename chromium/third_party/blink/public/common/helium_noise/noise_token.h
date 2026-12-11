@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,8 +6,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef THIRD_PARTY_BLINK_PUBLIC_COMMON_HELIUM_NOISE_NOISE_TOKEN_H_
-#define THIRD_PARTY_BLINK_PUBLIC_COMMON_HELIUM_NOISE_NOISE_TOKEN_H_
+#ifndef THIRD_PARTY_BLINK_PUBLIC_COMMON_ALMOTASAFIH_NOISE_NOISE_TOKEN_H_
+#define THIRD_PARTY_BLINK_PUBLIC_COMMON_ALMOTASAFIH_NOISE_NOISE_TOKEN_H_
 
 #include <compare>
 #include <cstdint>
@@ -20,24 +20,24 @@ namespace blink {
 
 // Unique tokens per fingerprintable feature to prevent
 // possible correlation.
-enum class HeliumNoiseFeature {
+enum class AlmotasafihNoiseFeature {
   kCanvas,
   kAudio,
   kHardware,
 };
 
 // A wrapper class for a uint64_t noise token.
-class BLINK_COMMON_EXPORT HeliumNoiseToken final {
+class BLINK_COMMON_EXPORT AlmotasafihNoiseToken final {
  public:
-  HeliumNoiseToken() = default;
-  explicit HeliumNoiseToken(uint64_t token) : token_(token) {}
+  AlmotasafihNoiseToken() = default;
+  explicit AlmotasafihNoiseToken(uint64_t token) : token_(token) {}
 
   // This constructor is only used by Mojo for typemap conversions.
-  explicit HeliumNoiseToken(mojo::DefaultConstruct::Tag) {}
+  explicit AlmotasafihNoiseToken(mojo::DefaultConstruct::Tag) {}
 
   uint64_t Value() const { return token_; }
 
-  auto operator<=>(const HeliumNoiseToken& other) const = default;
+  auto operator<=>(const AlmotasafihNoiseToken& other) const = default;
 
  private:
   // Non-const because Mojo uses a constructor that doesn't initialize it for
@@ -45,9 +45,9 @@ class BLINK_COMMON_EXPORT HeliumNoiseToken final {
   uint64_t token_;
 };
 
-using HeliumNoiseTokenMap =
-    base::flat_map<HeliumNoiseFeature, HeliumNoiseToken>;
+using AlmotasafihNoiseTokenMap =
+    base::flat_map<AlmotasafihNoiseFeature, AlmotasafihNoiseToken>;
 
 }  // namespace blink
 
-#endif  // THIRD_PARTY_BLINK_PUBLIC_COMMON_HELIUM_NOISE_NOISE_TOKEN_H_
+#endif  // THIRD_PARTY_BLINK_PUBLIC_COMMON_ALMOTASAFIH_NOISE_NOISE_TOKEN_H_

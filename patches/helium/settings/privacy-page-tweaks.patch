@@ -20,7 +20,7 @@
 +      {"siteSettingsSublabel", IDS_SETTINGS_PERMISSIONS_DESCRIPTION_NORMAL},
        {"securityPageTitle", IDS_SETTINGS_SECURITY},
        {"securityPageDescription", IDS_SETTINGS_SECURITY_DESCRIPTION},
-       {"heliumServicesTitle", IDS_SETTINGS_HELIUM_SERVICES},
+       {"almotasafihServicesTitle", IDS_SETTINGS_ALMOTASAFIH_SERVICES},
 --- a/chrome/browser/resources/settings/privacy_page/privacy_page.html.ts
 +++ b/chrome/browser/resources/settings/privacy_page/privacy_page.html.ts
 @@ -24,12 +24,14 @@ export function getHtml(this: SettingsPr
@@ -41,8 +41,8 @@
 --- a/chrome/browser/resources/settings/privacy_page/privacy_page.ts
 +++ b/chrome/browser/resources/settings/privacy_page/privacy_page.ts
 @@ -250,13 +250,11 @@ export class SettingsPrivacyPageElement
-       case 'heliumServices':
-         triggerId = 'heliumServicesLinkRow';
+       case 'almotasafihServices':
+         triggerId = 'almotasafihServicesLinkRow';
          break;
 -      case 'cookies':
 -        triggerId = 'thirdPartyCookiesLinkRow';

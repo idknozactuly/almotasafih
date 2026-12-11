@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Downloads the PGO profile that Helium published for this Chromium version, if there is one."""
+"""Downloads the PGO profile that المتصفح published for this Chromium version, if there is one."""
 
 import argparse
 import http.client
@@ -14,10 +14,10 @@ import time
 import urllib.request
 from pathlib import Path
 
-URL = 'https://pgo.helium.computer'
+URL = 'https://pgo.almotasafih.computer'
 
 # Cloudflare turns away the default one of urllib
-USER_AGENT = 'helium-pgo-resolve/1'
+USER_AGENT = 'almotasafih-pgo-resolve/1'
 
 CHROMIUM_VERSION = (Path(__file__).resolve().parents[1] /
                     'chromium_version.txt').read_text(encoding='utf-8').strip()

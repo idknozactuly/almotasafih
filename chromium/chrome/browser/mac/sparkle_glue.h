@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -9,7 +9,7 @@
 #include <string>
 
 // Sparkle browser updates. UI thread only.
-namespace helium {
+namespace almotasafih {
 
 // Starts Sparkle, or shows a pending approval in a newly loaded profile. Checks
 // only run while a profile allows updates.
@@ -21,6 +21,6 @@ std::optional<std::string> GetSparklePendingUpdateVersion();
 // Installs the pending update and relaunches; false if there is none.
 bool RelaunchToInstallSparkleUpdate();
 
-}  // namespace helium
+}  // namespace almotasafih
 
 #endif  // CHROME_BROWSER_MAC_SPARKLE_GLUE_H_

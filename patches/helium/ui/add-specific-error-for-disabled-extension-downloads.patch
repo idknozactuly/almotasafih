@@ -4,10 +4,10 @@
      EDIT_WITH_MEDIA_APP = 22,  // Open file using the ChromeOS media app with
                                 // an editing hint.
      OPEN_WITH = 23,  // Open the system "Open with" dialog. Windows only.
-+    OPEN_HELIUM_SERVICES = 24,  // Open the Services page in settings.
++    OPEN_ALMOTASAFIH_SERVICES = 24,  // Open the Services page in settings.
  
 -    kMaxValue = OPEN_WITH,  // Keep last.
-+    kMaxValue = OPEN_HELIUM_SERVICES,  // Keep last.
++    kMaxValue = OPEN_ALMOTASAFIH_SERVICES,  // Keep last.
    };
    // LINT.ThenChange(//tools/metrics/histograms/metadata/download/enums.xml:DownloadCommand)
  
@@ -17,7 +17,7 @@
  #include "components/download/public/common/download_danger_type.h"
  #include "components/enterprise/common/proto/connectors.pb.h"
  #include "components/google/core/common/google_util.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "components/safe_browsing/buildflags.h"
  #include "components/safe_browsing/core/common/safebrowsing_referral_methods.h"
  #include "components/strings/grit/components_strings.h"
@@ -25,7 +25,7 @@
      case DownloadCommands::BYPASS_DEEP_SCANNING_AND_OPEN:
      case DownloadCommands::RETRY:
      case DownloadCommands::CANCEL_DEEP_SCAN:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return true;
      case DownloadCommands::REVIEW:
  #if BUILDFLAG(ENTERPRISE_CONTENT_ANALYSIS)
@@ -33,7 +33,7 @@
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return false;
    }
    return false;
@@ -41,7 +41,7 @@
                ui::PAGE_TRANSITION_LINK),
            /*navigation_handle_callback=*/{});
        break;
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +      download_commands->GetBrowser()->OpenURL(
 +          content::OpenURLParams(GURL("chrome://settings/privacy/services"),
 +                                 content::Referrer(),
@@ -56,7 +56,7 @@
        break;
      case FailState::FILE_BLOCKED:
        string_id = IDS_POLICY_ACTION_BLOCKED_BY_ORGANIZATION;
-+      if (model_->GetURL().host() == helium::GetDummyURL().host()) {
++      if (model_->GetURL().host() == almotasafih::GetDummyURL().host()) {
 +        string_id = IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED;
 +      }
        break;
@@ -68,7 +68,7 @@
  #include "chrome/grit/generated_resources.h"
  #include "components/download/public/common/download_danger_type.h"
  #include "components/enterprise/buildflags/buildflags.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "components/offline_items_collection/core/fail_state.h"
  #include "components/vector_icons/vector_icons.h"
  #include "extensions/strings/grit/extensions_strings.h"
@@ -77,13 +77,13 @@
        warning_summary_ = l10n_util::GetStringUTF16(
            IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_BLOCKED_ORGANIZATION);
 +
-+      if (model.GetURL().host() == helium::GetDummyURL().host()) {
++      if (model.GetURL().host() == almotasafih::GetDummyURL().host()) {
 +        warning_summary_ = l10n_util::GetStringUTF16(
-+            IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED);
++            IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_ALMOTASAFIH_SERVICES_DISABLED);
 +        PopulatePrimarySubpageButton(
 +            l10n_util::GetStringUTF16(
 +                IDS_SYNC_ERROR_USER_MENU_CONFIRM_SYNC_SETTINGS_BUTTON),
-+            DownloadCommands::Command::OPEN_HELIUM_SERVICES);
++            DownloadCommands::Command::OPEN_ALMOTASAFIH_SERVICES);
 +      }
        return;
      case FailState::FILE_NAME_TOO_LONG:
@@ -94,9 +94,9 @@
                 desc="Status text for a download item that was interrupted because the file path name is too long.">
          File name or location is too long
        </message>
-+      <message name="IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED"
-+               desc="Subpage summary text for a extension download item that was interrupted because Helium services are disabled.">
-+        Extension downloads are disabled. Enable this feature in Helium services settings and try again.
++      <message name="IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_ALMOTASAFIH_SERVICES_DISABLED"
++               desc="Subpage summary text for a extension download item that was interrupted because المتصفح services are disabled.">
++        Extension downloads are disabled. Enable this feature in المتصفح services settings and try again.
 +      </message>
        <message name="IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_PATH_TOO_LONG"
                 desc="Subpage summary text for a download item that was interrupted because the file path name is too long.">
@@ -106,7 +106,7 @@
          Something went wrong
        </message>
 +      <message name="IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED"
-+               desc="Status text for when Helium services extension downloading is disabled.">
++               desc="Status text for when المتصفح services extension downloading is disabled.">
 +        Extension downloads are disabled
 +      </message>
        <message name="IDS_DOWNLOAD_BUBBLE_INTERRUPTED_STATUS_NETWORK_ERROR"
@@ -118,7 +118,7 @@
      case DownloadCommands::ALWAYS_OPEN_TYPE:
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::OPEN_SAFE_BROWSING_SETTING:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        commands.ExecuteCommand(command);
        break;
      default:
@@ -128,7 +128,7 @@
      case DownloadCommands::REVIEW:
      case DownloadCommands::RETRY:
      case DownloadCommands::CANCEL_DEEP_SCAN:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return DownloadUIModel::IsCommandEnabled(download_commands, command);
    }
    NOTREACHED();
@@ -136,7 +136,7 @@
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return false;
    }
    return false;
@@ -144,7 +144,7 @@
      case DownloadCommands::RETRY:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        DownloadUIModel::ExecuteCommand(download_commands, command);
        break;
      case DownloadCommands::DEEP_SCAN: {
@@ -154,7 +154,7 @@
      case DownloadCommands::REVIEW:
      case DownloadCommands::RETRY:
      case DownloadCommands::CANCEL_DEEP_SCAN:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return DownloadUIModel::IsCommandEnabled(download_commands, command);
    }
    NOTREACHED();
@@ -162,7 +162,7 @@
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return false;
    }
    return false;
@@ -170,7 +170,7 @@
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        DownloadUIModel::ExecuteCommand(download_commands, command);
        break;
    }
@@ -180,7 +180,7 @@
      case DownloadCommands::Command::BYPASS_DEEP_SCANNING:
      case DownloadCommands::Command::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::Command::EDIT_WITH_MEDIA_APP:
-+    case DownloadCommands::Command::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::Command::OPEN_ALMOTASAFIH_SERVICES:
        NOTREACHED();
    }
  }
@@ -190,7 +190,7 @@
      case DownloadCommands::RETRY:
      case DownloadCommands::CANCEL_DEEP_SCAN:
      case DownloadCommands::LEARN_MORE_DOWNLOAD_BLOCKED:
-+    case DownloadCommands::OPEN_HELIUM_SERVICES:
++    case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
      case DownloadCommands::OPEN_SAFE_BROWSING_SETTING:
      case DownloadCommands::BYPASS_DEEP_SCANNING:
      case DownloadCommands::OPEN_WITH_MEDIA_APP:

@@ -56,7 +56,7 @@
  #include "chrome/browser/ui/views/chrome_layout_provider.h"
  #include "chrome/browser/ui/views/frame/browser_view.h"
  #include "chrome/browser/ui/views/frame/themed_background.h"
-+#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
++#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
  #include "chrome/browser/ui/views/side_panel/side_panel_animation_content_view.h"
  #include "chrome/browser/ui/views/side_panel/side_panel_resize_area.h"
  #include "chrome/common/pref_names.h"
@@ -399,7 +399,7 @@
 -      info.shadow_box =
 -          has_side_panel && (has_infobar || !is_split_view || !is_force_to_top);
 -      const bool suppress_separator = info.shadow_box && is_force_to_top;
-+      // Side panel shadow overlay is disabled in Helium.
++      // Side panel shadow overlay is disabled in المتصفح.
 +      info.shadow_box = false;
 +      const bool suppress_separator = false;
        info.multi_contents_separator = !suppress_separator && !has_infobar;
@@ -433,7 +433,7 @@
      "//chrome/browser/ui/views/animations",
      "//chrome/browser/ui/views/frame:browser_view_header",
      "//chrome/browser/ui/views/frame:themed_background",
-+    "//chrome/browser/ui/views/helium:frame_corner_radius",
++    "//chrome/browser/ui/views/almotasafih:frame_corner_radius",
      "//chrome/browser/ui/views/interaction",
      "//chrome/browser/ui/views/toolbar",
      "//chrome/browser/ui/webui:webui_util",

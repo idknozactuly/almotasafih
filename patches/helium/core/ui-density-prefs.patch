@@ -1,12 +1,12 @@
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
 @@ -650,6 +650,10 @@ inline constexpr char kPluginsAlwaysOpen
- inline constexpr char kHeliumDefaultBrowserRejected[] =
-     "helium.browser.default_browser_infobar_rejected";
+ inline constexpr char kAlmotasafihDefaultBrowserRejected[] =
+     "almotasafih.browser.default_browser_infobar_rejected";
  
-+// An enum (HeliumUiDensity) local state pref that controls the size of the
++// An enum (AlmotasafihUiDensity) local state pref that controls the size of the
 +// browser UI. Changes apply after a relaunch.
-+inline constexpr char kHeliumUiDensity[] = "helium.browser.ui_density";
++inline constexpr char kAlmotasafihUiDensity[] = "almotasafih.browser.ui_density";
 +
  // base::Time containing time at which the default browser infobar was last
  // dismissed by the user.
@@ -53,9 +53,9 @@
 @@ -93,6 +95,8 @@ void RegisterBrowserPrefs(PrefRegistrySi
    registry->RegisterTimePref(prefs::kDefaultBrowserFirstShownTime,
                               base::Time());
-   registry->RegisterBooleanPref(prefs::kHeliumDefaultBrowserRejected, false);
-+  registry->RegisterIntegerPref(prefs::kHeliumUiDensity,
-+                                std::to_underlying(HeliumUiDensity::kDefault));
+   registry->RegisterBooleanPref(prefs::kAlmotasafihDefaultBrowserRejected, false);
++  registry->RegisterIntegerPref(prefs::kAlmotasafihUiDensity,
++                                std::to_underlying(AlmotasafihUiDensity::kDefault));
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
    registry->RegisterTimePref(prefs::kPdfInfoBarLastShown, base::Time());
@@ -82,16 +82,16 @@
  #include "chromeos/constants/chromeos_features.h"
  #endif
  
-+HeliumUiDensity GetHeliumUiDensity() {
++AlmotasafihUiDensity GetAlmotasafihUiDensity() {
 +  // Read once, so that the whole session uses the same sizes.
-+  static const HeliumUiDensity density = [] {
++  static const AlmotasafihUiDensity density = [] {
 +    PrefService* local_state =
 +        g_browser_process ? g_browser_process->local_state() : nullptr;
-+    if (local_state && local_state->GetInteger(prefs::kHeliumUiDensity) ==
-+                           std::to_underlying(HeliumUiDensity::kSpacious)) {
-+      return HeliumUiDensity::kSpacious;
++    if (local_state && local_state->GetInteger(prefs::kAlmotasafihUiDensity) ==
++                           std::to_underlying(AlmotasafihUiDensity::kSpacious)) {
++      return AlmotasafihUiDensity::kSpacious;
 +    }
-+    return HeliumUiDensity::kDefault;
++    return AlmotasafihUiDensity::kDefault;
 +  }();
 +  return density;
 +}
@@ -105,19 +105,19 @@
  // Default icon size for toolbar buttons in touch mode.
  inline constexpr int kDefaultTouchableIconSize = 24;
  
-+// The size of the browser UI. Stored in prefs::kHeliumUiDensity, keep in sync
++// The size of the browser UI. Stored in prefs::kAlmotasafihUiDensity, keep in sync
 +// with uiDensityOptions_ in a11y_page.ts.
-+enum class HeliumUiDensity {
++enum class AlmotasafihUiDensity {
 +  kDefault = 0,
 +  kSpacious = 1,
 +};
 +
 +// Returns the density the browser was started with.
-+HeliumUiDensity GetHeliumUiDensity();
++AlmotasafihUiDensity GetAlmotasafihUiDensity();
 +
 +// Returns whether the browser was started with the spacious density.
 +inline bool IsSpaciousUiDensity() {
-+  return GetHeliumUiDensity() == HeliumUiDensity::kSpacious;
++  return GetAlmotasafihUiDensity() == AlmotasafihUiDensity::kSpacious;
 +}
 +
  int GetLayoutConstant(LayoutConstant constant);

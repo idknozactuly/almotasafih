@@ -1,11 +1,11 @@
 --- a/third_party/blink/common/features.cc
 +++ b/third_party/blink/common/features.cc
-@@ -64,6 +64,9 @@ BASE_FEATURE(kHeliumNoiseCanvas,
- BASE_FEATURE(kHeliumNoiseAudio,
+@@ -64,6 +64,9 @@ BASE_FEATURE(kAlmotasafihNoiseCanvas,
+ BASE_FEATURE(kAlmotasafihNoiseAudio,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 +// navigator.hardwareConcurrency noising for fingerprint protection.
-+BASE_FEATURE(kHeliumNoiseCpuCores, base::FEATURE_ENABLED_BY_DEFAULT);
++BASE_FEATURE(kAlmotasafihNoiseCpuCores, base::FEATURE_ENABLED_BY_DEFAULT);
 +
  // Controls whether to include information about the page's open popup in
  // AIPageContent.
@@ -13,10 +13,10 @@
 --- a/third_party/blink/public/common/features.h
 +++ b/third_party/blink/public/common/features.h
 @@ -49,6 +49,7 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoise);
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseCanvas);
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseAudio);
-+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseCpuCores);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoise);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseCanvas);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseAudio);
++BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseCpuCores);
  
  // Controls whether to include information about the page's open popup in
  // AIPageContent.
@@ -26,7 +26,7 @@
  #include "third_party/blink/public/common/features.h"
  #include "third_party/blink/renderer/core/execution_context/execution_context.h"
  #include "third_party/blink/renderer/core/frame/navigator_concurrent_hardware.h"
-+#include "third_party/blink/renderer/core/helium_noise/helium_noise_hash.h"
++#include "third_party/blink/renderer/core/almotasafih_noise/almotasafih_noise_hash.h"
  #include "third_party/blink/renderer/core/probe/core_probes.h"
  #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
  #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
@@ -64,16 +64,16 @@
 +}
 +
 +unsigned MaybeNoiseCoreCount(ExecutionContext* execution_context, unsigned n) {
-+  if (!base::FeatureList::IsEnabled(blink::features::kHeliumNoiseCpuCores) ||
++  if (!base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoiseCpuCores) ||
 +      !execution_context ||
-+      !execution_context->GetHeliumNoiseTokens().contains(
-+          HeliumNoiseFeature::kHardware)) {
++      !execution_context->GetAlmotasafihNoiseTokens().contains(
++          AlmotasafihNoiseFeature::kHardware)) {
 +    return n;
 +  }
 +
 +  auto token_hash =
-+      HeliumNoiseHash(execution_context->GetHeliumNoiseTokens().at(
-+          HeliumNoiseFeature::kHardware));
++      AlmotasafihNoiseHash(execution_context->GetAlmotasafihNoiseTokens().at(
++          AlmotasafihNoiseFeature::kHardware));
 +  token_hash.Update(n);
 +
 +  auto values = PossibleValuesForCoreCount(n);

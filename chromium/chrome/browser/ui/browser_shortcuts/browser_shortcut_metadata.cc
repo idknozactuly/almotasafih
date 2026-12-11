@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -12,7 +12,7 @@
 #include "base/check.h"
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"
-#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
+#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/prefs/pref_service.h"
@@ -24,8 +24,8 @@ namespace {
 
 bool ShouldUseVerticalCollapseLabel(const PrefService* prefs) {
   return prefs && prefs->GetBoolean(prefs::kVerticalCollapseShortcut) &&
-         prefs->GetInteger(prefs::kHeliumLayout) ==
-             std::to_underlying(HeliumLayoutType::kVertical);
+         prefs->GetInteger(prefs::kAlmotasafihLayout) ==
+             std::to_underlying(AlmotasafihLayoutType::kVertical);
 }
 
 bool ShouldUseCopyPageUrlLabel(const PrefService* prefs) {

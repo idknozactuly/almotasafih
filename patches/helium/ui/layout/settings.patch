@@ -4,9 +4,9 @@
    }
    s_allowlist = new PrefsUtil::TypedPrefMap();
  
-+  // Helium layout
-+  (*s_allowlist)[::prefs::kHeliumLayout] = settings_api::PrefType::kNumber;
-+  (*s_allowlist)[::prefs::kHeliumVerticalRightAligned] =
++  // المتصفح layout
++  (*s_allowlist)[::prefs::kAlmotasafihLayout] = settings_api::PrefType::kNumber;
++  (*s_allowlist)[::prefs::kAlmotasafihVerticalRightAligned] =
 +      settings_api::PrefType::kBoolean;
 +
    // Miscellaneous

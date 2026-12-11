@@ -7,7 +7,7 @@
 +// A boolean pref set to true if new tabs should be created to the next of
 +// current active one, instead of tab strip end.
 +inline constexpr char kNewTabNextToActive[] =
-+    "helium.browser.new_tab_next_to_active";
++    "almotasafih.browser.new_tab_next_to_active";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.

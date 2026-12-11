@@ -3,10 +3,10 @@
 @@ -50,8 +50,9 @@ class DownloadCommands {
                                 // an editing hint.
      OPEN_WITH = 23,  // Open the system "Open with" dialog. Windows only.
-     OPEN_HELIUM_SERVICES = 24,  // Open the Services page in settings.
+     OPEN_ALMOTASAFIH_SERVICES = 24,  // Open the Services page in settings.
 +    COPY_DOWNLOAD_LINK = 25,  // Copy the download source URL to the clipboard.
  
--    kMaxValue = OPEN_HELIUM_SERVICES,  // Keep last.
+-    kMaxValue = OPEN_ALMOTASAFIH_SERVICES,  // Keep last.
 +    kMaxValue = COPY_DOWNLOAD_LINK,  // Keep last.
    };
    // LINT.ThenChange(//tools/metrics/histograms/metadata/download/enums.xml:DownloadCommand)
@@ -31,7 +31,7 @@
  #include "ui/base/mojom/window_open_disposition.mojom.h"
 @@ -673,6 +675,8 @@ bool DownloadUIModel::IsCommandEnabled(
      case DownloadCommands::CANCEL_DEEP_SCAN:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
        return true;
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
 +      return GetURL().is_valid();
@@ -41,7 +41,7 @@
 @@ -716,6 +720,7 @@ bool DownloadUIModel::IsCommandChecked(
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        return false;
    }
@@ -76,7 +76,7 @@
 @@ -773,6 +776,7 @@ bool DownloadItemModel::IsCommandChecked
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        return false;
    }
@@ -84,7 +84,7 @@
 @@ -895,6 +899,7 @@ void DownloadItemModel::ExecuteCommand(D
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        DownloadUIModel::ExecuteCommand(download_commands, command);
        break;
@@ -94,7 +94,7 @@
 @@ -356,6 +356,7 @@ bool OfflineItemModel::IsCommandEnabled(
      case DownloadCommands::RETRY:
      case DownloadCommands::CANCEL_DEEP_SCAN:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        return DownloadUIModel::IsCommandEnabled(download_commands, command);
    }
@@ -102,7 +102,7 @@
 @@ -393,6 +394,7 @@ bool OfflineItemModel::IsCommandChecked(
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        return false;
    }
@@ -110,7 +110,7 @@
 @@ -428,6 +430,7 @@ void OfflineItemModel::ExecuteCommand(Do
      case DownloadCommands::OPEN_WITH_MEDIA_APP:
      case DownloadCommands::EDIT_WITH_MEDIA_APP:
-     case DownloadCommands::OPEN_HELIUM_SERVICES:
+     case DownloadCommands::OPEN_ALMOTASAFIH_SERVICES:
 +    case DownloadCommands::COPY_DOWNLOAD_LINK:
        DownloadUIModel::ExecuteCommand(download_commands, command);
        break;

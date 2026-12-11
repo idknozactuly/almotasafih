@@ -7,9 +7,9 @@
 -class PinnedTabService;
  class Profile;
  
-+namespace helium_pins {
-+class HeliumPinsService;
-+}  // namespace helium_pins
++namespace almotasafih_pins {
++class AlmotasafihPinsService;
++}  // namespace almotasafih_pins
 +
  // Singleton that owns all PinnedTabServices and associates them with Profiles.
  // Listens for the Profile's destruction notification and cleans up the
@@ -19,7 +19,7 @@
 -  // Returns the PinnedTabService that tracks pinning changes for `profile`.
 -  static PinnedTabService* GetForProfile(Profile* profile);
 +  // Returns the persistent pins of profile.
-+  static helium_pins::HeliumPinsService* GetForProfile(Profile* profile);
++  static almotasafih_pins::AlmotasafihPinsService* GetForProfile(Profile* profile);
  
    static PinnedTabServiceFactory* GetInstance();
  
@@ -33,15 +33,15 @@
  #include "chrome/browser/profiles/profile.h"
 -#include "chrome/browser/ui/tabs/pinned_tab_service.h"
 +#include "chrome/browser/ui/browser_manager_service_factory.h"
-+#include "chrome/browser/ui/tabs/helium_pins_service.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_service.h"
 +#include "components/keyed_service/core/service_access_type.h"
  
  // static
 -PinnedTabService* PinnedTabServiceFactory::GetForProfile(Profile* profile) {
 -  return static_cast<PinnedTabService*>(
-+helium_pins::HeliumPinsService* PinnedTabServiceFactory::GetForProfile(
++almotasafih_pins::AlmotasafihPinsService* PinnedTabServiceFactory::GetForProfile(
 +    Profile* profile) {
-+  return static_cast<helium_pins::HeliumPinsService*>(
++  return static_cast<almotasafih_pins::AlmotasafihPinsService*>(
        GetInstance()->GetServiceForBrowserContext(profile, true));
  }
  
@@ -80,10 +80,10 @@
 +  // Off-the-record profiles start without pins and don't save them, and don't
 +  // take titles from the original profile's history.
 +  if (profile->IsOffTheRecord()) {
-+    return std::make_unique<helium_pins::HeliumPinsService>(
++    return std::make_unique<almotasafih_pins::AlmotasafihPinsService>(
 +        profile, /*prefs=*/nullptr, /*history=*/nullptr);
 +  }
-+  return std::make_unique<helium_pins::HeliumPinsService>(
++  return std::make_unique<almotasafih_pins::AlmotasafihPinsService>(
 +      profile, profile->GetPrefs(),
 +      HistoryServiceFactory::GetForProfile(profile,
 +                                           ServiceAccessType::IMPLICIT_ACCESS));
@@ -96,7 +96,7 @@
  #include "chrome/browser/translate/chrome_translate_client.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
-+#include "chrome/browser/ui/tabs/helium_pins_service.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_service.h"
 +#include "chrome/browser/ui/tabs/pinned_tab_service_factory.h"
  #include "chrome/browser/ui/tabs/tab_strip_model.h"
  #include "chrome/browser/ui/webui/new_tab_page/new_tab_page_ui.h"
@@ -107,7 +107,7 @@
  void ProfileResetter::ResetPinnedTabs() {
 +  // Pins are shared by all windows, so they're unpinned in place all at once
 +  // rather than one by one, which would close their copies in other windows.
-+  if (helium_pins::HeliumPinsService* const pins_service =
++  if (almotasafih_pins::AlmotasafihPinsService* const pins_service =
 +          PinnedTabServiceFactory::GetForProfile(profile_)) {
 +    pins_service->UnpinAll();
 +  }
@@ -121,19 +121,19 @@
    source_set("tabs") {
      sources = [
        "features.h",
-+      "helium_pins_list.h",
-+      "helium_pins_service.h",
-       "helium_pins_tab_controller.h",
-       "helium_pins_util.h",
++      "almotasafih_pins_list.h",
++      "almotasafih_pins_service.h",
+       "almotasafih_pins_tab_controller.h",
+       "almotasafih_pins_util.h",
        "horizontal_tab_strip_metrics.h",
 @@ -506,6 +508,8 @@ if (!is_android) {
      ]
  
      sources = [
-+      "helium_pins_list.cc",
-+      "helium_pins_service.cc",
-       "helium_pins_tab_controller.cc",
-       "helium_pins_util.cc",
++      "almotasafih_pins_list.cc",
++      "almotasafih_pins_service.cc",
+       "almotasafih_pins_tab_controller.cc",
+       "almotasafih_pins_util.cc",
        "horizontal_tab_strip_metrics.cc",
 @@ -633,6 +637,8 @@ if (!is_android) {
        "//chrome/browser/ui:browser_commands",

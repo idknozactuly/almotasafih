@@ -1,5 +1,5 @@
 # Some files in this patch are sourced from Chromium. They were
-# heavily modified to fit Helium's needs.
+# heavily modified to fit المتصفح's needs.
 #
 # Chromium's license header is maintained wherever applicable to 
 # respect the original authorship of code.
@@ -37,11 +37,11 @@
 --- a/third_party/blink/common/features.cc
 +++ b/third_party/blink/common/features.cc
 @@ -56,6 +56,10 @@ BASE_FEATURE(kAdHighlightLabel, base::FE
- BASE_FEATURE(kHeliumNoise,
+ BASE_FEATURE(kAlmotasafihNoise,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 +// Canvas noise for fingerprinting protection.
-+BASE_FEATURE(kHeliumNoiseCanvas,
++BASE_FEATURE(kAlmotasafihNoiseCanvas,
 +             base::FEATURE_ENABLED_BY_DEFAULT);
 +
  // Controls whether to include information about the page's open popup in
@@ -50,10 +50,10 @@
 --- a/third_party/blink/public/common/features.h
 +++ b/third_party/blink/public/common/features.h
 @@ -47,6 +47,7 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumMiddleClickAutoscroll);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihMiddleClickAutoscroll);
  
- BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoise);
-+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeliumNoiseCanvas);
+ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoise);
++BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kAlmotasafihNoiseCanvas);
  
  // Controls whether to include information about the page's open popup in
  // AIPageContent.
@@ -63,7 +63,7 @@
  #include "third_party/blink/renderer/core/frame/settings.h"
  #include "third_party/blink/renderer/core/frame/web_feature.h"
  #include "third_party/blink/renderer/core/geometry/dom_matrix.h"
-+#include "third_party/blink/renderer/core/helium_noise/canvas_noising_helper.h"
++#include "third_party/blink/renderer/core/almotasafih_noise/canvas_noising_helper.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_context_creation_attributes_core.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_draw_listener.h"
@@ -93,7 +93,7 @@
  #include "third_party/blink/renderer/core/frame/local_dom_window.h"
  #include "third_party/blink/renderer/core/frame/local_frame.h"
  #include "third_party/blink/renderer/core/geometry/dom_matrix.h"
-+#include "third_party/blink/renderer/core/helium_noise/canvas_noising_helper.h"
++#include "third_party/blink/renderer/core/almotasafih_noise/canvas_noising_helper.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_context_creation_attributes_core.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_rendering_context.h"
@@ -118,7 +118,7 @@
  #include "third_party/blink/renderer/core/dom/events/event.h"
  #include "third_party/blink/renderer/core/dom/node.h"
  #include "third_party/blink/renderer/core/frame/web_feature.h"
-+#include "third_party/blink/renderer/core/helium_noise/canvas_noising_helper.h"
++#include "third_party/blink/renderer/core/almotasafih_noise/canvas_noising_helper.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_font_cache.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_performance_monitor.h"
  #include "third_party/blink/renderer/core/html/canvas/canvas_rendering_context.h"

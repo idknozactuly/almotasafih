@@ -4,41 +4,41 @@
        </message>
      </if>
  
-+    <!-- Helium Services Privacy Settings (helium://settings/privacy/services) -->
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES" desc="Name of the page which controls connectivity to Helium services">
-+      Helium services
++    <!-- المتصفح Services Privacy Settings (almotasafih://settings/privacy/services) -->
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES" desc="Name of the page which controls connectivity to المتصفح services">
++      المتصفح services
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION" desc="Description of the controls available on the Helium services settings page">
-+      Manage what Helium services are allowed in your browser
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_DESCRIPTION" desc="Description of the controls available on the المتصفح services settings page">
++      Manage what المتصفح services are allowed in your browser
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE" desc="Title of the alert shown when Helium services have a change in behavior">
-+      Updates to Helium services:
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_TITLE" desc="Title of the alert shown when المتصفح services have a change in behavior">
++      Updates to المتصفح services:
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION" desc="Description of the alert shown when Helium services have a change in behavior">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_DESCRIPTION" desc="Description of the alert shown when المتصفح services have a change in behavior">
 +      These changes are not active until you dismiss this notice.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SCHEMA_IGNORE" desc="Checkbox label to ignore any future services change alerts">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SCHEMA_IGNORE" desc="Checkbox label to ignore any future services change alerts">
 +      Don't notify me again
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_TOGGLE" desc="Global toggle for enabling/disabling of all Helium services">
-+      Allow connecting to Helium services
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE" desc="Global toggle for enabling/disabling of all المتصفح services">
++      Allow connecting to المتصفح services
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of all Helium services">
-+      When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of all المتصفح services">
++      When enabled, المتصفح will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE" desc="Text input for overriding the Helium services server">
-+      Use your own instance of Helium services
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE" desc="Text input for overriding the المتصفح services server">
++      Use your own instance of المتصفح services
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION" desc="Description of the text input for overriding the Helium services server">
-+      You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_DESCRIPTION" desc="Description of the text input for overriding the المتصفح services server">
++      You can host your own instance of المتصفح services and use it in your browser instead of the default one. HTTPS only.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING" desc="Warning section of description for overriding the Helium services server">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_DESCRIPTION_WARNING" desc="Warning section of description for overriding the المتصفح services server">
 +      Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL" desc="ARIA label of the text input for overriding the Helium services server">
-+      Custom origin URL for Helium services
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_ARIA_LABEL" desc="ARIA label of the text input for overriding the المتصفح services server">
++      Custom origin URL for المتصفح services
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN" desc="Validation error shown when the custom Helium services origin is invalid.">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_INVALID_ORIGIN" desc="Validation error shown when the custom المتصفح services origin is invalid.">
 +      Invalid origin
 +    </message>
 +
@@ -51,25 +51,25 @@
        {"siteSettingsSublabel", IDS_SETTINGS_PERMISSIONS_DESCRIPTION},
        {"securityPageTitle", IDS_SETTINGS_SECURITY},
        {"securityPageDescription", IDS_SETTINGS_SECURITY_DESCRIPTION},
-+      {"heliumServicesTitle", IDS_SETTINGS_HELIUM_SERVICES},
-+      {"heliumServicesDescription", IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION},
-+      {"heliumServicesToggle", IDS_SETTINGS_HELIUM_SERVICES_TOGGLE},
-+      {"heliumServicesToggleDescription",
-+        IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION},
-+      {"heliumSchemaUpdatedTitle", IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE},
-+      {"heliumSchemaUpdatedDescription",
-+        IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION},
-+      {"heliumGotIt", IDS_SETTINGS_GOT_IT},
-+      {"heliumSchemaIgnore", IDS_SETTINGS_HELIUM_SCHEMA_IGNORE},
-+      {"heliumOriginOverride", IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE},
-+      {"heliumOriginOverrideDescription",
-+        IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION},
-+      {"heliumOriginOverrideDescriptionWarning",
-+        IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING},
-+      {"heliumOriginOverrideLabel",
-+        IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL},
-+      {"heliumOriginOverrideInvalidOrigin",
-+        IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN},
++      {"almotasafihServicesTitle", IDS_SETTINGS_ALMOTASAFIH_SERVICES},
++      {"almotasafihServicesDescription", IDS_SETTINGS_ALMOTASAFIH_SERVICES_DESCRIPTION},
++      {"almotasafihServicesToggle", IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE},
++      {"almotasafihServicesToggleDescription",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE_DESCRIPTION},
++      {"almotasafihSchemaUpdatedTitle", IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_TITLE},
++      {"almotasafihSchemaUpdatedDescription",
++        IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_DESCRIPTION},
++      {"almotasafihGotIt", IDS_SETTINGS_GOT_IT},
++      {"almotasafihSchemaIgnore", IDS_SETTINGS_ALMOTASAFIH_SCHEMA_IGNORE},
++      {"almotasafihOriginOverride", IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE},
++      {"almotasafihOriginOverrideDescription",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_DESCRIPTION},
++      {"almotasafihOriginOverrideDescriptionWarning",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_DESCRIPTION_WARNING},
++      {"almotasafihOriginOverrideLabel",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_ARIA_LABEL},
++      {"almotasafihOriginOverrideInvalidOrigin",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_INVALID_ORIGIN},
        {"advancedProtectionProgramTitle",
         IDS_SETTINGS_ADVANCED_PROTECTION_PROGRAM},
        {"advancedProtectionProgramDesc",
@@ -79,10 +79,10 @@
        @click="${this.onSiteSettingsLinkRowClick_}"
        role-description="$i18n{subpageArrowRoleDescription}">
    </cr-link-row>
-+  <cr-link-row id="heliumServicesLinkRow" start-icon="cr:chrome-product"
-+      class="hr" label="$i18n{heliumServicesTitle}"
-+      sub-label="$i18n{heliumServicesDescription}"
-+      @click="${this.onHeliumServicesPageClick_}"
++  <cr-link-row id="almotasafihServicesLinkRow" start-icon="cr:chrome-product"
++      class="hr" label="$i18n{almotasafihServicesTitle}"
++      sub-label="$i18n{almotasafihServicesDescription}"
++      @click="${this.onAlmotasafihServicesPageClick_}"
 +      role-description="$i18n{subpageArrowRoleDescription}">
 +  </cr-link-row>
    <cr-toast id="deleteBrowsingDataToast" duration="5000">
@@ -95,11 +95,11 @@
    </template>
  
 +  <template is="dom-if" if="[[renderView_(
-+      routes_.HELIUM_SERVICES, currentRoute, inSearchMode)]]">
-+    <settings-helium-services-page slot="view" id="heliumServices"
++      routes_.ALMOTASAFIH_SERVICES, currentRoute, inSearchMode)]]">
++    <settings-almotasafih-services-page slot="view" id="almotasafihServices"
 +        data-parent-view-id="privacy"
-+        route-path$="[[routes_.HELIUM_SERVICES.path]]">
-+    </settings-helium-services-page>
++        route-path$="[[routes_.ALMOTASAFIH_SERVICES.path]]">
++    </settings-almotasafih-services-page>
 +  </template>
 +
    <!-- Keep entries below sorted based on the route name. -->
@@ -111,10 +111,10 @@
      Router.getInstance().navigateTo(routes.SITE_SETTINGS);
    }
  
-+  protected onHeliumServicesPageClick_() {
++  protected onAlmotasafihServicesPageClick_() {
 +    this.interactedWithPage_();
 +
-+    Router.getInstance().navigateTo(routes.HELIUM_SERVICES);
++    Router.getInstance().navigateTo(routes.ALMOTASAFIH_SERVICES);
 +  }
 +
    protected onSecurityPageClick_() {
@@ -124,8 +124,8 @@
    override getFocusConfig() {
      const map = new Map();
  
-+    if (routes.HELIUM_SERVICES) {
-+      map.set(routes.HELIUM_SERVICES.path, '#heliumServicesLinkRow');
++    if (routes.ALMOTASAFIH_SERVICES) {
++      map.set(routes.ALMOTASAFIH_SERVICES.path, '#almotasafihServicesLinkRow');
 +    }
 +
      if (routes.COOKIES) {
@@ -135,8 +135,8 @@
    override getAssociatedControlFor(childViewId: string): HTMLElement {
      let triggerId: string|null = null;
      switch (childViewId) {
-+      case 'heliumServices':
-+        triggerId = 'heliumServicesLinkRow';
++      case 'almotasafihServices':
++        triggerId = 'almotasafihServicesLinkRow';
 +        break;
        case 'cookies':
          triggerId = 'thirdPartyCookiesLinkRow';
@@ -147,7 +147,7 @@
    GEMINI_ENTERPRISE: Route;
    GENERAL: Route;
    GLIC_SECTION: Route;
-+  HELIUM_SERVICES: Route;
++  ALMOTASAFIH_SERVICES: Route;
    IDENTITY_DOCS: Route;
    INLINE_CUE_MENU: Route;
    LANGUAGES: Route;
@@ -157,7 +157,7 @@
    r.CLEAR_BROWSER_DATA = r.PRIVACY.createChild('/clearBrowserData');
    r.CLEAR_BROWSER_DATA.isNavigableDialog = true;
  
-+  r.HELIUM_SERVICES = r.PRIVACY.createChild('services');
++  r.ALMOTASAFIH_SERVICES = r.PRIVACY.createChild('services');
 +
    const visibility = pageVisibility || {};
  
@@ -194,7 +194,7 @@
  export {SetPinDialogPage, SettingsSecurityKeysSetPinDialogElement} from './privacy_page/security/security_keys_set_pin_dialog.js';
  export {SecurityKeysSubpageElement} from './privacy_page/security/security_keys_subpage.js';
  export {HttpsFirstModeSetting, SettingsSecurityPageElement} from './privacy_page/security/security_page.js';
-+export {SettingsHeliumServicesPageElement} from './privacy_page/services_page.js';
++export {SettingsAlmotasafihServicesPageElement} from './privacy_page/services_page.js';
  export {SettingsResetPageElement} from './reset_page/reset_page.js';
  export {SettingsResetProfileDialogElement} from './reset_page/reset_profile_dialog.js';
  export {SettingsSafetyHubExtensionsModuleElement} from './safety_hub/extensions_module.js';
@@ -204,7 +204,7 @@
  #include "chrome/browser/upgrade_detector/upgrade_detector.h"
  #include "chrome/common/buildflags.h"
  #include "chrome/common/pref_names.h"
-+#include "components/helium_services/pref_names.h"
++#include "components/almotasafih_services/pref_names.h"
  #include "components/policy/core/common/policy_pref_names.h"
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/pref_registry_simple.h"
@@ -213,10 +213,10 @@
  #endif
  
 +  {
-+    registry->RegisterIntegerPref(prefs::kHeliumSchemaVersion, 0);
-+    registry->RegisterBooleanPref(prefs::kHeliumDisableSchemaAlerts, false);
-+    registry->RegisterBooleanPref(prefs::kHeliumServicesEnabled, true);
-+    registry->RegisterStringPref(prefs::kHeliumServicesOrigin, "");
++    registry->RegisterIntegerPref(prefs::kAlmotasafihSchemaVersion, 0);
++    registry->RegisterBooleanPref(prefs::kAlmotasafihDisableSchemaAlerts, false);
++    registry->RegisterBooleanPref(prefs::kAlmotasafihServicesEnabled, true);
++    registry->RegisterStringPref(prefs::kAlmotasafihServicesOrigin, "");
 +  }
 +
    registry->RegisterBooleanPref(
@@ -228,7 +228,7 @@
  #include "components/contextual_tasks/public/prefs.h"
  #include "components/drive/drive_pref_names.h"
  #include "components/embedder_support/pref_names.h"
-+#include "components/helium_services/pref_names.h"
++#include "components/almotasafih_services/pref_names.h"
  #include "components/language/core/browser/pref_names.h"
  #include "components/live_caption/pref_names.h"
  #include "components/media_router/common/pref_names.h"
@@ -236,10 +236,10 @@
        settings_api::PrefType::kString;
  #endif
  
-+  // Helium services page
-+  (*s_allowlist)[::prefs::kHeliumServicesEnabled] =
++  // المتصفح services page
++  (*s_allowlist)[::prefs::kAlmotasafihServicesEnabled] =
 +      settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumServicesOrigin] =
++  (*s_allowlist)[::prefs::kAlmotasafihServicesOrigin] =
 +      settings_api::PrefType::kString;
 +
    // Privacy Guide
@@ -278,7 +278,7 @@
    AddSettingsPageUIHandler(
        std::make_unique<OmniboxEverywhereSettingsHandler>());
 +  AddSettingsPageUIHandler(
-+      std::make_unique<HeliumServicesSchemaHandler>(profile));
++      std::make_unique<AlmotasafihServicesSchemaHandler>(profile));
    AddSettingsPageUIHandler(std::make_unique<SecureDnsHandler>());
    AddSettingsPageUIHandler(std::make_unique<SiteSettingsHandler>(profile));
    AddSettingsPageUIHandler(std::make_unique<StartupPagesHandler>(web_ui));

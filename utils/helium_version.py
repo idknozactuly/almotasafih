@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 
-# Copyright 2025 The Helium Authors
+# Copyright 2025 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """
-Script to generate Helium version numbers
+Script to generate المتصفح version numbers
 and inject them into the Chromium build tree.
 """
 
@@ -31,8 +31,8 @@ def append_version(file, name, version):
 def check_existing_version(path):
     """Verifies that the version has not yet been added to the build tree"""
     with open(path, "r", encoding="utf-8") as file:
-        if "HELIUM" in file.read():
-            raise ValueError("file already contains helium versioning")
+        if "ALMOTASAFIH" in file.read():
+            raise ValueError("file already contains almotasafih versioning")
 
 
 def parse_args():
@@ -49,17 +49,17 @@ def parse_args():
 def get_version_parts(tree, platform_tree):
     """Compiles all the version parts into the full version"""
     version_paths = {
-        "HELIUM_MAJOR": tree / "version.txt",
-        "HELIUM_MINOR": tree / "chromium_version.txt",
-        "HELIUM_PATCH": tree / "revision.txt",
+        "ALMOTASAFIH_MAJOR": tree / "version.txt",
+        "ALMOTASAFIH_MINOR": tree / "chromium_version.txt",
+        "ALMOTASAFIH_PATCH": tree / "revision.txt",
     }
 
     if platform_tree is not None:
-        version_paths["HELIUM_PLATFORM"] = platform_tree / "revision.txt"
+        version_paths["ALMOTASAFIH_PLATFORM"] = platform_tree / "revision.txt"
 
     version_parts = {}
     for name, path in version_paths.items():
-        delta = 0 if name != "HELIUM_MINOR" else -CHROME_VERSION_BASE
+        delta = 0 if name != "ALMOTASAFIH_MINOR" else -CHROME_VERSION_BASE
         version_parts[name] = str(get_version_part(path) + delta)
     return version_parts
 

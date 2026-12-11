@@ -58,6 +58,6 @@ void FullDiskAccessConfirmDialogDelegate::OnLinkClicked(
     ui::mojom::WindowOpenDisposition disposition) {
   const int target_index = browser_->GetTabStripModel()->active_index() + 1;
   // Add import help tab right after current settings tab.
-  chrome::AddTabAt(browser_, GURL("https://github.com/imputnet/helium-macos/wiki/Import-data-from-Safari"), target_index,
+  chrome::AddTabAt(browser_, GURL("https://github.com/imputnet/almotasafih-macos/wiki/Import-data-from-Safari"), target_index,
                    true /* foreground */);
 }

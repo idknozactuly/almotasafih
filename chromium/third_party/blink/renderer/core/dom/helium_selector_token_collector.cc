@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "third_party/blink/renderer/core/dom/helium_selector_token_collector.h"
+#include "third_party/blink/renderer/core/dom/almotasafih_selector_token_collector.h"
 
 #include <iterator>
 #include <tuple>
@@ -42,61 +42,61 @@ constexpr char kUBlockOriginComponentId[] = "blockjmkbacgjkknlgpkjjiijinjdanf";
 
 }  // namespace
 
-const char HeliumSelectorTokenCollector::kSupplementName[] =
-    "HeliumSelectorTokenCollector";
+const char AlmotasafihSelectorTokenCollector::kSupplementName[] =
+    "AlmotasafihSelectorTokenCollector";
 
-HeliumSelectorTokenCollector::HeliumSelectorTokenCollector(Document& document)
+AlmotasafihSelectorTokenCollector::AlmotasafihSelectorTokenCollector(Document& document)
     : Supplement<Document>(document),
       ExecutionContextLifecycleObserver(document.GetExecutionContext()) {}
 
-void HeliumSelectorTokenCollector::Trace(Visitor* visitor) const {
+void AlmotasafihSelectorTokenCollector::Trace(Visitor* visitor) const {
   visitor->Trace(script_state_);
   visitor->Trace(callback_);
   Supplement<Document>::Trace(visitor);
   ExecutionContextLifecycleObserver::Trace(visitor);
 }
 
-void HeliumSelectorTokenCollector::ContextDestroyed() {
+void AlmotasafihSelectorTokenCollector::ContextDestroyed() {
   Stop();
 }
 
-void HeliumSelectorTokenCollector::DidChangeClass(Element& element,
+void AlmotasafihSelectorTokenCollector::DidChangeClass(Element& element,
                                                   const AtomicString& value) {
-  if (HeliumSelectorTokenCollector* collector = ActiveFor(element)) {
+  if (AlmotasafihSelectorTokenCollector* collector = ActiveFor(element)) {
     collector->AddClassValue(value);
   }
 }
 
-void HeliumSelectorTokenCollector::DidChangeId(Element& element,
+void AlmotasafihSelectorTokenCollector::DidChangeId(Element& element,
                                                const AtomicString& value) {
-  if (HeliumSelectorTokenCollector* collector = ActiveFor(element)) {
+  if (AlmotasafihSelectorTokenCollector* collector = ActiveFor(element)) {
     collector->AddId(value);
   }
 }
 
-void HeliumSelectorTokenCollector::DidInsertElement(Element& element) {
+void AlmotasafihSelectorTokenCollector::DidInsertElement(Element& element) {
   if (!g_active ||
       (!element.HasID() && !element.HasClass() && !element.IsSVGElement())) {
     return;
   }
 
-  if (HeliumSelectorTokenCollector* collector = ActiveFor(element)) {
+  if (AlmotasafihSelectorTokenCollector* collector = ActiveFor(element)) {
     collector->AddElement(element);
   }
 }
 
-HeliumSelectorTokenCollector* HeliumSelectorTokenCollector::ActiveFor(
+AlmotasafihSelectorTokenCollector* AlmotasafihSelectorTokenCollector::ActiveFor(
     Element& element) {
   if (!g_active || !element.IsInDocumentTree()) {
     return nullptr;
   }
 
-  auto* collector = Supplement<Document>::From<HeliumSelectorTokenCollector>(
+  auto* collector = Supplement<Document>::From<AlmotasafihSelectorTokenCollector>(
       element.GetDocument());
   return collector && collector->script_state_ ? collector : nullptr;
 }
 
-void HeliumSelectorTokenCollector::InstallIfAllowed(
+void AlmotasafihSelectorTokenCollector::InstallIfAllowed(
     ScriptState* script_state,
     const SecurityOrigin* origin) {
   if (!origin || origin->Protocol() != "chrome-extension" ||
@@ -114,11 +114,11 @@ void HeliumSelectorTokenCollector::InstallIfAllowed(
   }
 
   std::ignore = context->Global()->DefineOwnProperty(
-      context, V8AtomicString(isolate, "heliumObserveSelectorTokens"), function,
+      context, V8AtomicString(isolate, "almotasafihObserveSelectorTokens"), function,
       v8::DontEnum);
 }
 
-void HeliumSelectorTokenCollector::Observe(
+void AlmotasafihSelectorTokenCollector::Observe(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   ScriptState* script_state = ScriptState::ForCurrentRealm(info);
   LocalDOMWindow* window = ToLocalDOMWindow(script_state);
@@ -128,7 +128,7 @@ void HeliumSelectorTokenCollector::Observe(
 
   Document& document = *window->document();
   auto* collector =
-      Supplement<Document>::From<HeliumSelectorTokenCollector>(document);
+      Supplement<Document>::From<AlmotasafihSelectorTokenCollector>(document);
   if (info.Length() < 1 || !info[0]->IsFunction()) {
     if (collector) {
       collector->Stop();
@@ -138,14 +138,14 @@ void HeliumSelectorTokenCollector::Observe(
   }
 
   if (!collector) {
-    collector = MakeGarbageCollected<HeliumSelectorTokenCollector>(document);
+    collector = MakeGarbageCollected<AlmotasafihSelectorTokenCollector>(document);
     Supplement<Document>::ProvideTo(document, collector);
   }
 
   collector->Start(script_state, info[0].As<v8::Function>());
 }
 
-void HeliumSelectorTokenCollector::Start(ScriptState* script_state,
+void AlmotasafihSelectorTokenCollector::Start(ScriptState* script_state,
                                          v8::Local<v8::Function> callback) {
   Stop();
   g_active = true;
@@ -154,7 +154,7 @@ void HeliumSelectorTokenCollector::Start(ScriptState* script_state,
   ScanDocument();
 }
 
-void HeliumSelectorTokenCollector::Stop() {
+void AlmotasafihSelectorTokenCollector::Stop() {
   script_state_ = nullptr;
   callback_.Reset();
   ForgetHistory();
@@ -162,7 +162,7 @@ void HeliumSelectorTokenCollector::Stop() {
   rescan_ = false;
 }
 
-void HeliumSelectorTokenCollector::ScanDocument() {
+void AlmotasafihSelectorTokenCollector::ScanDocument() {
   base::AutoReset<bool> scanning(&scanning_, true);
   for (Element& element :
        ElementTraversal::DescendantsOf(*GetSupplementable())) {
@@ -170,7 +170,7 @@ void HeliumSelectorTokenCollector::ScanDocument() {
   }
 }
 
-void HeliumSelectorTokenCollector::AddElement(const Element& element) {
+void AlmotasafihSelectorTokenCollector::AddElement(const Element& element) {
   if (element.HasID()) {
     AddId(element.GetIdAttribute());
   }
@@ -182,7 +182,7 @@ void HeliumSelectorTokenCollector::AddElement(const Element& element) {
   }
 }
 
-void HeliumSelectorTokenCollector::AddClassValue(const AtomicString& value) {
+void AlmotasafihSelectorTokenCollector::AddClassValue(const AtomicString& value) {
   if (value.empty() || rescan_) {
     return;
   }
@@ -204,7 +204,7 @@ void HeliumSelectorTokenCollector::AddClassValue(const AtomicString& value) {
   ScheduleDelivery();
 }
 
-void HeliumSelectorTokenCollector::AddId(const AtomicString& value) {
+void AlmotasafihSelectorTokenCollector::AddId(const AtomicString& value) {
   if (value.empty() || rescan_) {
     return;
   }
@@ -219,7 +219,7 @@ void HeliumSelectorTokenCollector::AddId(const AtomicString& value) {
   ScheduleDelivery();
 }
 
-void HeliumSelectorTokenCollector::Queue(const AtomicString& name, bool is_id) {
+void AlmotasafihSelectorTokenCollector::Queue(const AtomicString& name, bool is_id) {
   if (rescan_) {
     return;
   }
@@ -242,14 +242,14 @@ void HeliumSelectorTokenCollector::Queue(const AtomicString& name, bool is_id) {
   rescan_ = true;
 }
 
-void HeliumSelectorTokenCollector::ClearPending() {
+void AlmotasafihSelectorTokenCollector::ClearPending() {
   pending_.clear();
   pending_bytes_ = 0;
   scan_backlog_ = 0;
   scan_backlog_bytes_ = 0;
 }
 
-void HeliumSelectorTokenCollector::ForgetHistoryIfFull() {
+void AlmotasafihSelectorTokenCollector::ForgetHistoryIfFull() {
   if (seen_class_values_.size() + seen_classes_.size() + seen_ids_.size() <
           kMaxRetainedNames &&
       retained_bytes_ < kMaxRetainedBytes) {
@@ -259,14 +259,14 @@ void HeliumSelectorTokenCollector::ForgetHistoryIfFull() {
   ForgetHistory();
 }
 
-void HeliumSelectorTokenCollector::ForgetHistory() {
+void AlmotasafihSelectorTokenCollector::ForgetHistory() {
   seen_class_values_.clear();
   seen_classes_.clear();
   seen_ids_.clear();
   retained_bytes_ = 0;
 }
 
-void HeliumSelectorTokenCollector::ScheduleDelivery() {
+void AlmotasafihSelectorTokenCollector::ScheduleDelivery() {
   if (delivery_scheduled_ || (pending_.empty() && !rescan_)) {
     return;
   }
@@ -274,11 +274,11 @@ void HeliumSelectorTokenCollector::ScheduleDelivery() {
   delivery_scheduled_ = true;
   GetSupplementable()
       ->GetTaskRunner(TaskType::kInternalDefault)
-      ->PostTask(FROM_HERE, BindOnce(&HeliumSelectorTokenCollector::Deliver,
+      ->PostTask(FROM_HERE, BindOnce(&AlmotasafihSelectorTokenCollector::Deliver,
                                      WrapWeakPersistent(this)));
 }
 
-void HeliumSelectorTokenCollector::Deliver() {
+void AlmotasafihSelectorTokenCollector::Deliver() {
   delivery_scheduled_ = false;
   if (!script_state_ || !script_state_->ContextIsValid() ||
       callback_.IsEmpty()) {

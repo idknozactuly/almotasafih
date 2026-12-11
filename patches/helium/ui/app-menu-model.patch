@@ -348,12 +348,12 @@
 +  return false;
  }
  
- bool AppMenuModel::AddHeliumSchemaItem() {
+ bool AppMenuModel::AddAlmotasafihSchemaItem() {
 --- a/chrome/browser/ui/toolbar/app_menu_model.h
 +++ b/chrome/browser/ui/toolbar/app_menu_model.h
 @@ -400,6 +400,9 @@ class AppMenuModel : public ui::SimpleMe
-   // Adds a nag to review Helium services permission changes
-   bool AddHeliumSchemaItem();
+   // Adds a nag to review المتصفح services permission changes
+   bool AddAlmotasafihSchemaItem();
  
 +  // Adds a nag to relaunch the browser after an update
 +  bool AddUpgradeMenuItem();

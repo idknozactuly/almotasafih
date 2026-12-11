@@ -7,7 +7,7 @@
 +  // Leaving a pin opens a new tab. Choosing it here rather than in the pin's
 +  // navigation throttle keeps what was typed, e.g. an explicit http:// scheme.
 +  if (params.disposition == WindowOpenDisposition::kCurrentTab &&
-+      helium_pins::IsOutsidePin(browser->GetActiveTabInterface(), url)) {
++      almotasafih_pins::IsOutsidePin(browser->GetActiveTabInterface(), url)) {
 +    params.disposition = WindowOpenDisposition::kNewForegroundTab;
 +  }
    // Use ADD_INHERIT_OPENER so that all pages opened by the omnibox at least

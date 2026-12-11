@@ -1,13 +1,13 @@
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -517,6 +517,11 @@ inline constexpr char kHeliumLayout[] =
- inline constexpr char kHeliumVerticalRightAligned[] =
-     "helium.browser.vertical_right_aligned";
+@@ -517,6 +517,11 @@ inline constexpr char kAlmotasafihLayout[] =
+ inline constexpr char kAlmotasafihVerticalRightAligned[] =
+     "almotasafih.browser.vertical_right_aligned";
  
 +// A boolean pref set to true if the address bar should be centered.
 +// When false, the address bar uses the full available width.
-+inline constexpr char kHeliumCenteredLocationBar[] =
-+    "helium.browser.centered_location_bar";
++inline constexpr char kAlmotasafihCenteredLocationBar[] =
++    "almotasafih.browser.centered_location_bar";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.
@@ -16,9 +16,9 @@
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -138,6 +138,8 @@ void RegisterBrowserUserPrefs(user_prefs
  
-   registry->RegisterBooleanPref(prefs::kHeliumRoundedFrame, true);
+   registry->RegisterBooleanPref(prefs::kAlmotasafihRoundedFrame, true);
  
-+  registry->RegisterBooleanPref(prefs::kHeliumCenteredLocationBar, false);
++  registry->RegisterBooleanPref(prefs::kAlmotasafihCenteredLocationBar, false);
 +
    registry->RegisterBooleanPref(prefs::kHomePageIsNewTabPage, true,
                                  pref_registration_flags);
@@ -133,7 +133,7 @@
    }
  
 +  location_bar_is_centered_.Init(
-+      prefs::kHeliumCenteredLocationBar, prefs,
++      prefs::kAlmotasafihCenteredLocationBar, prefs,
 +      base::BindRepeating(&ToolbarView::OnLocationBarCenteredChanged,
 +                          base::Unretained(this)));
 +
@@ -241,10 +241,10 @@
 --- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -226,6 +226,8 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
-   (*s_allowlist)[::prefs::kHeliumLayout] = settings_api::PrefType::kNumber;
-   (*s_allowlist)[::prefs::kHeliumVerticalRightAligned] =
+   (*s_allowlist)[::prefs::kAlmotasafihLayout] = settings_api::PrefType::kNumber;
+   (*s_allowlist)[::prefs::kAlmotasafihVerticalRightAligned] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumCenteredLocationBar] =
++  (*s_allowlist)[::prefs::kAlmotasafihCenteredLocationBar] =
 +      settings_api::PrefType::kBoolean;
  
    // Miscellaneous

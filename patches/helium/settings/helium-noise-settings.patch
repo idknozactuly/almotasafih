@@ -4,7 +4,7 @@
    FILE_SYSTEM_WRITE = 'file-system-write',
    GEOLOCATION = 'location',
    HAND_TRACKING = 'hand-tracking',
-+  HELIUM_NOISE = 'helium-noise',
++  ALMOTASAFIH_NOISE = 'almotasafih-noise',
    HID_DEVICES = 'hid-devices',
    IDLE_DETECTION = 'idle-detection',
    IMAGES = 'images',
@@ -14,8 +14,8 @@
      {ContentSettingsType::SUSPICIOUS_NOTIFICATION_SHOW_ORIGINAL, nullptr},
      {ContentSettingsType::LOCAL_NETWORK_ACCESS, nullptr},
      {ContentSettingsType::SUB_APPS_WITHOUT_PROMPTS, nullptr},
--    {ContentSettingsType::HELIUM_NOISE, nullptr},
-+    {ContentSettingsType::HELIUM_NOISE, "helium-noise"},
+-    {ContentSettingsType::ALMOTASAFIH_NOISE, nullptr},
++    {ContentSettingsType::ALMOTASAFIH_NOISE, "almotasafih-noise"},
      {ContentSettingsType::SUSPICIOUS_SITE_WARNING_DATA, nullptr},
      {ContentSettingsType::WEBAUTHN_AMBIENT_SIGNIN_DATA, nullptr},
  });
@@ -26,21 +26,21 @@
        Delete history, cookies, cache, and more
      </message>
 +
-+    <!-- Helium Noise -->
-+    <message name="IDS_SETTINGS_NOISE" desc="Title of the settings page for Helium's fingerprinting protection feature.">
++    <!-- المتصفح Noise -->
++    <message name="IDS_SETTINGS_NOISE" desc="Title of the settings page for المتصفح's fingerprinting protection feature.">
 +      Fingerprinting protection
 +    </message>
 +    <message name="IDS_SETTINGS_NOISE_LINK_DESCRIPTION" desc="Description of the fingerprinting protection link on the Privacy and security settings page.">
-+      Manage how Helium protects you against fingerprinting
++      Manage how المتصفح protects you against fingerprinting
 +    </message>
 +    <message name="IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION" desc="Description of the global fingerprinting protection toggle.">
 +      Make it harder for sites to fingerprint your browser and device
 +    </message>
-+    <message name="IDS_SETTINGS_NOISE_DESCRIPTION" desc="Description of how Helium protects against browser fingerprinting.">
-+      When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.
++    <message name="IDS_SETTINGS_NOISE_DESCRIPTION" desc="Description of how المتصفح protects against browser fingerprinting.">
++      When fingerprinting protection is enabled, المتصفح adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.
 +    </message>
-+    <message name="IDS_SETTINGS_NOISE_DISCLAIMER" desc="Disclaimer shown below the fingerprinting protection description explaining that Helium makes fingerprint recovery harder but cannot prevent fingerprinting completely.">
-+      Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.
++    <message name="IDS_SETTINGS_NOISE_DISCLAIMER" desc="Disclaimer shown below the fingerprinting protection description explaining that المتصفح makes fingerprint recovery harder but cannot prevent fingerprinting completely.">
++      Fingerprinting cannot be fully prevented, but المتصفح's analysis defenses make it harder to recover the original fingerprint.
 +    </message>
 +    <message name="IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION" desc="General explanation of fingerprinting protection site rules and wildcard behavior.">
 +      When the general fingerprinting protection feature is enabled, sites listed below follow a custom setting. Inserting "[*.]" before a domain name applies it to the entire domain.
@@ -76,16 +76,16 @@
 +      {"noiseExceptionsTitle", IDS_SETTINGS_NOISE_EXCEPTIONS_TITLE},
 +      {"noiseCustomDescription", IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION},
 +      {"noiseAllowOverridesTitle", IDS_SETTINGS_NOISE_ALLOW_OVERRIDES_TITLE},
-       {"heliumServicesTitle", IDS_SETTINGS_HELIUM_SERVICES},
-       {"heliumServicesDescription", IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION},
-       {"heliumCrashReportingTitle",
+       {"almotasafihServicesTitle", IDS_SETTINGS_ALMOTASAFIH_SERVICES},
+       {"almotasafihServicesDescription", IDS_SETTINGS_ALMOTASAFIH_SERVICES_DESCRIPTION},
+       {"almotasafihCrashReportingTitle",
 @@ -2895,6 +2904,9 @@ void AddPrivacyStrings(content::WebUIDat
        {"safeBrowsingEnhancedLearnMoreLabel",
         IDS_SETTINGS_SAFEBROWSING_ENHANCED_LEARN_MORE_LABEL}};
    html_source->AddLocalizedStrings(kLocalizedStrings);
 +  html_source->AddBoolean(
-+      "heliumNoiseAvailable",
-+      base::FeatureList::IsEnabled(blink::features::kHeliumNoise));
++      "almotasafihNoiseAvailable",
++      base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoise));
  
    html_source->AddString("cookiesSettingsHelpCenterURL",
                           chrome::kCookiesSettingsHelpCenterURL);
@@ -95,7 +95,7 @@
        settings_api::PrefType::kBoolean;
    (*s_allowlist)[safety_hub_prefs::kUnusedSitePermissionsRevocationEnabled] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumNoiseEnabled] =
++  (*s_allowlist)[::prefs::kAlmotasafihNoiseEnabled] =
 +      settings_api::PrefType::kBoolean;
  
  #if BUILDFLAG(ENABLE_COMPOSE)
@@ -144,11 +144,11 @@
    r.CLEAR_BROWSER_DATA = r.PRIVACY.createChild('/clearBrowserData');
    r.CLEAR_BROWSER_DATA.isNavigableDialog = true;
  
-+  if (loadTimeData.getBoolean('heliumNoiseAvailable')) {
++  if (loadTimeData.getBoolean('almotasafihNoiseAvailable')) {
 +    r.NOISE = r.PRIVACY.createChild('noise');
 +  }
 +
-   r.HELIUM_SERVICES = r.PRIVACY.createChild('services');
+   r.ALMOTASAFIH_SERVICES = r.PRIVACY.createChild('services');
  
    const visibility = pageVisibility || {};
 --- a/chrome/browser/resources/settings/privacy_page/privacy_page.html.ts
@@ -157,7 +157,7 @@
        sub-label="$i18n{clearBrowsingDataDescription}"
        @click="${this.onClearBrowsingDataClick_}">
    </cr-link-row>
-+  ${this.heliumNoiseAvailable_ ? html`
++  ${this.almotasafihNoiseAvailable_ ? html`
 +    <cr-link-row id="noiseLinkRow" start-icon="settings20:shield" class="hr"
 +        label="$i18n{noiseTitle}" sub-label="$i18n{noiseLinkDescription}"
 +        @click="${this.onNoiseClick_}"
@@ -173,7 +173,7 @@
        showClearBrowsingDataDialog_: {type: Boolean},
        showPrivacyGuideDialog_: {type: Boolean},
  
-+      heliumNoiseAvailable_: {type: Boolean},
++      almotasafihNoiseAvailable_: {type: Boolean},
 +
        // The label of the confirmation toast that is displayed after deletion
        // from 'Delete Browsing data' is completed.
@@ -182,8 +182,8 @@
  
    protected accessor showClearBrowsingDataDialog_: boolean = false;
    protected accessor showPrivacyGuideDialog_: boolean = false;
-+  protected accessor heliumNoiseAvailable_: boolean =
-+      loadTimeData.getBoolean('heliumNoiseAvailable');
++  protected accessor almotasafihNoiseAvailable_: boolean =
++      loadTimeData.getBoolean('almotasafihNoiseAvailable');
    protected accessor dbdDeletionConfirmationToastLabel_: string = '';
    private accessor showUniversalOptOutSettings_: boolean =
        loadTimeData.getBoolean('showUniversalOptOutSettings');
@@ -208,8 +208,8 @@
 +      map.set(routes.NOISE.path, '#noiseLinkRow');
 +    }
 +
-     if (routes.HELIUM_SERVICES) {
-       map.set(routes.HELIUM_SERVICES.path, '#heliumServicesLinkRow');
+     if (routes.ALMOTASAFIH_SERVICES) {
+       map.set(routes.ALMOTASAFIH_SERVICES.path, '#almotasafihServicesLinkRow');
      }
 @@ -247,6 +261,9 @@ export class SettingsPrivacyPageElement
    override getAssociatedControlFor(childViewId: string): HTMLElement {
@@ -218,8 +218,8 @@
 +      case 'noise':
 +        triggerId = 'noiseLinkRow';
 +        break;
-       case 'heliumServices':
-         triggerId = 'heliumServicesLinkRow';
+       case 'almotasafihServices':
+         triggerId = 'almotasafihServicesLinkRow';
          break;
 --- a/chrome/browser/resources/settings/privacy_page/privacy_page_index.html
 +++ b/chrome/browser/resources/settings/privacy_page/privacy_page_index.html
@@ -227,7 +227,7 @@
      </settings-cookies-page>
    </template>
  
-+  <template is="dom-if" if="[[heliumNoiseAvailable_]]" restamp>
++  <template is="dom-if" if="[[almotasafihNoiseAvailable_]]" restamp>
 +    <template is="dom-if" if="[[renderView_(
 +        routes_.NOISE, currentRoute, inSearchMode)]]"
 +        update-when-false>
@@ -247,10 +247,10 @@
          value: () => loadTimeData.getBoolean('enablePersistentPermissions'),
        },
  
-+      heliumNoiseAvailable_: {
++      almotasafihNoiseAvailable_: {
 +        type: Boolean,
 +        readOnly: true,
-+        value: () => loadTimeData.getBoolean('heliumNoiseAvailable'),
++        value: () => loadTimeData.getBoolean('almotasafihNoiseAvailable'),
 +      },
 +
        enableSecurityKeysSubpage_: {
@@ -260,7 +260,7 @@
    declare private pageVisibility_: PageVisibility;
    declare private routes_: SettingsRoutes;
    declare private showPrivacyGuidePromo_: boolean;
-+  declare private heliumNoiseAvailable_: boolean;
++  declare private almotasafihNoiseAvailable_: boolean;
    declare private enableCapturedSurfaceControl_: boolean;
    declare private enableFederatedIdentityApiContentSetting_: boolean;
    declare private enableExperimentalWebPlatformFeatures_: boolean;

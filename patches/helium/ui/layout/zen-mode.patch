@@ -90,11 +90,11 @@
        base::BindRepeating(&BrowserView::UpdateFullscreenAllowedFromPolicy,
                            base::Unretained(this), CanFullscreen()));
 +  registrar_.Add(
-+      prefs::kHeliumZenModeSidebarPinned,
++      prefs::kAlmotasafihZenModeSidebarPinned,
 +      base::BindRepeating(&BrowserView::OnZenModeSideChromePinnedPrefChanged,
 +                          base::Unretained(this)));
 +  registrar_.Add(
-+      prefs::kHeliumZenModeTopChromePinned,
++      prefs::kAlmotasafihZenModeTopChromePinned,
 +      base::BindRepeating(&BrowserView::OnZenModeTopChromePinnedPrefChanged,
 +                          base::Unretained(this)));
    UpdateFullscreenAllowedFromPolicy(CanFullscreen());
@@ -150,12 +150,12 @@
 +
 +bool BrowserView::IsZenModeSideChromePinned() const {
 +  return zen_mode_enabled_ && browser_->GetProfile()->GetPrefs()->GetBoolean(
-+                                  prefs::kHeliumZenModeSidebarPinned);
++                                  prefs::kAlmotasafihZenModeSidebarPinned);
 +}
 +
 +bool BrowserView::IsZenModeTopChromePinned() const {
 +  return zen_mode_enabled_ && browser_->GetProfile()->GetPrefs()->GetBoolean(
-+                                  prefs::kHeliumZenModeTopChromePinned);
++                                  prefs::kAlmotasafihZenModeTopChromePinned);
 +}
 +
 +void BrowserView::ToggleZenModeSideChrome() {
@@ -164,7 +164,7 @@
 +  }
 +  const bool was_pinned = IsZenModeSideChromePinned();
 +  browser_->GetProfile()->GetPrefs()->SetBoolean(
-+      prefs::kHeliumZenModeSidebarPinned, !was_pinned);
++      prefs::kAlmotasafihZenModeSidebarPinned, !was_pinned);
 +}
 +
 +void BrowserView::ToggleZenModeTopChrome() {
@@ -174,7 +174,7 @@
 +
 +  const bool was_pinned = IsZenModeTopChromePinned();
 +  browser_->GetProfile()->GetPrefs()->SetBoolean(
-+      prefs::kHeliumZenModeTopChromePinned, !was_pinned);
++      prefs::kAlmotasafihZenModeTopChromePinned, !was_pinned);
 +}
 +
  views::Widget* BrowserView::GetWidgetForAnchoring() {
@@ -511,7 +511,7 @@
 +}
 +
 +bool BrowserView::IsZenModeEnabled() const {
-+  auto* controller = HeliumLayoutStateController::From(browser_);
++  auto* controller = AlmotasafihLayoutStateController::From(browser_);
 +  bool allow_fullscreen = false;
 +#if BUILDFLAG(IS_MAC)
 +  allow_fullscreen = !fullscreen_utils::IsInContentFullscreen(browser());
@@ -717,7 +717,7 @@
 @@ -5344,6 +5911,8 @@ void BrowserView::AddedToWidget() {
              base::BindRepeating(&BrowserView::OnToolbarTabStripStateChanged,
                                  base::Unretained(this)));
-     OnToolbarTabStripStateChanged(helium_layout_controller);
+     OnToolbarTabStripStateChanged(almotasafih_layout_controller);
 +  } else {
 +    UpdateZenModeState();
    }
@@ -926,7 +926,7 @@
      return GetBrowserViewLayout();
 @@ -930,6 +965,27 @@ class BrowserView : public BrowserWindow
  
-   void OnToolbarTabStripStateChanged(HeliumLayoutStateController* controller);
+   void OnToolbarTabStripStateChanged(AlmotasafihLayoutStateController* controller);
  
 +  // Zen mode helpers.
 +  void OnZenModeSideChromePinnedPrefChanged();
@@ -1092,7 +1092,7 @@
  #include "chrome/browser/ui/views/frame/tab_strip_region_view.h"
  #include "chrome/browser/ui/views/frame/vertical_tab_strip_background_blur_backdrop.h"
  #include "chrome/browser/ui/views/frame/vertical_tab_strip_region_view.h"
-+#include "chrome/browser/ui/views/helium/frame_corner_radius.h"
++#include "chrome/browser/ui/views/almotasafih/frame_corner_radius.h"
  #include "chrome/browser/ui/views/infobars/infobar_container_view.h"
  #include "chrome/browser/ui/views/side_panel/side_panel.h"
  #include "chrome/browser/ui/views/side_panel/side_panel_animation_content_view.h"
@@ -1170,7 +1170,7 @@
 +  state.vertical_tab_strip_padding = kZenModeVTSPadding;
 +  const int revealed_top_padding =
 +      std::max(0, GetGenericFrameRadius() -
-+                      GetLayoutConstant(LayoutConstant::kHeliumBasePadding));
++                      GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding));
 +  if (delegate.IsZenModeTopChromePinned()) {
 +    state.vertical_tab_strip_top_padding = revealed_top_padding;
 +  } else {
@@ -1199,14 +1199,14 @@
        tabstrip_bounds = GetBoundsWithExclusion(
            params, views().horizontal_tab_strip_region_view, leading_margin);
 -      const int default_tabstrip_toolbar_overlap =
--          GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
+-          GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
 -      params.SetTop(tabstrip_bounds.bottom() -
 -                    default_tabstrip_toolbar_overlap);
 +      tabstrip_bounds =
 +          SlideBoundsFromTop(tabstrip_bounds, zen.top_chrome_ratio);
 +      if (tabstrip_bounds.height() > 0) {
 +        const int default_tabstrip_toolbar_overlap =
-+            ScaleExtent(GetLayoutConstant(LayoutConstant::kHeliumBasePadding),
++            ScaleExtent(GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding),
 +                        zen.top_chrome_ratio);
 +        params.SetTop(tabstrip_bounds.bottom() -
 +                      default_tabstrip_toolbar_overlap);
@@ -1538,7 +1538,7 @@
 -  if (dynamic_tab_strip && show_dynamic_tab_strip) {
 +  if (dynamic_tab_strip && show_dynamic_tab_strip && zen.TopChromeVisible()) {
      const int toolbar_tabstrip_overlap =
-         toolbar_visible ? GetLayoutConstant(LayoutConstant::kHeliumBasePadding)
+         toolbar_visible ? GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding)
                          : 0;
      params.SetTop(
          params.visual_client_area.y() +
@@ -1683,7 +1683,7 @@
 +
  bool ToolbarView::IsCompactLayout() const {
    auto* controller =
-       HeliumLayoutStateController::From(browser_view_->browser());
+       AlmotasafihLayoutStateController::From(browser_view_->browser());
 @@ -2244,8 +2254,11 @@ void ToolbarView::UpdateVerticalTabsColl
  
    auto* controller =
@@ -1755,8 +1755,8 @@
 +    case IDC_TOGGLE_ZEN_MODE: {
 +      PrefService* pref_service = profile()->GetPrefs();
 +      pref_service->SetBoolean(
-+          prefs::kHeliumZenMode,
-+          !pref_service->GetBoolean(prefs::kHeliumZenMode));
++          prefs::kAlmotasafihZenMode,
++          !pref_service->GetBoolean(prefs::kAlmotasafihZenMode));
 +      break;
 +    }
      // Hosted App commands
@@ -2338,7 +2338,7 @@
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/browser_window/public/create_browser_window.h"
  #include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/incognito_allowed_url.h"
  #include "chrome/browser/ui/location_bar/location_bar.h"
  #include "chrome/browser/ui/navigator/browser_navigator_params.h"
@@ -2357,7 +2357,7 @@
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
 +bool IsTabChromeRevealedInZenMode(
-+    const HeliumLayoutStateController& layout_controller,
++    const AlmotasafihLayoutStateController& layout_controller,
 +    const NavigateParams& params) {
 +  BrowserView* const browser_view =
 +      BrowserView::GetBrowserViewForBrowser(params.browser);
@@ -2400,7 +2400,7 @@
 +  // Don't show the toast if zen mode is disabled or if chrome with tabs
 +  // is revealed. The user can already see the tab strip update in either
 +  // of those cases.
-+  auto* layout_controller = HeliumLayoutStateController::From(params.browser);
++  auto* layout_controller = AlmotasafihLayoutStateController::From(params.browser);
 +  return layout_controller && layout_controller->IsZenModeEnabled() &&
 +         !IsTabChromeRevealedInZenMode(*layout_controller, params);
 +}
@@ -2488,7 +2488,7 @@
      "//chrome/browser/ui/tabs:tab_strip",
      "//chrome/browser/ui/views/animations",
      "//chrome/browser/ui/views/bookmarks",
-+    "//chrome/browser/ui/views/helium:frame_corner_radius",
++    "//chrome/browser/ui/views/almotasafih:frame_corner_radius",
      "//chrome/browser/ui/views/infobars",
      "//chrome/browser/ui/views/side_panel",
      "//chrome/browser/ui/views/tabs/organizer",

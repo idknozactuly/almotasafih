@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -116,7 +116,7 @@ LocationBarProgressView::LocationBarProgressView(PrefService* pref_service)
 
   pref_change_registrar_.Init(pref_service);
   pref_change_registrar_.Add(
-      prefs::kHeliumShowProgressBar,
+      prefs::kAlmotasafihShowProgressBar,
       base::BindRepeating(&LocationBarProgressView::SyncFromWebContents,
                           base::Unretained(this)));
 }
@@ -223,7 +223,7 @@ bool LocationBarProgressView::IsShownInWindow() const {
 
 bool LocationBarProgressView::IsProgressBarEnabled() const {
   return pref_change_registrar_.prefs()->GetBoolean(
-      prefs::kHeliumShowProgressBar);
+      prefs::kAlmotasafihShowProgressBar);
 }
 
 void LocationBarProgressView::SyncFromWebContents() {

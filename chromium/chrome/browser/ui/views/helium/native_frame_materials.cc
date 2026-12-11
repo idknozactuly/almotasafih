@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/views/helium/native_frame_materials.h"
+#include "chrome/browser/ui/views/almotasafih/native_frame_materials.h"
 
 #include "build/build_config.h"
 #include "chrome/browser/profiles/profile.h"
@@ -14,10 +14,10 @@
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 
-namespace helium {
+namespace almotasafih {
 
 bool ShouldUseNativeFrameMaterials(const BrowserView* browser_view) {
-  if (!features::HeliumNativeFrameAvailable() || !browser_view) {
+  if (!features::AlmotasafihNativeFrameAvailable() || !browser_view) {
     return false;
   }
 
@@ -29,7 +29,7 @@ bool ShouldUseNativeFrameMaterials(const BrowserView* browser_view) {
 
   const Profile* profile = browser_view->GetProfile();
   return profile &&
-         profile->GetPrefs()->GetBoolean(prefs::kHeliumNativeFrameMaterials);
+         profile->GetPrefs()->GetBoolean(prefs::kAlmotasafihNativeFrameMaterials);
 }
 
 bool ShouldUseNativeFrameMaterials(const BrowserWindowInterface* browser) {
@@ -54,4 +54,4 @@ bool PlatformSupportsNativeFrameMaterials(const BrowserView& browser_view) {
 #endif
 }
 
-}  // namespace helium
+}  // namespace almotasafih

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Runs crossbench with the fixes that Helium needs."""
+"""Runs crossbench with the fixes that المتصفح needs."""
 
 import mimetypes
 import sys

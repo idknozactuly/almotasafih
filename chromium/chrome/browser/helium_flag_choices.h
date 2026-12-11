@@ -1,15 +1,15 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_HELIUM_FLAG_CHOICES_H_
-#define CHROME_BROWSER_HELIUM_FLAG_CHOICES_H_
+#ifndef CHROME_BROWSER_ALMOTASAFIH_FLAG_CHOICES_H_
+#define CHROME_BROWSER_ALMOTASAFIH_FLAG_CHOICES_H_
 
 #include "chrome/browser/channel_selection.h"
 #include "components/webui/flags/feature_entry.h"
 
-namespace helium {
-using namespace ::helium;
+namespace almotasafih {
+using namespace ::almotasafih;
 
 constexpr const char kEnergySaverFrameRateCommandLine[] =
     "energy-saver-fps-limit";
@@ -38,25 +38,25 @@ constexpr const char kMiddleClickAutoscrollCommandLine[] =
 constexpr const char kEnableCacheEncryptionCommandLine[] =
     "enable-cache-encryption";
 
-constexpr const char kHeliumNoiseCommandLine[] = "helium-noise";
-constexpr const char kHeliumNoiseCanvasCommandLine[] = "helium-noise-canvas";
-constexpr const char kHeliumNoiseAudioCommandLine[] = "helium-noise-audio";
-constexpr const char kHeliumNoiseCpuCoresCommandLine[] =
-    "helium-noise-hw-concurrency";
+constexpr const char kAlmotasafihNoiseCommandLine[] = "almotasafih-noise";
+constexpr const char kAlmotasafihNoiseCanvasCommandLine[] = "almotasafih-noise-canvas";
+constexpr const char kAlmotasafihNoiseAudioCommandLine[] = "almotasafih-noise-audio";
+constexpr const char kAlmotasafihNoiseCpuCoresCommandLine[] =
+    "almotasafih-noise-hw-concurrency";
 
 constexpr const char kDisableEchCommandLine[] = "disable-ech";
-constexpr const char kHeliumSplitClientHelloCommandLine[] =
-    "helium-split-clienthello";
+constexpr const char kAlmotasafihSplitClientHelloCommandLine[] =
+    "almotasafih-split-clienthello";
 
-constexpr const char kHeliumUnifiedTabStripCommandLine[] = "unified-tab-strip";
+constexpr const char kAlmotasafihUnifiedTabStripCommandLine[] = "unified-tab-strip";
 
-constexpr const char kHeliumNativeFrameMaterialsCommandLine[] =
-    "helium-native-frame-materials";
-constexpr const char kHeliumHidePageActionsCommandLine[] =
-    "helium-hide-page-actions";
+constexpr const char kAlmotasafihNativeFrameMaterialsCommandLine[] =
+    "almotasafih-native-frame-materials";
+constexpr const char kAlmotasafihHidePageActionsCommandLine[] =
+    "almotasafih-hide-page-actions";
 
 constexpr const char kMiddleClickPasteEnabledCommandLine[] =
-    "helium-middle-click-paste-enabled";
-}  // namespace helium
+    "almotasafih-middle-click-paste-enabled";
+}  // namespace almotasafih
 
-#endif /* CHROME_BROWSER_HELIUM_FLAG_CHOICES_H_ */
+#endif /* CHROME_BROWSER_ALMOTASAFIH_FLAG_CHOICES_H_ */

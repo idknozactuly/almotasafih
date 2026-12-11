@@ -63,7 +63,7 @@
  #include "chrome/browser/ui/views/frame/browser_view.h"
  #include "chrome/browser/ui/views/omnibox/omnibox_popup_presenter_base.h"
  #include "chrome/browser/ui/views/tabs/dragging/drag_session_data.h"
-+#include "chrome/browser/ui/views/tabs/dragging/helium_pins_drag_util.h"
++#include "chrome/browser/ui/views/tabs/dragging/almotasafih_pins_drag_util.h"
  #include "chrome/browser/ui/views/tabs/dragging/tab_drag_context.h"
  #include "chrome/browser/ui/views/tabs/dragging/tab_drag_target.h"
  #include "chrome/browser/ui/views/tabs/dragging/window_finder.h"
@@ -111,7 +111,7 @@
 +  } else {
 +    // Tabs reverted within their window get their pinned state back here. Tabs
 +    // reverted from another window get it when they're inserted.
-+    helium_pins::RestoreDraggedTabsPinned(*source_context_->GetTabStripModel(),
++    almotasafih_pins::RestoreDraggedTabsPinned(*source_context_->GetTabStripModel(),
 +                                          drag_data_.tab_drag_data_);
    }
  
@@ -150,7 +150,7 @@
  #include "chrome/browser/ui/views/tabs/common/tab_strip_view.h"
  #include "chrome/browser/ui/views/tabs/common/tab_view.h"
  #include "chrome/browser/ui/views/tabs/dragging/drag_session_data.h"
-+#include "chrome/browser/ui/views/tabs/dragging/helium_pins_drag_util.h"
++#include "chrome/browser/ui/views/tabs/dragging/almotasafih_pins_drag_util.h"
  #include "chrome/browser/ui/views/tabs/dragging/tab_drag_controller.h"
  #include "chrome/browser/ui/views/tabs/shared/tab_strip_types.h"
  #include "components/tab_groups/tab_group_id.h"
@@ -163,7 +163,7 @@
 +  if (!IsDraggingGroups() &&
 +      (node.type() == TabCollectionNode::Type::PINNED ||
 +       node.type() == TabCollectionNode::Type::UNPINNED)) {
-+    helium_pins::SetDraggedTabsPinned(
++    almotasafih_pins::SetDraggedTabsPinned(
 +        *tab_strip_model_, drag_session_data.tab_drag_data_,
 +        node.type() == TabCollectionNode::Type::PINNED);
 +  }
@@ -202,7 +202,7 @@
    public = [
      "drag_session_data.h",
      "dragging_tabs_session.h",
-+    "helium_pins_drag_util.h",
++    "almotasafih_pins_drag_util.h",
      "tab_drag_context.h",
      "tab_drag_controller.h",
      "window_finder.h",
@@ -210,7 +210,7 @@
    sources = [
      "drag_session_data.cc",
      "dragging_tabs_session.cc",
-+    "helium_pins_drag_util.cc",
++    "almotasafih_pins_drag_util.cc",
      "tab_drag_context.cc",
      "tab_drag_controller.cc",
      "window_finder.cc",

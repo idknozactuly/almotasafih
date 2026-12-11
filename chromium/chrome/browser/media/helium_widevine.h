@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_H_
-#define CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_H_
+#ifndef CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_H_
+#define CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_H_
 
 #include "components/content_settings/core/common/content_settings.h"
 
@@ -11,7 +11,7 @@ namespace content {
 class RenderFrameHost;
 }
 
-namespace helium {
+namespace almotasafih {
 
 // Returns the Widevine setting for `frame`'s origin. A document-level
 // restriction takes precedence over site grants.
@@ -24,6 +24,6 @@ void OnProtectedContentChanged();
 // True once the user has consented to Widevine and allowed it for the site.
 bool IsWidevineAllowed(content::RenderFrameHost& frame);
 
-}  // namespace helium
+}  // namespace almotasafih
 
-#endif  // CHROME_BROWSER_MEDIA_HELIUM_WIDEVINE_H_
+#endif  // CHROME_BROWSER_MEDIA_ALMOTASAFIH_WIDEVINE_H_

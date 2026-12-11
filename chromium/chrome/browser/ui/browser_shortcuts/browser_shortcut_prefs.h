@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -10,7 +10,7 @@ class PrefRegistrySimple;
 namespace browser_shortcuts::prefs {
 
 inline constexpr char kCustomAccelerators[] =
-    "helium.browser.custom_accelerators";
+    "almotasafih.browser.custom_accelerators";
 
 void RegisterProfilePrefs(PrefRegistrySimple* registry);
 

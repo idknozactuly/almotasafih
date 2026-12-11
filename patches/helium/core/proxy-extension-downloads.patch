@@ -104,58 +104,58 @@
    }
    downloader->set_manifest_query_params(manifest_query_params);
 -  downloader->set_ping_enabled_domain("google.com");
-+  downloader->set_ping_enabled_domain("helium.computer");
++  downloader->set_ping_enabled_domain("almotasafih.computer");
    return downloader;
  }
  
 --- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -445,6 +445,8 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
-   // Helium services page
-   (*s_allowlist)[::prefs::kHeliumServicesEnabled] =
+   // المتصفح services page
+   (*s_allowlist)[::prefs::kAlmotasafihServicesEnabled] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumExtProxyEnabled] =
++  (*s_allowlist)[::prefs::kAlmotasafihExtProxyEnabled] =
 +      settings_api::PrefType::kBoolean;
-   (*s_allowlist)[::prefs::kHeliumServicesOrigin] =
+   (*s_allowlist)[::prefs::kAlmotasafihServicesOrigin] =
        settings_api::PrefType::kString;
-   (*s_allowlist)[::prefs::kHeliumServicesConsented] =
+   (*s_allowlist)[::prefs::kAlmotasafihServicesConsented] =
 --- a/chrome/browser/ui/browser_ui_prefs.cc
 +++ b/chrome/browser/ui/browser_ui_prefs.cc
 @@ -233,6 +233,7 @@ void RegisterBrowserUserPrefs(user_prefs
-     registry->RegisterIntegerPref(prefs::kHeliumSchemaVersion, 0);
-     registry->RegisterBooleanPref(prefs::kHeliumDisableSchemaAlerts, false);
-     registry->RegisterBooleanPref(prefs::kHeliumServicesEnabled, true);
-+    registry->RegisterBooleanPref(prefs::kHeliumExtProxyEnabled, true);
-     registry->RegisterStringPref(prefs::kHeliumServicesOrigin, "");
-     registry->RegisterBooleanPref(prefs::kHeliumDidOnboarding, false);
-     registry->RegisterBooleanPref(prefs::kHeliumServicesConsented, false);
+     registry->RegisterIntegerPref(prefs::kAlmotasafihSchemaVersion, 0);
+     registry->RegisterBooleanPref(prefs::kAlmotasafihDisableSchemaAlerts, false);
+     registry->RegisterBooleanPref(prefs::kAlmotasafihServicesEnabled, true);
++    registry->RegisterBooleanPref(prefs::kAlmotasafihExtProxyEnabled, true);
+     registry->RegisterStringPref(prefs::kAlmotasafihServicesOrigin, "");
+     registry->RegisterBooleanPref(prefs::kAlmotasafihDidOnboarding, false);
+     registry->RegisterBooleanPref(prefs::kAlmotasafihServicesConsented, false);
 --- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 +++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 @@ -2660,6 +2660,10 @@ void AddPrivacyStrings(content::WebUIDat
-         IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION},
-       {"heliumGotIt", IDS_SETTINGS_GOT_IT},
-       {"heliumSchemaIgnore", IDS_SETTINGS_HELIUM_SCHEMA_IGNORE},
-+      {"heliumExtProxyToggle",
-+        IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE},
-+      {"heliumExtProxyToggleDescription",
-+        IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION},
-       {"heliumOriginOverride", IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE},
-       {"heliumOriginOverrideDescription",
-         IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION},
+         IDS_SETTINGS_ALMOTASAFIH_SCHEMA_NOTICE_DESCRIPTION},
+       {"almotasafihGotIt", IDS_SETTINGS_GOT_IT},
+       {"almotasafihSchemaIgnore", IDS_SETTINGS_ALMOTASAFIH_SCHEMA_IGNORE},
++      {"almotasafihExtProxyToggle",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_EXT_PROXY_TOGGLE},
++      {"almotasafihExtProxyToggleDescription",
++        IDS_SETTINGS_ALMOTASAFIH_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION},
+       {"almotasafihOriginOverride", IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE},
+       {"almotasafihOriginOverrideDescription",
+         IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE_DESCRIPTION},
 --- a/chrome/app/settings_strings.grdp
 +++ b/chrome/app/settings_strings.grdp
 @@ -1679,6 +1679,12 @@
-     <message name="IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of all Helium services">
-       When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.
+     <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of all المتصفح services">
+       When enabled, المتصفح will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.
      </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE" desc="Toggle for enabling/disabling of downloading and proxying extensions">
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_EXT_PROXY_TOGGLE" desc="Toggle for enabling/disabling of downloading and proxying extensions">
 +      Proxy extension downloads and updates
 +    </message>
-+    <message name="IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of downloading and proxying extensions">
-+      When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.
++    <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION" desc="Description of the toggle for enabling/disabling of downloading and proxying extensions">
++      When enabled, المتصفح will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.
 +    </message>
-     <message name="IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE" desc="Text input for overriding the Helium services server">
-       Use your own instance of Helium services
+     <message name="IDS_SETTINGS_ALMOTASAFIH_SERVICES_OVERRIDE" desc="Text input for overriding the المتصفح services server">
+       Use your own instance of المتصفح services
      </message>
 --- a/chrome/browser/extensions/BUILD.gn
 +++ b/chrome/browser/extensions/BUILD.gn
@@ -163,7 +163,7 @@
      "//components/favicon/content",
      "//components/guest_view/buildflags",
      "//components/guest_view/common",
-+    "//components/helium_services",
++    "//components/almotasafih_services",
      "//components/infobars/content",
      "//components/infobars/core",
      "//components/no_state_prefetch/browser",
@@ -173,7 +173,7 @@
  #include "base/version.h"
  #include "build/build_config.h"
  #include "content/public/browser/browser_thread.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
 +#include "chrome/browser/profiles/profile.h"
  #include "extensions/browser/extension_prefs.h"
  #include "extensions/browser/extension_registry.h"
@@ -207,8 +207,8 @@
 +      Profile* profile = Profile::FromBrowserContext(context_.get());
 +      PrefService* prefs = profile->GetPrefs();
 +
-+      if (prefs && helium::ShouldAccessExtensionService(*prefs)) {
-+        it.second.OverrideURL(helium::GetExtensionUpdateURL(*prefs));
++      if (prefs && almotasafih::ShouldAccessExtensionService(*prefs)) {
++        it.second.OverrideURL(almotasafih::GetExtensionUpdateURL(*prefs));
 +      } else {
 +        continue;
 +      }
@@ -223,8 +223,8 @@
  #include "chrome/browser/profiles/keep_alive/profile_keep_alive_types.h"
  #include "chrome/browser/profiles/keep_alive/scoped_profile_keep_alive.h"
  #include "chrome/browser/profiles/profile.h"
-+#include "components/helium_services/helium_services_helpers.h"
-+#include "components/helium_services/pref_names.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
++#include "components/almotasafih_services/pref_names.h"
  #include "components/prefs/pref_service.h"
 +#include "components/prefs/pref_change_registrar.h"
  #include "components/update_client/update_query_params.h"
@@ -237,8 +237,8 @@
 +
 +  pref_change_registrar_.Init(prefs_);
 +
-+  helium::ConfigurePrefChangeRegistrarFor(
-+    prefs::kHeliumExtProxyEnabled, pref_change_registrar_,
++  almotasafih::ConfigurePrefChangeRegistrarFor(
++    prefs::kAlmotasafihExtProxyEnabled, pref_change_registrar_,
 +    base::BindRepeating(
 +        &ExtensionUpdater::CheckSoon,
 +        base::Unretained(this))
@@ -256,9 +256,9 @@
 -  return update_url.is_empty() ||
 -         extension_urls::IsWebstoreUpdateUrl(update_url);
 +  // UpdateService can only update extensions from the store, which are
-+  // checked through Helium services. update_client only talks HTTPS, so
++  // checked through المتصفح services. update_client only talks HTTPS, so
 +  // services on an http loopback origin stay with ExtensionDownloader.
-+  const GURL store_url = helium::GetExtensionUpdateURL(*prefs_);
++  const GURL store_url = almotasafih::GetExtensionUpdateURL(*prefs_);
 +  if (!store_url.SchemeIsCryptographic()) {
 +    return false;
 +  }
@@ -282,7 +282,7 @@
  #include "build/build_config.h"
  #include "components/crx_file/id_util.h"
  #include "components/download/public/common/download_url_parameters.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "components/update_client/update_query_params.h"
 +#include "components/user_prefs/user_prefs.h"
  #include "content/public/browser/browser_context.h"
@@ -302,7 +302,7 @@
    params.push_back("uc");
 -  std::string url_string = extension_urls::GetWebstoreUpdateUrl().spec();
 +  std::string url_string =
-+      helium::GetExtensionUpdateURL(
++      almotasafih::GetExtensionUpdateURL(
 +          *user_prefs::UserPrefs::Get(browser_context_))
 +          .spec();
  
@@ -325,8 +325,8 @@
  #include "chrome/common/extensions/extension_constants.h"
  #include "chrome/common/pref_names.h"
  #include "components/crx_file/id_util.h"
-+#include "components/helium_services/helium_services_helpers.h"
-+#include "components/helium_services/pref_names.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
++#include "components/almotasafih_services/pref_names.h"
  #include "components/enterprise/browser/reporting/common_pref_names.h"
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/pref_service.h"
@@ -334,8 +334,8 @@
        pref_change_callback);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
  
-+  helium::ConfigurePrefChangeRegistrarFor(
-+    prefs::kHeliumExtProxyEnabled,
++  almotasafih::ConfigurePrefChangeRegistrarFor(
++    prefs::kAlmotasafihExtProxyEnabled,
 +    pref_change_registrar_,
 +    pref_change_callback
 +  );
@@ -352,7 +352,7 @@
 +  const GURL& dummy_url = extension_urls::GetDefaultWebstoreUpdateUrl();
 +
 +  if (dummy_url.host() == original_url.host()) {
-+    return helium::GetExtensionUpdateURL(*profile_->GetPrefs());
++    return almotasafih::GetExtensionUpdateURL(*profile_->GetPrefs());
 +  }
 +
 +  return original_url;
@@ -447,7 +447,7 @@
  #include "chrome/browser/extensions/install_tracker_factory.h"
  #include "chrome/browser/profiles/profile.h"
  #include "components/crx_file/id_util.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "content/public/browser/storage_partition.h"
  #include "content/public/browser/web_contents.h"
  #include "extensions/browser/blocklist_extension_prefs.h"
@@ -455,7 +455,7 @@
    webstore_data_fetcher_ =
        std::make_unique<WebstoreDataFetcher>(this, GURL(), id_);
  
-+  GURL snippet_url = helium::GetWebstoreSnippetURL(*profile_->GetPrefs(), id_);
++  GURL snippet_url = almotasafih::GetWebstoreSnippetURL(*profile_->GetPrefs(), id_);
 +
    webstore_data_fetcher_->Start(profile_->GetDefaultStoragePartition()
                                      ->GetURLLoaderFactoryForBrowserProcess()
@@ -471,7 +471,7 @@
      ":cws_item_service_proto",
      "//base",
      "//components/download/public/common:public",
-+    "//components/helium_services",
++    "//components/almotasafih_services",
      "//components/image_fetcher/core",
      "//components/update_client",
 +    "//components/user_prefs",
@@ -484,7 +484,7 @@
  #include "chrome/browser/update_client/chrome_update_query_params_delegate.h"
  #include "chrome/common/channel_info.h"
  #include "chrome/common/chrome_paths.h"
-+#include "components/helium_services/helium_services_helpers.h"
++#include "components/almotasafih_services/almotasafih_services_helpers.h"
  #include "components/prefs/pref_service.h"
  #include "components/services/patch/content/patch_service.h"
  #include "components/services/unzip/content/unzip_service.h"
@@ -504,7 +504,7 @@
    extension_prefs_ = nullptr;
  }
  
-+// Store extensions are checked through Helium services, which only need to
++// Store extensions are checked through المتصفح services, which only need to
 +// know which extensions to check. Rebuild each request from their ids,
 +// versions and update check flags, leaving out everything else that
 +// update_client would say about the device, browser, profile, and how the
@@ -553,7 +553,7 @@
 +  if (!prefs) {
 +    return {};
 +  }
-+  return {helium::GetExtensionUpdateURL(*prefs)};
++  return {almotasafih::GetExtensionUpdateURL(*prefs)};
  }
  
  std::vector<GURL> ChromeUpdateClientConfig::PingUrl() const {
@@ -573,7 +573,7 @@
      return false;
    }
 -  return impl_.EnabledCupSigning();
-+  // Helium's extension proxy doesn't sign its answers with CUP yet.
++  // المتصفح's extension proxy doesn't sign its answers with CUP yet.
 +  return false;
  }
  

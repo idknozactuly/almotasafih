@@ -5,7 +5,7 @@
                  VERSION_FILE,
                  '-t',
 -                '@MAJOR@.@MINOR@.@BUILD@.@PATCH@',
-+                '@HELIUM_MAJOR@.@HELIUM_MINOR@.@HELIUM_PATCH@.@HELIUM_PLATFORM@',
++                '@ALMOTASAFIH_MAJOR@.@ALMOTASAFIH_MINOR@.@ALMOTASAFIH_PATCH@.@ALMOTASAFIH_PLATFORM@',
              ]
          )
  
@@ -24,7 +24,7 @@
  #if !BUILDFLAG(IS_ANDROID)
  #define PRODUCT_VERSION "@MAJOR@.@MINOR@.@BUILD@.@PATCH@"
  #endif
-+#define HELIUM_PRODUCT_VERSION "@HELIUM_MAJOR@.@HELIUM_MINOR@.@HELIUM_PATCH@.@HELIUM_PLATFORM@"
++#define ALMOTASAFIH_PRODUCT_VERSION "@ALMOTASAFIH_MAJOR@.@ALMOTASAFIH_MINOR@.@ALMOTASAFIH_PATCH@.@ALMOTASAFIH_PLATFORM@"
  #define LAST_CHANGE "@LASTCHANGE@"
  #define IS_OFFICIAL_BUILD @OFFICIAL_BUILD@
  
@@ -34,8 +34,8 @@
    return PRODUCT_NAME;
  }
  
-+constexpr std::string_view GetHeliumVersionNumber() {
-+  return HELIUM_PRODUCT_VERSION;
++constexpr std::string_view GetAlmotasafihVersionNumber() {
++  return ALMOTASAFIH_PRODUCT_VERSION;
 +}
 +
  // Returns the version number, e.g. "6.0.490.1".
@@ -47,8 +47,8 @@
                                    VersionProcessorVariation());
  
    // Data strings.
-+  html_source->AddString(version_ui::kHeliumVersion,
-+                         version_info::GetHeliumVersionNumber());
++  html_source->AddString(version_ui::kAlmotasafihVersion,
++                         version_info::GetAlmotasafihVersionNumber());
    html_source->AddString(version_ui::kVersion,
                           version_info::GetVersionNumber());
    html_source->AddString(version_ui::kVersionSuffix,
@@ -56,7 +56,7 @@
  std::u16string VersionUI::GetAnnotatedVersionStringForUi() {
    return l10n_util::GetStringFUTF16(
        IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION,
-+      {base::UTF8ToUTF16(version_info::GetHeliumVersionNumber()),
++      {base::UTF8ToUTF16(version_info::GetAlmotasafihVersionNumber()),
        base::UTF8ToUTF16(version_info::GetVersionNumber()),
        base::UTF8ToUTF16(GetVersionInformationalSuffix()),
        l10n_util::GetStringUTF16(version_info::IsOfficialBuild()
@@ -74,7 +74,7 @@
  const char kVariationsSeed[] = "variations_seed";
  const char kVariationsSeedName[] = "variations_seed_name";
  const char kVersion[] = "version";
-+const char kHeliumVersion[] = "helium_version";
++const char kAlmotasafihVersion[] = "almotasafih_version";
  const char kVersionSuffix[] = "version_suffix";
  const char kVersionModifier[] = "version_modifier";
  const char kVersionProcessorVariation[] = "version_processor_variation";
@@ -84,7 +84,7 @@
  extern const char kVariationsSeed[];
  extern const char kVariationsSeedName[];
  extern const char kVersion[];
-+extern const char kHeliumVersion[];
++extern const char kAlmotasafihVersion[];
  extern const char kVersionSuffix[];
  extern const char kVersionModifier[];
  extern const char kVersionProcessorVariation[];
@@ -95,7 +95,7 @@
      <!-- About Page -->
      <message name="IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION" desc="The text label describing the version of the browser, example: Version 57.0.2937.0-r123456 (Developer Build) unknown (64-bit). The suffix of the version (eg. '-r123456') exists only in limited cases.)">
 -      Version <ph name="PRODUCT_VERSION">$1<ex>15.0.865.0</ex></ph><ph name="PRODUCT_VERSION_SUFFIX">$2<ex>-r123456</ex></ph>  (<ph name="PRODUCT_CHANNEL">$3<ex>Developer Build</ex></ph>) <ph name="PRODUCT_MODIFIER">$4</ph> <ph name="PRODUCT_VERSION_BITS">$5</ph>
-+      Version <ph name="HELIUM_PRODUCT_VERSION">$1<ex>0.0.0.0</ex></ph> (<ph name="PRODUCT_CHANNEL">$4<ex>Developer Build</ex></ph>, <ph name="CHROMIUM_NAME">$7</ph> <ph name="PRODUCT_VERSION">$2<ex>15.0.865.0</ex></ph><ph name="PRODUCT_VERSION_SUFFIX">$3<ex>-r123456</ex></ph>) <ph name="PRODUCT_MODIFIER">$5</ph> <ph name="PRODUCT_VERSION_BITS">$6</ph>
++      Version <ph name="ALMOTASAFIH_PRODUCT_VERSION">$1<ex>0.0.0.0</ex></ph> (<ph name="PRODUCT_CHANNEL">$4<ex>Developer Build</ex></ph>, <ph name="CHROMIUM_NAME">$7</ph> <ph name="PRODUCT_VERSION">$2<ex>15.0.865.0</ex></ph><ph name="PRODUCT_VERSION_SUFFIX">$3<ex>-r123456</ex></ph>) <ph name="PRODUCT_MODIFIER">$5</ph> <ph name="PRODUCT_VERSION_BITS">$6</ph>
      </message>
      <message name="IDS_SETTINGS_ABOUT_PAGE_LEARN_MORE_UPDATE_ERRORS" desc="The accessibility label for a 'Learn more' link next to an error message about how an update has failed.">
        Learn more about fixing update errors
@@ -105,12 +105,12 @@
        <table id="inner" cellpadding="0" cellspacing="0" border="0">
          <tr><td class="label">$i18n{application_label}</td>
            <td class="version" id="version">
-+            <span id="copy-content-helium">
-+              <span>$i18n{helium_version}</span>
++            <span id="copy-content-almotasafih">
++              <span>$i18n{almotasafih_version}</span>
 +              (<span>$i18n{official}</span>)
 +              <span>$i18n{version_processor_variation}</span>
 +            </span>
-+            <button id="copy-to-clipboard-helium" class="copy-button"
++            <button id="copy-to-clipboard-almotasafih" class="copy-button"
 +                    aria-label="$i18n{copy_label}">
 +              <div id="copy-to-clipboard-icon"></div>
 +            </button>
@@ -132,9 +132,9 @@
    announceCopy('copy_notice');
  }
  
-+async function copyHeliumVersionToClipboard() {
++async function copyAlmotasafihVersionToClipboard() {
 +  await navigator.clipboard.writeText(
-+      getRequiredElement('copy-content-helium').innerText);
++      getRequiredElement('copy-content-almotasafih').innerText);
 +  announceCopy('copy_notice');
 +}
 +
@@ -145,8 +145,8 @@
    getRequiredElement('copy-to-clipboard')
        .addEventListener('click', copyVersionToClipboard);
  
-+  getRequiredElement('copy-to-clipboard-helium')
-+      .addEventListener('click', copyHeliumVersionToClipboard);
++  getRequiredElement('copy-to-clipboard-almotasafih')
++      .addEventListener('click', copyAlmotasafihVersionToClipboard);
 +
    getRequiredElement('copy-variations-to-clipboard')
        .addEventListener('click', copyVariationsToClipboard);
@@ -166,12 +166,12 @@
  
    if (print_product_version) {
 -    printf("%s\n", CHROME_VERSION_STRING);
-+    UNSAFE_TODO(printf("%s\n", version_info::GetHeliumVersionNumber().data()));
++    UNSAFE_TODO(printf("%s\n", version_info::GetAlmotasafihVersionNumber().data()));
    } else {
 -    printf("%s %s %s\n", PRODUCT_FULLNAME_STRING, CHROME_VERSION_STRING,
 -           chrome::GetChannelName(chrome::WithExtendedStable(true)).c_str());
 +    UNSAFE_TODO(printf("%s %s (Chromium %s)\n", PRODUCT_FULLNAME_STRING,
-+                       version_info::GetHeliumVersionNumber().data(),
++                       version_info::GetAlmotasafihVersionNumber().data(),
 +                       CHROME_VERSION_STRING));
    }
    fflush(stdout);
@@ -199,7 +199,7 @@
    std::string_view version = version_info::GetVersionNumber();
  #else
 -  std::string_view version = UpdaterVersion();
-+  std::string_view version = version_info::GetHeliumVersionNumber();
++  std::string_view version = version_info::GetAlmotasafihVersionNumber();
  #endif
  
    *product_info =
@@ -218,7 +218,7 @@
        exe_file, &product_name, &version, &special_build, &channel_name);
    (*annotations)["prod"] = base::WideToUTF8(product_name);
 -  (*annotations)["ver"] = base::WideToUTF8(version);
-+  (*annotations)["ver"] = version_info::GetHeliumVersionNumber();
++  (*annotations)["ver"] = version_info::GetAlmotasafihVersionNumber();
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
    // Empty means stable.
    const bool allow_empty_channel = true;
@@ -240,7 +240,7 @@
 -          base::apple::ObjCCast<NSString>([base::apple::FrameworkBundle()
 -              objectForInfoDictionaryKey:@"CFBundleShortVersionString"]);
 -      process_annotations["ver"] = base::SysNSStringToUTF8(version);
-+      process_annotations["ver"] = version_info::GetHeliumVersionNumber();
++      process_annotations["ver"] = version_info::GetAlmotasafihVersionNumber();
  
        process_annotations["plat"] = std::string("OS X");
      }  // @autoreleasepool

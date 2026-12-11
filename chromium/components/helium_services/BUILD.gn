@@ -1,12 +1,12 @@
-# Copyright 2025 The Helium Authors
+# Copyright 2025 The المتصفح Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-component("helium_services") {
+component("almotasafih_services") {
   sources = [
     "component_keys.h",
-    "helium_services_helpers.cc",
-    "helium_services_helpers.h",
+    "almotasafih_services_helpers.cc",
+    "almotasafih_services_helpers.h",
     "pref_names.h",
     "schema.cc",
     "schema.h",
@@ -19,5 +19,5 @@ component("helium_services") {
     "//net",
   ]
 
-  defines = [ "IS_HELIUM_IMPL" ]
+  defines = [ "IS_ALMOTASAFIH_IMPL" ]
 }

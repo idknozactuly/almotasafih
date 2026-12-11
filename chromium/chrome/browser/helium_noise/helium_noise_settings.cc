@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/helium_noise/helium_noise_settings.h"
+#include "chrome/browser/almotasafih_noise/almotasafih_noise_settings.h"
 
 #include "base/feature_list.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
@@ -16,7 +16,7 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
-namespace helium_noise {
+namespace almotasafih_noise {
 
 namespace {
 
@@ -29,57 +29,57 @@ Profile* GetProfile(content::BrowserContext* browser_context) {
 
 }  // namespace
 
-HeliumNoiseState GetHeliumNoiseState(
+AlmotasafihNoiseState GetAlmotasafihNoiseState(
     content::BrowserContext* browser_context,
     const GURL& url) {
-  if (!base::FeatureList::IsEnabled(blink::features::kHeliumNoise)) {
-    return HeliumNoiseState::kUnavailable;
+  if (!base::FeatureList::IsEnabled(blink::features::kAlmotasafihNoise)) {
+    return AlmotasafihNoiseState::kUnavailable;
   }
 
   Profile* profile = GetProfile(browser_context);
   if (!profile) {
-    return HeliumNoiseState::kUnavailable;
+    return AlmotasafihNoiseState::kUnavailable;
   }
 
-  if (!profile->GetPrefs()->GetBoolean(prefs::kHeliumNoiseEnabled)) {
-    return HeliumNoiseState::kGloballyDisabled;
+  if (!profile->GetPrefs()->GetBoolean(prefs::kAlmotasafihNoiseEnabled)) {
+    return AlmotasafihNoiseState::kGloballyDisabled;
   }
 
-  if (!CanSetHeliumNoiseForOrigin(url)) {
-    return HeliumNoiseState::kEnabled;
+  if (!CanSetAlmotasafihNoiseForOrigin(url)) {
+    return AlmotasafihNoiseState::kEnabled;
   }
 
   HostContentSettingsMap* settings_map =
       HostContentSettingsMapFactory::GetForProfile(profile);
   if (!settings_map) {
-    return HeliumNoiseState::kEnabled;
+    return AlmotasafihNoiseState::kEnabled;
   }
 
   const ContentSetting noise_setting = settings_map->GetContentSetting(
-      url, GURL(), ContentSettingsType::HELIUM_NOISE);
+      url, GURL(), ContentSettingsType::ALMOTASAFIH_NOISE);
   if (noise_setting == CONTENT_SETTING_BLOCK) {
-    return HeliumNoiseState::kDisabledForSite;
+    return AlmotasafihNoiseState::kDisabledForSite;
   }
 
-  return HeliumNoiseState::kEnabled;
+  return AlmotasafihNoiseState::kEnabled;
 }
 
-bool IsHeliumNoiseEnabled(content::BrowserContext* browser_context,
+bool IsAlmotasafihNoiseEnabled(content::BrowserContext* browser_context,
                           const GURL& url) {
-  return GetHeliumNoiseState(browser_context, url) ==
-         HeliumNoiseState::kEnabled;
+  return GetAlmotasafihNoiseState(browser_context, url) ==
+         AlmotasafihNoiseState::kEnabled;
 }
 
-bool CanSetHeliumNoiseForOrigin(const GURL& url) {
+bool CanSetAlmotasafihNoiseForOrigin(const GURL& url) {
   return url.is_valid() && url.SchemeIsHTTPOrHTTPS() &&
          !url::Origin::Create(url).opaque();
 }
 
-void SetHeliumNoiseEnabledForOrigin(content::BrowserContext* browser_context,
+void SetAlmotasafihNoiseEnabledForOrigin(content::BrowserContext* browser_context,
                                     const GURL& url,
                                     bool enabled) {
   Profile* profile = GetProfile(browser_context);
-  if (!profile || !CanSetHeliumNoiseForOrigin(url)) {
+  if (!profile || !CanSetAlmotasafihNoiseForOrigin(url)) {
     return;
   }
 
@@ -91,23 +91,23 @@ void SetHeliumNoiseEnabledForOrigin(content::BrowserContext* browser_context,
 
   if (!enabled) {
     settings_map->SetNarrowestContentSetting(
-        url, GURL(), ContentSettingsType::HELIUM_NOISE,
+        url, GURL(), ContentSettingsType::ALMOTASAFIH_NOISE,
         CONTENT_SETTING_BLOCK);
     return;
   }
 
   settings_map->SetNarrowestContentSetting(
-      url, GURL(), ContentSettingsType::HELIUM_NOISE,
+      url, GURL(), ContentSettingsType::ALMOTASAFIH_NOISE,
       CONTENT_SETTING_DEFAULT);
 
   // If a broader exception still applies, override it for this origin only.
   const ContentSetting noise_setting = settings_map->GetContentSetting(
-      url, GURL(), ContentSettingsType::HELIUM_NOISE);
+      url, GURL(), ContentSettingsType::ALMOTASAFIH_NOISE);
   if (noise_setting == CONTENT_SETTING_BLOCK) {
     settings_map->SetNarrowestContentSetting(
-        url, GURL(), ContentSettingsType::HELIUM_NOISE,
+        url, GURL(), ContentSettingsType::ALMOTASAFIH_NOISE,
         CONTENT_SETTING_ALLOW);
   }
 }
 
-}  // namespace helium_noise
+}  // namespace almotasafih_noise

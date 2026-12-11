@@ -48,23 +48,23 @@
 @@ -728,13 +738,39 @@ gfx::Size BrowserViewTabbedLayoutImpl::G
  }
  
- HeliumLayoutType BrowserViewTabbedLayoutImpl::GetHeliumLayout() const {
+ AlmotasafihLayoutType BrowserViewTabbedLayoutImpl::GetAlmotasafihLayout() const {
 -  auto* const controller =
--      HeliumLayoutStateController::Get(browser()->GetUnownedUserDataHost());
+-      AlmotasafihLayoutStateController::Get(browser()->GetUnownedUserDataHost());
 +  const auto* browser_view =
 +      views::AsViewClass<BrowserView>(views().browser_view.get());
 +  auto* const controller = browser_view
-+      ? HeliumLayoutStateController::Get(
++      ? AlmotasafihLayoutStateController::Get(
 +            browser_view->browser()->GetUnownedUserDataHost())
 +      : nullptr;
  
    return controller ? controller->GetBrowserLayout()
-                     : HeliumLayoutType::kClassic;
+                     : AlmotasafihLayoutType::kClassic;
  }
  
 +bool BrowserViewTabbedLayoutImpl::IsDynamicTabStrip(
 +    TabStripType tab_strip_type) const {
-+  return GetHeliumLayout() == HeliumLayoutType::kDynamic &&
++  return GetAlmotasafihLayout() == AlmotasafihLayoutType::kDynamic &&
 +         tab_strip_type == TabStripType::kHorizontal &&
 +         IsParentedTo(views().top_container, views().browser_view) &&
 +         IsParentedTo(views().horizontal_tab_strip_region_view,
@@ -113,7 +113,7 @@
        tabstrip_bounds = GetBoundsWithExclusion(
            params, views().horizontal_tab_strip_region_view, leading_margin);
 +      const int default_tabstrip_toolbar_overlap =
-+          GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++          GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
        params.SetTop(tabstrip_bounds.bottom() -
 -                    GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap));
 +                    default_tabstrip_toolbar_overlap);
@@ -128,7 +128,7 @@
 +    if (dynamic_tab_strip &&
 +        layout_data_->tab_strip_type == TabStripType::kHorizontal) {
 +      const int toolbar_tabstrip_overlap =
-+          GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++          GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
 +      if (const auto* toolbar_layout =
 +              top_container_layout.GetLayoutFor(views().toolbar);
 +          toolbar_layout && !toolbar_layout->bounds.IsEmpty()) {
@@ -184,7 +184,7 @@
 +  // Clamp the margins visually by overlapping toolbar and the tab strip
 +  if (dynamic_tab_strip && show_dynamic_tab_strip) {
 +    const int toolbar_tabstrip_overlap =
-+        toolbar_visible ? GetLayoutConstant(LayoutConstant::kHeliumBasePadding)
++        toolbar_visible ? GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding)
 +                        : 0;
 +    params.SetTop(
 +        params.visual_client_area.y() +
@@ -208,7 +208,7 @@
 @@ -84,6 +84,8 @@ class BrowserViewTabbedLayoutImpl : publ
    int GetVerticalTabStripContentOverlap() const;
  
-   HeliumLayoutType GetHeliumLayout() const;
+   AlmotasafihLayoutType GetAlmotasafihLayout() const;
 +  bool IsDynamicTabStrip(TabStripType tab_strip_type) const;
 +  bool ShowDynamicTabStrip(TabStripType tab_strip_type) const;
  
@@ -220,7 +220,7 @@
  #include "build/build_config.h"
  #include "build/buildflag.h"
  #include "chrome/browser/ui/color/chrome_color_id.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/layout_constants.h"
  #include "chrome/browser/ui/views/frame/browser_native_widget.h"
  #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -231,14 +231,14 @@
 -  frame_background_->set_top_area_height(GetTopAreaHeight());
 +
 +  int top_area_height = GetTopAreaHeight();
-+  auto* helium_controller =
-+      HeliumLayoutStateController::From(GetBrowserView()->browser());
-+  if (helium_controller && helium_controller->IsDynamicLayout()) {
++  auto* almotasafih_controller =
++      AlmotasafihLayoutStateController::From(GetBrowserView()->browser());
++  if (almotasafih_controller && almotasafih_controller->IsDynamicLayout()) {
 +    const auto info = GetClientFrameElementInfo();
 +    if (info.tabstrip_preferred_height > 0) {
 +      const int toolbar_height =
 +          GetBrowserView()->toolbar()->GetMinimumSize().height();
-+      const int overlap = GetLayoutConstant(LayoutConstant::kHeliumBasePadding);
++      const int overlap = GetLayoutConstant(LayoutConstant::kAlmotasafihBasePadding);
 +      top_area_height =
 +          std::max(top_area_height,
 +                   toolbar_height + info.tabstrip_preferred_height - overlap);
@@ -254,7 +254,7 @@
        "//chrome/app/theme:theme_resources",
        "//chrome/browser/ui:layout_constants",
        "//chrome/browser/ui/color:color_headers",
-+      "//chrome/browser/ui/helium:helium_layout_state_controller",
++      "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
        "//chrome/browser/ui/views:tab_icon_view",
        "//chrome/browser/ui/views/tabs:new_tab_button",
        "//chrome/browser/ui/views/tabs:tab_strip",

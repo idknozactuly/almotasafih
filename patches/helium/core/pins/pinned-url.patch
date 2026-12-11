@@ -43,7 +43,7 @@
  #include "chrome/browser/themes/theme_service_factory.h"
  #include "chrome/browser/ui/lens/lens_overlay_side_panel_navigation_throttle.h"
  #include "chrome/browser/ui/read_anything/read_anything_side_panel_navigation_throttle.h"
-+#include "chrome/browser/ui/tabs/helium_pins_navigation_throttle.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_navigation_throttle.h"
  #include "chrome/browser/ui/web_applications/tabbed_web_app_navigation_throttle.h"
  #include "chrome/browser/ui/web_applications/webui_web_app_navigation_throttle.h"
  #include "chrome/browser/ui/webui/image/image_navigation_throttle.h"
@@ -51,7 +51,7 @@
  #endif
  
  #if !BUILDFLAG(IS_ANDROID)
-+  helium_pins::HeliumPinsNavigationThrottle::MaybeCreateAndAdd(registry);
++  almotasafih_pins::AlmotasafihPinsNavigationThrottle::MaybeCreateAndAdd(registry);
    web_app::TabbedWebAppNavigationThrottle::MaybeCreateAndAdd(registry);
  
    web_app::WebUIWebAppNavigationThrottle::MaybeCreateAndAdd(registry);
@@ -60,7 +60,7 @@
    glic::GlicGuestNavigationThrottle::MaybeCreateAndAdd(registry);
  
 +#if !BUILDFLAG(IS_ANDROID)
-+  helium_pins::HeliumPinsNavigationThrottle::MaybeCreateAndAdd(registry);
++  almotasafih_pins::AlmotasafihPinsNavigationThrottle::MaybeCreateAndAdd(registry);
 +#endif
 +
  #if !BUILDFLAG(ENABLE_EXTENSIONS_CORE) && BUILDFLAG(ENABLE_GUEST_VIEW)
@@ -82,10 +82,10 @@
        return true;
  
 +    case CommandReturnToPinnedUrl:
-+      return helium_pins::CanReturnToPinnedUrl(context_tab_ptr);
++      return almotasafih_pins::CanReturnToPinnedUrl(context_tab_ptr);
 +
 +    case CommandUseCurrentUrlAsPinnedUrl:
-+      return helium_pins::CanUseCurrentUrlAsPinnedUrl(context_tab_ptr);
++      return almotasafih_pins::CanUseCurrentUrlAsPinnedUrl(context_tab_ptr);
 +
      case CommandGoBack:
        CHECK(delegate()->IsForWebApp(), base::NotFatalUntil::M162);
@@ -95,11 +95,11 @@
      }
  
 +    case CommandReturnToPinnedUrl:
-+      helium_pins::ReturnToPinnedUrl(context_tab_ptr);
++      almotasafih_pins::ReturnToPinnedUrl(context_tab_ptr);
 +      break;
 +
 +    case CommandUseCurrentUrlAsPinnedUrl:
-+      helium_pins::UseCurrentUrlAsPinnedUrl(context_tab_ptr);
++      almotasafih_pins::UseCurrentUrlAsPinnedUrl(context_tab_ptr);
 +      break;
 +
      case CommandToggleTabMuted: {
@@ -119,7 +119,7 @@
  #include "chrome/browser/ui/tabs/existing_window_sub_menu_model.h"
  #include "chrome/browser/ui/tabs/features.h"
  #include "chrome/browser/ui/tabs/glic_tab_sub_menu_model.h"
-+#include "chrome/browser/ui/tabs/helium_pins_util.h"
++#include "chrome/browser/ui/tabs/almotasafih_pins_util.h"
  #include "chrome/browser/ui/tabs/split_tab_menu_model.h"
  #include "chrome/browser/ui/tabs/split_tab_mute_menu_model.h"
  #include "chrome/browser/ui/tabs/split_tab_swap_menu_model.h"
@@ -142,7 +142,7 @@
  
 +  // Pinned URL actions for a single persistent pin. A pin in the active split
 +  // is selected together with its partner.
-+  if (helium_pins::IsPersistentPin(context_tab_ptr) &&
++  if (almotasafih_pins::IsPersistentPin(context_tab_ptr) &&
 +      std::ranges::all_of(tabs, [context_tab_ptr](tabs::TabHandle handle) {
 +        tabs::TabInterface* tab = handle.Get();
 +        return tab && (tab == context_tab_ptr ||
@@ -171,15 +171,15 @@
    source_set("tabs") {
      sources = [
        "features.h",
-+      "helium_pins_navigation_throttle.h",
-       "helium_pins_drag_tracker.h",
-       "helium_pins_list.h",
-       "helium_pins_service.h",
++      "almotasafih_pins_navigation_throttle.h",
+       "almotasafih_pins_drag_tracker.h",
+       "almotasafih_pins_list.h",
+       "almotasafih_pins_service.h",
 @@ -509,6 +510,7 @@ if (!is_android) {
      ]
  
      sources = [
-+      "helium_pins_navigation_throttle.cc",
-       "helium_pins_drag_tracker.cc",
-       "helium_pins_list.cc",
-       "helium_pins_service.cc",
++      "almotasafih_pins_navigation_throttle.cc",
+       "almotasafih_pins_drag_tracker.cc",
+       "almotasafih_pins_list.cc",
+       "almotasafih_pins_service.cc",

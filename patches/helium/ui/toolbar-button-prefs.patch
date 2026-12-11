@@ -1,32 +1,32 @@
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
 @@ -570,6 +570,30 @@ inline constexpr char kCtrlTabMru[] = "b
- inline constexpr char kHeliumCrashReportingMode[] =
-     "helium.crash_reporting.mode";
+ inline constexpr char kAlmotasafihCrashReportingMode[] =
+     "almotasafih.crash_reporting.mode";
  
 +// A boolean pref set to true if the Back button should be visible on the
 +// toolbar.
-+inline constexpr char kShowBackButton[] = "helium.browser.show_back_button";
++inline constexpr char kShowBackButton[] = "almotasafih.browser.show_back_button";
 +
 +// A boolean pref set to true if the Reload button should be visible on the
 +// toolbar.
-+inline constexpr char kShowReloadButton[] = "helium.browser.show_reload_button";
++inline constexpr char kShowReloadButton[] = "almotasafih.browser.show_reload_button";
 +
 +// A boolean pref set to true if the Avatar button should be visible on the
 +// toolbar.
-+inline constexpr char kShowAvatarButton[] = "helium.browser.show_avatar_button";
++inline constexpr char kShowAvatarButton[] = "almotasafih.browser.show_avatar_button";
 +
 +// A boolean pref set to true if the Extensions button should be visible on the
 +// toolbar.
-+inline constexpr char kShowExtensionsButton[] = "helium.browser.show_extensions_button";
++inline constexpr char kShowExtensionsButton[] = "almotasafih.browser.show_extensions_button";
 +
 +// A boolean pref set to true if the Menu button should be visible on the
 +// toolbar.
-+inline constexpr char kShowMenuButton[] = "helium.browser.show_menu_button";
++inline constexpr char kShowMenuButton[] = "almotasafih.browser.show_menu_button";
 +
 +// A boolean pref set to true if the Media controls button should be visible on
 +// the toolbar.
-+inline constexpr char kShowMediaButton[] = "helium.browser.show_media_button";
++inline constexpr char kShowMediaButton[] = "almotasafih.browser.show_media_button";
 +
  // An int pref that controls the voice typing feature. This is managed by
  // enterprise policy.
@@ -53,7 +53,7 @@
    (*s_allowlist)[::prefs::kSplitViewDragAndDropEnabled] =
        settings_api::PrefType::kBoolean;
  
-+  // Helium toolbar settings.
++  // المتصفح toolbar settings.
 +  (*s_allowlist)[::prefs::kShowBackButton] =
 +      settings_api::PrefType::kBoolean;
 +  (*s_allowlist)[::prefs::kShowReloadButton] =

@@ -1,12 +1,12 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#import "chrome/browser/ui/views/helium/native_frame_materials_mac.h"
+#import "chrome/browser/ui/views/almotasafih/native_frame_materials_mac.h"
 
 #include "base/apple/foundation_util.h"
 
-namespace helium {
+namespace almotasafih {
 namespace {
 
 // Low-alpha black or white overlay applied before the browser theme tint.
@@ -56,17 +56,17 @@ NSView* CreateFrameMaterialTintView(NSRect frame, NSColor* color) {
 }
 
 }  // namespace
-}  // namespace helium
+}  // namespace almotasafih
 
 // NSVisualEffectView intercepts hit testing even when added below the
 // WebContents NSViews. Returning nil here lets clicks pass through to the
 // sibling subviews that are supposed to receive them.
-@interface HeliumFrameMaterialBackgroundView : NSVisualEffectView
+@interface AlmotasafihFrameMaterialBackgroundView : NSVisualEffectView
 @property(nonatomic, strong) NSView* neutralOverlay;
 @property(nonatomic, strong) NSView* themeTintOverlay;
 @end
 
-@implementation HeliumFrameMaterialBackgroundView
+@implementation AlmotasafihFrameMaterialBackgroundView
 
 @synthesize neutralOverlay = _neutralOverlay;
 @synthesize themeTintOverlay = _themeTintOverlay;
@@ -76,11 +76,11 @@ NSView* CreateFrameMaterialTintView(NSRect frame, NSColor* color) {
 }
 @end
 
-namespace helium {
+namespace almotasafih {
 
 NSView* CreateNativeFrameMaterialBackgroundView(NSRect frame) {
-  HeliumFrameMaterialBackgroundView* material_view =
-      [[HeliumFrameMaterialBackgroundView alloc] initWithFrame:frame];
+  AlmotasafihFrameMaterialBackgroundView* material_view =
+      [[AlmotasafihFrameMaterialBackgroundView alloc] initWithFrame:frame];
   material_view.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
   material_view.blendingMode = NSVisualEffectBlendingModeBehindWindow;
   material_view.state = NSVisualEffectStateActive;
@@ -99,7 +99,7 @@ void UpdateNativeFrameMaterialBackgroundView(
     ui::ColorProviderKey::ColorMode color_mode,
     SkColor theme_color) {
   auto* material_view =
-      base::apple::ObjCCastStrict<HeliumFrameMaterialBackgroundView>(
+      base::apple::ObjCCastStrict<AlmotasafihFrameMaterialBackgroundView>(
           background_view);
   const bool is_dark = color_mode == ui::ColorProviderKey::ColorMode::kDark;
   material_view.material = GetFrameMaterial(is_dark);
@@ -112,4 +112,4 @@ void UpdateNativeFrameMaterialBackgroundView(
       GetFrameMaterialThemeTintOverlayColor(theme_color, is_dark).CGColor;
 }
 
-}  // namespace helium
+}  // namespace almotasafih

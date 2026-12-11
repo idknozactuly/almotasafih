@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,8 +6,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_CANVAS_NOISING_HELPER_H_
-#define THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_CANVAS_NOISING_HELPER_H_
+#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_CANVAS_NOISING_HELPER_H_
+#define THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_CANVAS_NOISING_HELPER_H_
 
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
@@ -38,4 +38,4 @@ class CORE_EXPORT CanvasNoisingHelper {
 
 }  // namespace blink
 
-#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_HELIUM_NOISE_CANVAS_NOISING_HELPER_H_
+#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_ALMOTASAFIH_NOISE_CANVAS_NOISING_HELPER_H_

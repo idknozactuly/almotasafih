@@ -4,7 +4,7 @@
  class ExclusiveAccessBubbleViews;
  class ExclusiveAccessBubbleViewsContext;
  class GlobalErrorService;
-+class HeliumLayoutStateController;
++class AlmotasafihLayoutStateController;
  class InfoBarContainerView;
  class LocationBarView;
  class MultiContentsView;
@@ -22,7 +22,7 @@
    void OnVerticalTabStripModeChanged(
        tabs::VerticalTabStripStateController* controller);
  
-+  void OnToolbarTabStripStateChanged(HeliumLayoutStateController* controller);
++  void OnToolbarTabStripStateChanged(AlmotasafihLayoutStateController* controller);
 +
    // Callback for the loading animation(s) associated with this view.
    void LoadingAnimationTimerCallback();
@@ -31,7 +31,7 @@
  
    PrefChangeRegistrar registrar_;
  
-+  base::CallbackListSubscription helium_layout_subscription_;
++  base::CallbackListSubscription almotasafih_layout_subscription_;
 +
    base::CallbackListSubscription vertical_tab_subscription_;
  
@@ -53,7 +53,7 @@
  }
  
 +bool BrowserView::ShouldDrawToolbarTabStrip() const {
-+  auto* controller = HeliumLayoutStateController::From(browser_);
++  auto* controller = AlmotasafihLayoutStateController::From(browser_);
 +  return controller && controller->IsCompactLayout() && GetIsNormalType();
 +}
 +
@@ -65,7 +65,7 @@
  }
  
 +void BrowserView::OnToolbarTabStripStateChanged(
-+    HeliumLayoutStateController* controller) {
++    AlmotasafihLayoutStateController* controller) {
 +  if (!horizontal_tab_strip_region_view_) {
 +    return;
 +  }
@@ -112,14 +112,14 @@
          .Then(&OmniboxPopupViewBrowserView::SetBrowserView, this);
    }
  
-+  auto* const helium_layout_controller =
-+      HeliumLayoutStateController::From(browser_);
-+  if (helium_layout_controller) {
-+    helium_layout_subscription_ =
-+        helium_layout_controller->RegisterOnStateChanged(
++  auto* const almotasafih_layout_controller =
++      AlmotasafihLayoutStateController::From(browser_);
++  if (almotasafih_layout_controller) {
++    almotasafih_layout_subscription_ =
++        almotasafih_layout_controller->RegisterOnStateChanged(
 +            base::BindRepeating(&BrowserView::OnToolbarTabStripStateChanged,
 +                                base::Unretained(this)));
-+    OnToolbarTabStripStateChanged(helium_layout_controller);
++    OnToolbarTabStripStateChanged(almotasafih_layout_controller);
 +  }
 +
    UpdateTabSearchBubbleHost();
@@ -266,7 +266,7 @@
      "//chrome/browser/ui/customize_chrome",
      "//chrome/browser/ui/extensions",
      "//chrome/browser/ui/hats",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//chrome/browser/ui/omnibox",
      "//chrome/browser/ui/profiles",
      "//chrome/browser/ui/safety_hub",
@@ -325,7 +325,7 @@
 +bool NewTabButtonFitsInRegion(BrowserWindowInterface* browser,
 +                              const views::View* new_tab_button,
 +                              int region_width) {
-+  const auto* layout_controller = HeliumLayoutStateController::From(browser);
++  const auto* layout_controller = AlmotasafihLayoutStateController::From(browser);
 +  return !layout_controller || !layout_controller->IsCompactLayout() ||
 +         region_width >= new_tab_button->GetPreferredSize().width() +
 +                             GetLayoutConstant(LayoutConstant::kTabStripPadding);

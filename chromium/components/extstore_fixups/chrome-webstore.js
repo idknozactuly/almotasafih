@@ -1,4 +1,4 @@
-// Copyright 2025 The Helium Authors
+// Copyright 2025 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -20,7 +20,7 @@
 
   const replaceDownloadButtonText = (el) => {
     if (el.nodeType === Node.TEXT_NODE) {
-      const replacement = el.nodeValue.replace(CHROME_NAME_REGEX, 'Helium');
+      const replacement = el.nodeValue.replace(CHROME_NAME_REGEX, 'المتصفح');
       if (replacement === el.nodeValue) {
         return false;
       }

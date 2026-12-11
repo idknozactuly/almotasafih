@@ -3,7 +3,7 @@ License, v. 2.0. If a copy of the MPL was not distributed with this file,
 You can obtain one at https://mozilla.org/MPL/2.0/.
 
 Copyright (c) 2026, The Brave Authors
-Copyright (c) 2026, The Helium Authors
+Copyright (c) 2026, The المتصفح Authors
 --- a/chrome/browser/ui/tabs/pinned_tab_codec.cc
 +++ b/chrome/browser/ui/tabs/pinned_tab_codec.cc
 @@ -9,6 +9,8 @@

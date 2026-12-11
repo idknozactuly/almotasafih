@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/views/tabs/dragging/helium_pins_drag_util.h"
+#include "chrome/browser/ui/views/tabs/dragging/almotasafih_pins_drag_util.h"
 
 #include <algorithm>
 #include <optional>
@@ -10,7 +10,7 @@
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/tabs/dragging/drag_session_data.h"
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 namespace {
 
@@ -53,4 +53,4 @@ void RestoreDraggedTabsPinned(TabStripModel& model,
   model.SetTabsPinned(GetDraggedTabIndices(model, tab_drag_data, true), true);
 }
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins

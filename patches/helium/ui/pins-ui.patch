@@ -323,7 +323,7 @@
      "child_view_targeter_delegate.cc",
      "child_view_targeter_delegate.h",
      "dragged_tabs_container.cc",
-+    "helium_pinned_tab_container_view_vertical_layout.cc",
++    "almotasafih_pinned_tab_container_view_vertical_layout.cc",
      "horizontal_tab_style_views.cc",
      "horizontal_tab_style_views.h",
      "pinned_tab_container_view.cc",

@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_TABS_HELIUM_PINS_TAB_CONTROLLER_H_
-#define CHROME_BROWSER_UI_TABS_HELIUM_PINS_TAB_CONTROLLER_H_
+#ifndef CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_TAB_CONTROLLER_H_
+#define CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_TAB_CONTROLLER_H_
 
 #include <map>
 #include <string>
@@ -23,20 +23,20 @@ namespace tabs {
 class TabInterface;
 }  // namespace tabs
 
-namespace helium_pins {
+namespace almotasafih_pins {
 
 // Persistent pin state of a tab: its pin list entry and pinned URL. Kept on the
 // tab so it survives discards, and mirrored into session extra data.
-class HeliumPinsTabController : public content::WebContentsObserver {
+class AlmotasafihPinsTabController : public content::WebContentsObserver {
  public:
-  explicit HeliumPinsTabController(tabs::TabInterface& tab);
-  HeliumPinsTabController(const HeliumPinsTabController&) = delete;
-  HeliumPinsTabController& operator=(const HeliumPinsTabController&) = delete;
-  ~HeliumPinsTabController() override;
+  explicit AlmotasafihPinsTabController(tabs::TabInterface& tab);
+  AlmotasafihPinsTabController(const AlmotasafihPinsTabController&) = delete;
+  AlmotasafihPinsTabController& operator=(const AlmotasafihPinsTabController&) = delete;
+  ~AlmotasafihPinsTabController() override;
 
-  DECLARE_USER_DATA(HeliumPinsTabController);
+  DECLARE_USER_DATA(AlmotasafihPinsTabController);
 
-  static HeliumPinsTabController* From(tabs::TabInterface* tab);
+  static AlmotasafihPinsTabController* From(tabs::TabInterface* tab);
 
   // Holds the pin state from a restored tab's extra_data until the tab's
   // controller is created.
@@ -101,9 +101,9 @@ class HeliumPinsTabController : public content::WebContentsObserver {
   bool return_on_activation_ = false;
 
   std::vector<base::CallbackListSubscription> tab_subscriptions_;
-  ui::ScopedUnownedUserData<HeliumPinsTabController> scoped_unowned_user_data_;
+  ui::ScopedUnownedUserData<AlmotasafihPinsTabController> scoped_unowned_user_data_;
 };
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins
 
-#endif  // CHROME_BROWSER_UI_TABS_HELIUM_PINS_TAB_CONTROLLER_H_
+#endif  // CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_TAB_CONTROLLER_H_

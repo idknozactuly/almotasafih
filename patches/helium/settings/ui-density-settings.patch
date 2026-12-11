@@ -22,7 +22,7 @@
    // Accessibility.
    (*s_allowlist)[::prefs::kAccessibilityImageLabelsEnabled] =
        settings_api::PrefType::kBoolean;
-+  (*s_allowlist)[::prefs::kHeliumUiDensity] = settings_api::PrefType::kNumber;
++  (*s_allowlist)[::prefs::kAlmotasafihUiDensity] = settings_api::PrefType::kNumber;
    (*s_allowlist)[::prefs::kAccessibilityCaptionsTextSize] =
        settings_api::PrefType::kString;
    (*s_allowlist)[::prefs::kAccessibilityCaptionsTextFont] =
@@ -70,7 +70,7 @@
  
 +#if !BUILDFLAG(IS_CHROMEOS)
 +  html_source->AddInteger("uiDensityAtStartup",
-+                          std::to_underlying(GetHeliumUiDensity()));
++                          std::to_underlying(GetAlmotasafihUiDensity()));
 +#endif
 +
    AddAxAnnotationsSectionStrings(html_source);
@@ -96,7 +96,7 @@
 +        $i18n{uiDensity}
 +      </div>
 +      <settings-dropdown-menu id="uiDensity" label="$i18n{uiDensity}"
-+          pref-key="helium.browser.ui_density"
++          pref-key="almotasafih.browser.ui_density"
 +          .menuOptions="${this.uiDensityOptions_}">
 +      </settings-dropdown-menu>
 +    </div>
@@ -182,7 +182,7 @@
 +  protected accessor uiDensityPref_:
 +      chrome.settingsPrivate.PrefObject<number>|undefined = undefined;
 +
-+  // The values in this array must match the HeliumUiDensity enum defined in
++  // The values in this array must match the AlmotasafihUiDensity enum defined in
 +  // chrome/browser/ui/layout_constants.h.
 +  protected accessor uiDensityOptions_: DropdownMenuOptionList = [
 +    {value: 0, name: loadTimeData.getString('uiDensityDefault')},
@@ -198,7 +198,7 @@
            'settings.a11y.requested_page_colors',
            'requestedA11yPageColorsPref_');
      }
-+    this.mirrorPref('helium.browser.ui_density', 'uiDensityPref_');
++    this.mirrorPref('almotasafih.browser.ui_density', 'uiDensityPref_');
      // </if>
    }
  

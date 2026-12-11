@@ -7,11 +7,11 @@
 +// Boolean that specifies whether browsing history suggestions are shown in the
 +// omnibox.
 +inline constexpr char kAutocompleteHistoryEnabled[] =
-+    "helium.omnibox.autocomplete.history_enabled";
++    "almotasafih.omnibox.autocomplete.history_enabled";
 +
 +// Boolean that specifies whether bookmark suggestions are shown in the omnibox.
 +inline constexpr char kAutocompleteBookmarkEnabled[] =
-+    "helium.omnibox.autocomplete.bookmark_enabled";
++    "almotasafih.omnibox.autocomplete.bookmark_enabled";
 +
  // How many times the various IPH suggestions were shown.
  inline constexpr char kShownCountEnterpriseSearchAggregatorIph[] =

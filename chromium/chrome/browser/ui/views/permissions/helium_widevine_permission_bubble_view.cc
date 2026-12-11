@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/ui/views/permissions/helium_widevine_permission_bubble_view.h"
+#include "chrome/browser/ui/views/permissions/almotasafih_widevine_permission_bubble_view.h"
 
 #include <memory>
 #include <string>
@@ -11,7 +11,7 @@
 #include "base/functional/bind.h"
 #include "base/notreached.h"
 #include "base/task/sequenced_task_runner.h"
-#include "chrome/browser/media/helium_widevine_permission.h"
+#include "chrome/browser/media/almotasafih_widevine_permission.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/permissions/permission_request.h"
 #include "components/permissions/permission_util.h"
@@ -42,7 +42,7 @@ WidevinePermissionBubbleView::WidevinePermissionBubbleView(
   auto* request = delegate->Requests().front().get();
   CHECK(request->request_type() == permissions::RequestType::kWidevineInstall ||
         request->request_type() == permissions::RequestType::kWidevinePlayback);
-  request_ = static_cast<helium::WidevineRequest*>(request)->GetWeakPtr();
+  request_ = static_cast<almotasafih::WidevineRequest*>(request)->GetWeakPtr();
 
   SetAcceptCallbackWithClose(base::BindRepeating(
       &WidevinePermissionBubbleView::OnAccept, base::Unretained(this)));
@@ -58,7 +58,7 @@ WidevinePermissionBubbleView::WidevinePermissionBubbleView(
   // Private and guest windows can't change default settings.
   if (!web_contents->GetBrowserContext()->IsOffTheRecord()) {
     block_by_default_ = AddChildView(std::make_unique<views::Checkbox>(
-        l10n_util::GetStringUTF16(IDS_HELIUM_DRM_BLOCK_BY_DEFAULT)));
+        l10n_util::GetStringUTF16(IDS_ALMOTASAFIH_DRM_BLOCK_BY_DEFAULT)));
   }
 
   request_->SetObserver(
@@ -88,7 +88,7 @@ bool WidevinePermissionBubbleView::OnAccept() {
 
   // The buttons of a result only run an action. Accepting would also grant
   // requests that other same-origin frames merged into this one.
-  if (widevine && widevine->stage() != helium::WidevineRequest::Stage::kAsk) {
+  if (widevine && widevine->stage() != almotasafih::WidevineRequest::Stage::kAsk) {
     ClosingPermission();
     return true;
   }
@@ -104,7 +104,7 @@ void WidevinePermissionBubbleView::RunButtonCallback(int button_id) {
     // denial would also reach requests that other same-origin frames merged
     // into this one, and block the site for them.
     auto* widevine = GetRequest();
-    if (widevine && widevine->stage() != helium::WidevineRequest::Stage::kAsk) {
+    if (widevine && widevine->stage() != almotasafih::WidevineRequest::Stage::kAsk) {
       ClosingPermission();
       return;
     }
@@ -123,7 +123,7 @@ void WidevinePermissionBubbleView::StoreBlockByDefault() {
   }
 }
 
-helium::WidevineRequest* WidevinePermissionBubbleView::GetRequest() {
+almotasafih::WidevineRequest* WidevinePermissionBubbleView::GetRequest() {
   // Another request may preempt this one while the bubble closes.
   if (!request_ || !delegate() || delegate()->Requests().empty() ||
       delegate()->Requests().front().get() != request_.get()) {
@@ -142,7 +142,7 @@ void WidevinePermissionBubbleView::ScheduleUpdate() {
 }
 
 void WidevinePermissionBubbleView::UpdateStage() {
-  using Stage = helium::WidevineRequest::Stage;
+  using Stage = almotasafih::WidevineRequest::Stage;
 
   // A bubble that is closing must not act on the request any more.
   auto* widevine = GetRequest();
@@ -161,29 +161,29 @@ void WidevinePermissionBubbleView::UpdateStage() {
     return;
   }
 
-  int message_id = IDS_HELIUM_DRM_PLAYBACK_EXPLANATION;
+  int message_id = IDS_ALMOTASAFIH_DRM_PLAYBACK_EXPLANATION;
   switch (stage) {
     case Stage::kAsk:
       if (widevine->request_type() ==
           permissions::RequestType::kWidevineInstall) {
-        message_id = IDS_HELIUM_DRM_INSTALL_EXPLANATION;
+        message_id = IDS_ALMOTASAFIH_DRM_INSTALL_EXPLANATION;
       }
       break;
 
     case Stage::kInstalling:
-      message_id = IDS_HELIUM_DRM_DOWNLOADING;
+      message_id = IDS_ALMOTASAFIH_DRM_DOWNLOADING;
       break;
 
     case Stage::kFailed:
-      message_id = IDS_HELIUM_DRM_FAILED;
+      message_id = IDS_ALMOTASAFIH_DRM_FAILED;
       break;
 
     case Stage::kUpdatesDisabled:
-      message_id = IDS_HELIUM_DRM_SERVICES_DISABLED;
+      message_id = IDS_ALMOTASAFIH_DRM_SERVICES_DISABLED;
       break;
 
     case Stage::kRelaunch:
-      message_id = IDS_HELIUM_DRM_RELAUNCH_MESSAGE;
+      message_id = IDS_ALMOTASAFIH_DRM_RELAUNCH_MESSAGE;
       break;
 
     case Stage::kDone:

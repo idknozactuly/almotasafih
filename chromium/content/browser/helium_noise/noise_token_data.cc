@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 // -----------------------------------------------------------------------
@@ -6,7 +6,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "content/browser/helium_noise/noise_token_data.h"
+#include "content/browser/almotasafih_noise/noise_token_data.h"
 
 #include <array>
 #include <cstdint>
@@ -41,7 +41,7 @@ constexpr uint64_t kFnvOffset = 0xcbf29ce484222325;
 // Derives a token by combining a browser context token with a site-specific
 // string. This makes tokens unique per-site, but consistent within
 // the same BrowserContext.
-blink::HeliumNoiseToken DeriveTokenFromSite(blink::HeliumNoiseToken token,
+blink::AlmotasafihNoiseToken DeriveTokenFromSite(blink::AlmotasafihNoiseToken token,
                                             std::string_view site) {
   uint64_t token_hash = kFnvOffset;
   crypto::hash::Hasher hasher(crypto::hash::kSha256);
@@ -55,25 +55,25 @@ blink::HeliumNoiseToken DeriveTokenFromSite(blink::HeliumNoiseToken token,
   token_hash ^= base::U64FromLittleEndian(base::span(digest).first<8>());
   token_hash *= kFnvPrime;
 
-  return blink::HeliumNoiseToken(token_hash);
+  return blink::AlmotasafihNoiseToken(token_hash);
 }
 }  // namespace
 
-HeliumNoiseTokenData::HeliumNoiseTokenData() {
-  session_tokens_[blink::HeliumNoiseFeature::kCanvas] =
-      blink::HeliumNoiseToken(base::RandUint64());
-  session_tokens_[blink::HeliumNoiseFeature::kAudio] =
-      blink::HeliumNoiseToken(base::RandUint64());
-  session_tokens_[blink::HeliumNoiseFeature::kHardware] =
-      blink::HeliumNoiseToken(base::RandUint64());
+AlmotasafihNoiseTokenData::AlmotasafihNoiseTokenData() {
+  session_tokens_[blink::AlmotasafihNoiseFeature::kCanvas] =
+      blink::AlmotasafihNoiseToken(base::RandUint64());
+  session_tokens_[blink::AlmotasafihNoiseFeature::kAudio] =
+      blink::AlmotasafihNoiseToken(base::RandUint64());
+  session_tokens_[blink::AlmotasafihNoiseFeature::kHardware] =
+      blink::AlmotasafihNoiseToken(base::RandUint64());
 }
 
-HeliumNoiseTokenData::~HeliumNoiseTokenData() = default;
+AlmotasafihNoiseTokenData::~AlmotasafihNoiseTokenData() = default;
 
 // static
-HeliumNoiseTokenData* HeliumNoiseTokenData::GetBrowserTokens(
+AlmotasafihNoiseTokenData* AlmotasafihNoiseTokenData::GetBrowserTokens(
     BrowserContext* context) {
-  HeliumNoiseTokenData* data = static_cast<HeliumNoiseTokenData*>(
+  AlmotasafihNoiseTokenData* data = static_cast<AlmotasafihNoiseTokenData*>(
       context->GetUserData(&kBrowserContextNoiseTokenKeys));
 
   if (data != nullptr) {
@@ -84,16 +84,16 @@ HeliumNoiseTokenData* HeliumNoiseTokenData::GetBrowserTokens(
 }
 
 // static
-blink::HeliumNoiseTokenMap HeliumNoiseTokenData::GetTokens(
+blink::AlmotasafihNoiseTokenMap AlmotasafihNoiseTokenData::GetTokens(
     BrowserContext* context,
     const net::SchemefulSite& top_level_site) {
-  HeliumNoiseTokenData* data = GetBrowserTokens(context);
+  AlmotasafihNoiseTokenData* data = GetBrowserTokens(context);
 
   std::string site = !top_level_site.opaque()
                          ? top_level_site.Serialize()
                          : base::UnguessableToken::Create().ToString();
 
-  blink::HeliumNoiseTokenMap result;
+  blink::AlmotasafihNoiseTokenMap result;
   for (const auto& [feature, session_token] : data->session_tokens_) {
     result.insert({feature, DeriveTokenFromSite(session_token, site)});
   }
@@ -102,23 +102,23 @@ blink::HeliumNoiseTokenMap HeliumNoiseTokenData::GetTokens(
 }
 
 // static
-blink::HeliumNoiseTokenMap HeliumNoiseTokenData::GetTokensForMainFrame(
+blink::AlmotasafihNoiseTokenMap AlmotasafihNoiseTokenData::GetTokensForMainFrame(
     BrowserContext* context,
     const url::Origin& origin) {
   // An origin without a precursor results in an opaque origin, which falls
   // back to a random token in GetTokens().
   const url::Origin site_origin =
       url::Origin::Create(origin.GetTupleOrPrecursorTupleIfOpaque().GetURL());
-  if (!GetContentClient()->browser()->HeliumNoiseEnabled(
+  if (!GetContentClient()->browser()->AlmotasafihNoiseEnabled(
           context, site_origin.GetURL())) {
-    return blink::HeliumNoiseTokenMap();
+    return blink::AlmotasafihNoiseTokenMap();
   }
 
   return GetTokens(context, net::SchemefulSite(site_origin));
 }
 
 // static
-blink::HeliumNoiseTokenMap HeliumNoiseTokenData::GetTokensForWorker(
+blink::AlmotasafihNoiseTokenMap AlmotasafihNoiseTokenData::GetTokensForWorker(
     BrowserContext* context,
     const blink::StorageKey& storage_key) {
   // Use the StorageKey that third-party storage partitioning would produce, so
@@ -135,19 +135,19 @@ blink::HeliumNoiseTokenMap HeliumNoiseTokenData::GetTokensForWorker(
   const GURL top_level_url = partitioned_key.IsFirstPartyContext()
                                  ? partitioned_key.origin().GetURL()
                                  : partitioned_key.top_level_site().GetURL();
-  if (!GetContentClient()->browser()->HeliumNoiseEnabled(context,
+  if (!GetContentClient()->browser()->AlmotasafihNoiseEnabled(context,
                                                          top_level_url)) {
-    return blink::HeliumNoiseTokenMap();
+    return blink::AlmotasafihNoiseTokenMap();
   }
 
   return GetTokens(context, partitioned_key.top_level_site());
 }
 
 // static
-HeliumNoiseTokenData* HeliumNoiseTokenData::RegenerateTokens(
+AlmotasafihNoiseTokenData* AlmotasafihNoiseTokenData::RegenerateTokens(
     BrowserContext* context) {
-  auto new_data = std::make_unique<HeliumNoiseTokenData>();
-  HeliumNoiseTokenData* result = new_data.get();
+  auto new_data = std::make_unique<AlmotasafihNoiseTokenData>();
+  AlmotasafihNoiseTokenData* result = new_data.get();
   context->SetUserData(&kBrowserContextNoiseTokenKeys,
                        std::move(new_data));
 

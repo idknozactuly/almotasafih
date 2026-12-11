@@ -12,7 +12,7 @@
  #include "chrome/browser/ui/views/glic/glic_button_interface.h"
  #include "chrome/browser/ui/views/global_media_controls/media_toolbar_button_view.h"
  #include "chrome/browser/ui/views/hats/hats_next_web_dialog.h"
-+#include "chrome/browser/ui/views/helium/native_frame_materials.h"
++#include "chrome/browser/ui/views/almotasafih/native_frame_materials.h"
  #include "chrome/browser/ui/views/incognito_clear_browsing_data_dialog.h"
  #include "chrome/browser/ui/views/incognito_clear_browsing_data_dialog_coordinator.h"
  #include "chrome/browser/ui/views/infobars/infobar_container_view.h"
@@ -52,7 +52,7 @@
 +  // Native frame materials show through the gap like they do around it.
 +  const gfx::Rect edge_bounds =
 +      GetContentsTopEdgeBounds(this, multi_contents_view_);
-+  if (edge_bounds.IsEmpty() || helium::ShouldUseNativeFrameMaterials(this)) {
++  if (edge_bounds.IsEmpty() || almotasafih::ShouldUseNativeFrameMaterials(this)) {
 +    return;
 +  }
 +
@@ -96,7 +96,7 @@
      "//chrome/browser/ui/views/glic",
      "//chrome/browser/ui/views/global_media_controls",
      "//chrome/browser/ui/views/hats",
-+    "//chrome/browser/ui/views/helium:native_frame_materials",
++    "//chrome/browser/ui/views/almotasafih:native_frame_materials",
      "//chrome/browser/ui/views/infobars",
      "//chrome/browser/ui/views/interaction",
      "//chrome/browser/ui/views/interaction:impl",

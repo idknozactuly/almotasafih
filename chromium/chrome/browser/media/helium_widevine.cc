@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#include "chrome/browser/media/helium_widevine.h"
+#include "chrome/browser/media/almotasafih_widevine.h"
 
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
@@ -16,16 +16,16 @@
 #include "third_party/widevine/cdm/buildflags.h"
 
 #if BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
-#include "chrome/browser/component_updater/helium_widevine_install.h"
+#include "chrome/browser/component_updater/almotasafih_widevine_install.h"
 #endif
 
-namespace helium {
+namespace almotasafih {
 
 namespace {
 
 bool IsProtectedContentEnabled() {
   return g_browser_process->local_state()->GetBoolean(
-      prefs::kHeliumProtectedContentEnabled);
+      prefs::kAlmotasafihProtectedContentEnabled);
 }
 
 bool HasWidevineConsent() {
@@ -62,7 +62,7 @@ ContentSetting GetWidevineSiteSetting(content::RenderFrameHost& frame) {
       ->GetContentSetting(
           origin.GetURL(),
           frame.GetMainFrame()->GetLastCommittedOrigin().GetURL(),
-          ContentSettingsType::HELIUM_DRM);
+          ContentSettingsType::ALMOTASAFIH_DRM);
 }
 
 void OnProtectedContentChanged() {
@@ -79,4 +79,4 @@ bool IsWidevineAllowed(content::RenderFrameHost& frame) {
          GetWidevineSiteSetting(frame) == CONTENT_SETTING_ALLOW;
 }
 
-}  // namespace helium
+}  // namespace almotasafih

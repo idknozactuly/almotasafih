@@ -1,8 +1,8 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 //
-// Elevated apply helper for Helium's *system-level* auto-updates.
+// Elevated apply helper for المتصفح's *system-level* auto-updates.
 // Launched by the browser when the user clicks Relaunch.
 // Args:  --payload=<mini_installer.exe>  --signature=<base64 ed25519>
 //        --wait-pid=<browser process id>
@@ -21,7 +21,7 @@
 #include "base/time/time.h"
 #include "base/win/scoped_com_initializer.h"
 #include "chrome/install_static/product_install_details.h"
-#include "chrome/installer/helium_update_helper/helium_update_helper_internal.h"
+#include "chrome/installer/almotasafih_update_helper/almotasafih_update_helper_internal.h"
 
 namespace {
 // How long to wait for the browser to exit before applying the update.
@@ -47,15 +47,15 @@ int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
     base::Process browser = base::Process::Open(pid);
     if (browser.IsValid() &&
         !browser.WaitForExitWithTimeout(kBrowserExitTimeout, nullptr)) {
-      return helium_updater::kBrowserStillRunning;
+      return almotasafih_updater::kBrowserStillRunning;
     }
   }
 
-  const int result = helium_updater::InstallWithProgressUI(payload, signature);
-  if (result != helium_updater::kOk) {
-    helium_updater::ShowUpdateFailedDialog();
+  const int result = almotasafih_updater::InstallWithProgressUI(payload, signature);
+  if (result != almotasafih_updater::kOk) {
+    almotasafih_updater::ShowUpdateFailedDialog();
   }
 
-  helium_updater::RelaunchBrowser();
+  almotasafih_updater::RelaunchBrowser();
   return result;
 }

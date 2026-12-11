@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright 2026 The Helium Authors
+# Copyright 2026 The المتصفح Authors
 # Use of this source code is governed by the terms of the GPL-3.0 license in LICENSE.
 """Stage locally installed Windows headers for remote compilation."""
 
@@ -12,7 +12,7 @@ import sys
 
 def stage_includes(includes, source_tree):
     """Mirror SDK includes into the input tree, copying only changed files."""
-    root = Path(source_tree).resolve() / 'third_party/helium_win_headers'
+    root = Path(source_tree).resolve() / 'third_party/almotasafih_win_headers'
     result = []
     for include in includes:
         source = Path(include).resolve()

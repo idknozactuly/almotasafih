@@ -4,7 +4,7 @@
  #include "chrome/browser/ui/animation/browser_animation_types.h"
  #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
  #include "chrome/browser/ui/color/chrome_color_id.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/immersive/immersive_mode_controller.h"
  #include "chrome/browser/ui/layout_constants.h"
  #include "chrome/browser/ui/tabs/organizer/organizer_panel_controller.h"
@@ -25,7 +25,7 @@
    const auto tab_strip_type = delegate().GetTabStripType();
 -  if (tab_strip_type == TabStripType::kVertical) {
 +  if (tab_strip_type == TabStripType::kVertical ||
-+      GetHeliumLayout() != HeliumLayoutType::kClassic) {
++      GetAlmotasafihLayout() != AlmotasafihLayoutType::kClassic) {
      toolbar_size.Enlarge(GetExclusionWidth(params), 0);
    }
    const gfx::Size bookmark_bar_size =
@@ -33,12 +33,12 @@
    return gfx::Size(width, height);
  }
  
-+HeliumLayoutType BrowserViewTabbedLayoutImpl::GetHeliumLayout() const {
++AlmotasafihLayoutType BrowserViewTabbedLayoutImpl::GetAlmotasafihLayout() const {
 +  auto* const controller =
-+      HeliumLayoutStateController::Get(browser()->GetUnownedUserDataHost());
++      AlmotasafihLayoutStateController::Get(browser()->GetUnownedUserDataHost());
 +
 +  return controller ? controller->GetBrowserLayout()
-+                    : HeliumLayoutType::kClassic;
++                    : AlmotasafihLayoutType::kClassic;
 +}
 +
  BrowserViewTabbedLayoutImpl::VerticalTabStripCollapsedState
@@ -58,7 +58,7 @@
      if (toolbar_visible) {
 +      // Toolbar is in the top row in all layouts except Classic.
 +      const bool is_not_classic =
-+          GetHeliumLayout() != HeliumLayoutType::kClassic;
++          GetAlmotasafihLayout() != AlmotasafihLayoutType::kClassic;
 +      const int exclusion = is_not_classic ? kTopToolbarExclusion : 0;
 +
        toolbar_bounds =
@@ -74,7 +74,7 @@
  #include "chrome/browser/ui/global_error/global_error_service.h"
  #include "chrome/browser/ui/global_error/global_error_service_factory.h"
  #include "chrome/browser/ui/global_media_controls/media_toolbar_button_controller.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/intent_picker_tab_helper.h"
  #include "chrome/browser/ui/layout_constants.h"
  #include "chrome/browser/ui/omnibox/omnibox_view.h"
@@ -192,7 +192,7 @@
 +
 +bool ToolbarView::IsCompactLayout() const {
 +  auto* controller =
-+      HeliumLayoutStateController::From(browser_view_->browser());
++      AlmotasafihLayoutStateController::From(browser_view_->browser());
 +  return controller && controller->IsCompactLayout();
 +}
 +
@@ -215,7 +215,7 @@
    // Logic that must be done on initialization and then on layout.
    void LayoutCommon();
  
-+  // Returns whether the Helium layout is Compact.
++  // Returns whether the المتصفح layout is Compact.
 +  bool IsCompactLayout() const;
 +
    // AppMenuIconController::Delegate:
@@ -227,7 +227,7 @@
  #include <utility>
  
  #include "chrome/browser/ui/animation/browser_animation_types.h"
-+#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
++#include "chrome/browser/ui/almotasafih/almotasafih_layout_state_controller.h"
  #include "chrome/browser/ui/views/frame/layout/browser_view_layout.h"
  #include "chrome/browser/ui/views/frame/layout/browser_view_layout_delegate.h"
  #include "chrome/browser/ui/views/frame/layout/browser_view_layout_impl.h"
@@ -235,7 +235,7 @@
    // area to prevent subpixel seams on fractional displays.
    int GetVerticalTabStripContentOverlap() const;
  
-+  HeliumLayoutType GetHeliumLayout() const;
++  AlmotasafihLayoutType GetAlmotasafihLayout() const;
 +
    // Returns the current state of the vertical tabstrip.
    VerticalTabStripCollapsedState GetVerticalTabStripCollapsedState() const;
@@ -246,7 +246,7 @@
      ":browser_view_layout_impl",
      ":browser_view_layout_params",
      "//chrome/browser/ui/animation",
-+    "//chrome/browser/ui/helium:helium_layout_state_controller",
++    "//chrome/browser/ui/almotasafih:almotasafih_layout_state_controller",
      "//ui/gfx/geometry",
      "//ui/views",
    ]

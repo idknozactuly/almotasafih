@@ -1,11 +1,11 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
 (() => {
   // On browsers at or above this version, the store's Chrome eligibility check
   // returns its first argument (a server-provided flag, false by default)
-  // instead of checking the user agent. The flag is never set for Helium, so
+  // instead of checking the user agent. The flag is never set for المتصفح, so
   // the store shows its Chrome nags unless the argument is forced to true.
   const ELIGIBILITY_VERSION = '142.0.7430.0';
   // Matches the minified check, whose version-gated branch must return its
@@ -59,12 +59,12 @@
             return Reflect.apply(value, this, args);
           };
         } else {
-          console.warn('Helium: unverified Chrome eligibility check: ' +
+          console.warn('المتصفح: unverified Chrome eligibility check: ' +
               String(key));
         }
         eligibilityCandidates.set(key, override);
         if (eligibilityCandidates.size > 1) {
-          console.warn('Helium: ambiguous Chrome eligibility check: ' +
+          console.warn('المتصفح: ambiguous Chrome eligibility check: ' +
               Array.from(eligibilityCandidates.keys(), String).join(', '));
         }
       } else {

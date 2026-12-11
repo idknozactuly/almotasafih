@@ -1,9 +1,9 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
-#ifndef CHROME_BROWSER_UI_TABS_HELIUM_PINS_UTIL_H_
-#define CHROME_BROWSER_UI_TABS_HELIUM_PINS_UTIL_H_
+#ifndef CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_UTIL_H_
+#define CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_UTIL_H_
 
 #include <set>
 #include <vector>
@@ -22,9 +22,9 @@ class WebContents;
 
 // Persistent pinned tabs: pins are shared by all normal windows of a profile,
 // survive restarts, and are hibernated instead of closed.
-namespace helium_pins {
+namespace almotasafih_pins {
 
-class HeliumPinsTabController;
+class AlmotasafihPinsTabController;
 
 bool ArePersistentPinsEnabled(Profile* profile);
 
@@ -33,7 +33,7 @@ bool HasPersistentPins(BrowserWindowInterface* browser);
 
 // Returns the controller of tab if it is pinned, belongs to its profile's pin
 // list, and its window keeps persistent pins.
-HeliumPinsTabController* GetPersistentPinController(tabs::TabInterface* tab);
+AlmotasafihPinsTabController* GetPersistentPinController(tabs::TabInterface* tab);
 bool IsPersistentPin(tabs::TabInterface* tab);
 
 // Returns whether contents is hibernated: discarded, or restored but not
@@ -102,6 +102,6 @@ void UseCurrentUrlAsPinnedUrl(tabs::TabInterface* tab);
 // would once it's shown, e.g. the view-source: URL of a source view.
 GURL GetPinnableUrlForNavigation(content::NavigationHandle& handle);
 
-}  // namespace helium_pins
+}  // namespace almotasafih_pins
 
-#endif  // CHROME_BROWSER_UI_TABS_HELIUM_PINS_UTIL_H_
+#endif  // CHROME_BROWSER_UI_TABS_ALMOTASAFIH_PINS_UTIL_H_

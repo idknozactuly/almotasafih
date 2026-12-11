@@ -3,7 +3,7 @@ License, v. 2.0. If a copy of the MPL was not distributed with this file,
 You can obtain one at https://mozilla.org/MPL/2.0/.
 
 Copyright (c) 2025-2026, The Brave Authors
-Copyright (c) 2026, The Helium Authors
+Copyright (c) 2026, The المتصفح Authors
 --- a/components/components_strings.grd
 +++ b/components/components_strings.grd
 @@ -345,6 +345,7 @@
@@ -351,7 +351,7 @@ Copyright (c) 2026, The Helium Authors
    // New entries should be added above this line.
    kSubscriptionEligibilityAiSubscriptionTier =
        100338,  // (different ID as it's a move from //chrome)
-+  // Helium prefs, far from Chromium's ids.
++  // المتصفح prefs, far from Chromium's ids.
 +  kContainersList = 950000,
    // See components/sync_preferences/README.md about adding new entries here.
    // vvvvv IMPORTANT! vvvvv

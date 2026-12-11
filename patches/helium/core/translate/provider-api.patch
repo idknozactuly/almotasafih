@@ -15,7 +15,7 @@
        kTranslateTrigger.name, base::FeatureList::OVERRIDE_ENABLE_FEATURE);
  }
  
-+BASE_FEATURE(kHeliumTranslate, base::FEATURE_DISABLED_BY_DEFAULT);
++BASE_FEATURE(kAlmotasafihTranslate, base::FEATURE_DISABLED_BY_DEFAULT);
 +
  }  // namespace translate
 --- a/components/translate/core/common/translate_features.h
@@ -25,7 +25,7 @@
  bool IsTranslateTriggerEnabled();
  
 +// Enables translation through registered TranslationProviders.
-+BASE_DECLARE_FEATURE(kHeliumTranslate);
++BASE_DECLARE_FEATURE(kAlmotasafihTranslate);
 +
  }  // namespace translate
  

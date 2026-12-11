@@ -4,15 +4,15 @@
    source_set("tabs") {
      sources = [
        "features.h",
-+      "helium_pins_drag_tracker.h",
-       "helium_pins_list.h",
-       "helium_pins_service.h",
-       "helium_pins_tab_controller.h",
++      "almotasafih_pins_drag_tracker.h",
+       "almotasafih_pins_list.h",
+       "almotasafih_pins_service.h",
+       "almotasafih_pins_tab_controller.h",
 @@ -508,6 +509,7 @@ if (!is_android) {
      ]
  
      sources = [
-+      "helium_pins_drag_tracker.cc",
-       "helium_pins_list.cc",
-       "helium_pins_service.cc",
-       "helium_pins_tab_controller.cc",
++      "almotasafih_pins_drag_tracker.cc",
+       "almotasafih_pins_list.cc",
+       "almotasafih_pins_service.cc",
+       "almotasafih_pins_tab_controller.cc",

@@ -1,4 +1,4 @@
-// Copyright 2026 The Helium Authors
+// Copyright 2026 The المتصفح Authors
 // You can use, redistribute, and/or modify this source code under
 // the terms of the GPL-3.0 license that can be found in the LICENSE file.
 
@@ -114,7 +114,7 @@ BrowserShortcutService::BrowserShortcutService(PrefService* prefs)
       &BrowserShortcutService::OnCommandLabelsChanged, base::Unretained(this));
   pref_change_registrar_.Add(::prefs::kCopyPageUrlShortcut,
                              on_label_pref_changed);
-  pref_change_registrar_.Add(::prefs::kHeliumLayout, on_label_pref_changed);
+  pref_change_registrar_.Add(::prefs::kAlmotasafihLayout, on_label_pref_changed);
   pref_change_registrar_.Add(::prefs::kVerticalCollapseShortcut,
                              on_label_pref_changed);
 

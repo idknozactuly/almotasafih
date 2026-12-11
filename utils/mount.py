@@ -271,11 +271,12 @@ def main():
 
     mount_parser = subparsers.add_parser(
         'mount', help='Copies or links the المتصفح sources into the specified source tree')
-    mount_parser.add_argument('-d',
-                              '--dir',
-                              type=Path,
-                              default=Path(__file__).resolve().parent.parent / SOURCES_DIR,
-                              help='The directory of المتصفح sources to mount. Default: %(default)s')
+    mount_parser.add_argument(
+        '-d',
+        '--dir',
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / SOURCES_DIR,
+        help='The directory of المتصفح sources to mount. Default: %(default)s')
     mount_parser.add_argument('-s',
                               '--symlink',
                               action='store_true',

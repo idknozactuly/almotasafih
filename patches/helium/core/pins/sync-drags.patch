@@ -1,0 +1,18 @@
+--- a/chrome/browser/ui/tabs/BUILD.gn
++++ b/chrome/browser/ui/tabs/BUILD.gn
+@@ -433,6 +433,7 @@ if (!is_android) {
+   source_set("tabs") {
+     sources = [
+       "features.h",
++      "almotasafih_pins_drag_tracker.h",
+       "almotasafih_pins_list.h",
+       "almotasafih_pins_service.h",
+       "almotasafih_pins_tab_controller.h",
+@@ -508,6 +509,7 @@ if (!is_android) {
+     ]
+ 
+     sources = [
++      "almotasafih_pins_drag_tracker.cc",
+       "almotasafih_pins_list.cc",
+       "almotasafih_pins_service.cc",
+       "almotasafih_pins_tab_controller.cc",

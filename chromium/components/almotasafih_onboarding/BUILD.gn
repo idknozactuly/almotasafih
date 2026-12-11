@@ -1,0 +1,21 @@
+# Copyright 2025 The المتصفح Authors
+# You can use, redistribute, and/or modify this source code under
+# the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+import("//tools/grit/grit_rule.gni")
+
+grit("almotasafih_onboarding_grit") {
+  source = "resources.grd"
+  use_brotli = true
+  output_dir = "$target_gen_dir/resources"
+}
+
+source_set("generated_resources") {
+  sources = [ "$target_gen_dir/resources/grit/almotasafih_onboarding_generated_map.cc" ]
+  public_deps = [ ":almotasafih_onboarding_grit" ]
+}
+
+source_set("localized_strings") {
+  sources = [ "almotasafih_onboarding_localized_strings.h" ]
+  public_deps = [ "//chrome/app:generated_resources" ]
+}

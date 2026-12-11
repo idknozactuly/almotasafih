@@ -1,0 +1,73 @@
+<grit-part>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_PAGE_TITLE" desc="عنوان صفحة الإعداد الأولى للمتصفح">
+  إعداد المتصفح
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BUTTON_NEXT" desc="زر الانتقال إلى الخطوة التالية في الإعداد">
+  التالي
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BUTTON_BACK" desc="زر العودة إلى الخطوة السابقة في الإعداد">
+  رجوع
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BUTTON_FINISH" desc="زر إنهاء الإعداد وفتح المتصفح">
+  يلا نبدأ
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_WELCOME_GREETING" desc="التحية الرئيسية في شاشة الترحيب الأولى">
+  المتصفح
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_WELCOME_BODY" desc="النص التعريفي في شاشة الترحيب">
+  متصفحك الدائم ان شاء الله. خطوات قليلة وانت جاهز، وكلها اختيارية.
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_TITLE" desc="عنوان خطوة تفعيل حاجب الإعلانات">
+  حاجب الإعلانات
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_DESC" desc="وصف خطوة تفعيل حاجب الإعلانات uBlock Origin">
+  نفعّل لك uBlock Origin لحجب الإعلانات والمتتبعات؟ الحجب يعمل كليًا على جهازك.
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_ENABLE" desc="زر تفعيل حاجب الإعلانات">
+  تفعيل الحاجب
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_ENABLED" desc="حالة حاجب الإعلانات بعد تفعيله">
+  مفعّل
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_ENABLING" desc="حالة حاجب الإعلانات أثناء التفعيل">
+  جارٍ التفعيل...
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_BLOCKER_FAILED" desc="رسالة عند فشل تفعيل حاجب الإعلانات">
+  تعذّر التفعيل. تقدر تفعّله لاحقًا من صفحة الإضافات.
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_SERVICES_TITLE" desc="عنوان خطوة الموافقة على خدمات المتصفح">
+  خدمات المتصفح
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_SERVICES_DESC" desc="وصف خدمات المتصفح وما تحويه الموافقة">
+  خدمات اختيارية عبر الإنترنت، مثل تحديث قوائم حجب الإعلانات وتنزيل الإضافات. بدون موافقتك لن يتصل المتصفح بها إطلاقًا.
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_SERVICES_CONSENT" desc="تسمية خيار الموافقة على الاتصال بخدمات المتصفح">
+  اسمح بالاتصال بخدمات المتصفح
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_PROFILE_TITLE" desc="عنوان خطوة تسمية الملف الشخصي">
+  اسمك في المتصفح
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_PROFILE_DESC" desc="وصف خطوة تسمية الملف الشخصي">
+  اسم اختياري يظهر عند تعدد الملفات الشخصية. اتركه فارغًا إن لم ترد.
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_PROFILE_PLACEHOLDER" desc="نص توضيحي داخل حقل تسمية الملف الشخصي">
+  مثل: أبو أحمد
+</message>
+
+<message name="IDS_ALMOTASAFIH_ONBOARDING_FINISH_TITLE" desc="عنوان الشاشة الأخيرة من الإعداد">
+  جاهز؟
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_FINISH_BODY" desc="النص الختامي في الشاشة الأخيرة من الإعداد">
+  كل شيء جاهز ان شاء الله. تصفحًا هنيئًا ومفيدًا.
+</message>
+<message name="IDS_ALMOTASAFIH_ONBOARDING_FINISH_NOTE" desc="ملاحظة أن كل خيارات الإعداد قابلة للتغيير لاحقًا">
+  تستطيع تغيير كل هذه الخيارات لاحقًا من الإعدادات.
+</message>
+
+</grit-part>

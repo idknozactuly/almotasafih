@@ -5,7 +5,6 @@
 String extraction from المتصفح patches for translation.
 """
 
-import subprocess
 import json
 import sys
 import re
@@ -15,29 +14,13 @@ from third_party import unidiff
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'utils'))
 
-from downloads import DownloadInfo # pylint: disable=wrong-import-order
 import utils.name_substitution_utils as namesub # pylint: disable=wrong-import-order
-
-ONBOARDING_URL = "https://github.com/imputnet/almotasafih-onboarding.git"
-ROOT_DIR = Path(__file__).resolve().parent.parent
-ONBOARDING_VERSION = DownloadInfo([ROOT_DIR / "deps.ini"])['onboarding'].version
 
 
 def get_xml_attr(text, attr):
     """Extract an XML attribute from an opening tag."""
     match = re.search(rf'{attr}="([^"]*)"', text)
     return match.group(1) if match else None
-
-
-def prep_onboarding_repo(platforms_dir):
-    """Clone and update the onboarding repo into the given directory."""
-    platforms_dir.mkdir(parents=True, exist_ok=True)
-
-    dest = platforms_dir / "onboarding"
-    if not dest.is_dir():
-        subprocess.run(["git", "clone", ONBOARDING_URL, str(dest)], check=True)
-    subprocess.check_call(["git", "-C", str(dest), "fetch"])
-    subprocess.check_call(["git", "-C", str(dest), "checkout", ONBOARDING_VERSION])
 
 
 def get_patch_paths(repo_root):
@@ -124,7 +107,7 @@ def to_source_format(path, name, desc, meaning, message):
     yield entry
 
 
-def extract_strings(repo_root, platforms_dir):
+def extract_strings(repo_root):
     """Generate strings to be translated for all grit strings in patches and chromium/."""
     for patch in get_relevant_patches(repo_root):
         for hunk in patch:
@@ -136,21 +119,12 @@ def extract_strings(repo_root, platforms_dir):
         for source in extract_grit_strings(path.read_text(), True):
             yield from to_source_format(path.relative_to(sources_dir).as_posix(), *source)
 
-    onboarding_path = platforms_dir / "onboarding" / "almotasafih_onboarding_strings.grdp"
-    if onboarding_path.exists():
-        onboarding_text = onboarding_path.read_text()
-        for source in extract_grit_strings(onboarding_text, True):
-            yield from to_source_format(
-                'components/almotasafih_onboarding/almotasafih_onboarding_strings.grdp', *source)
-
 
 def run(args, repo_root):
     """Generate the base source strings JSON from patches."""
-    prep_onboarding_repo(args.platforms_dir)
-
     with open(args.output, 'w', encoding='utf-8') as out:
         data = json.dumps(
-            list(extract_strings(repo_root, args.platforms_dir)),
+            list(extract_strings(repo_root)),
             indent=2,
             ensure_ascii=False,
         )

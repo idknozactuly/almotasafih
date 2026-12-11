@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>إعداد المتصفح</title>
+  <link rel="stylesheet" href="chrome://resources/css/text_defaults_md.css">
+  <link rel="stylesheet" href="onboarding.css">
+  <script src="chrome://resources/js/cr.js"></script>
+  <script src="chrome://resources/js/load_time_data.js"></script>
+  <script src="chrome://resources/js/strings.js"></script>
+</head>
+<body>
+  <main>
+    <section id="step-welcome" class="step">
+      <h1 class="greeting"></h1>
+      <p class="body"></p>
+    </section>
+
+    <section id="step-blocker" class="step" hidden>
+      <h2 class="title"></h2>
+      <p class="desc"></p>
+      <div class="actions-column">
+        <button id="blocker-enable" class="primary"></button>
+        <span id="blocker-state" class="state" hidden></span>
+      </div>
+    </section>
+
+    <section id="step-services" class="step" hidden>
+      <h2 class="title"></h2>
+      <p class="desc"></p>
+      <label class="toggle-row">
+        <input type="checkbox" id="services-consent">
+        <span class="toggle-label"></span>
+      </label>
+    </section>
+
+    <section id="step-profile" class="step" hidden>
+      <h2 class="title"></h2>
+      <p class="desc"></p>
+      <input type="text" id="profile-name" class="text-field">
+    </section>
+
+    <section id="step-finish" class="step" hidden>
+      <h2 class="title"></h2>
+      <p class="body"></p>
+      <p class="note"></p>
+    </section>
+
+    <nav>
+      <button id="back" class="secondary"></button>
+      <button id="next" class="primary"></button>
+    </nav>
+  </main>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

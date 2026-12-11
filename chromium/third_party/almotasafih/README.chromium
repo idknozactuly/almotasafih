@@ -7,8 +7,8 @@ Shipped: yes
 Security Critical: no
 
 Description:
-The browser. We assume that it has the same license as almotasafih-onboarding,
-which is released under the same license and is a direct component of المتصفح.
+The browser. The onboarding component of المتصفح lives in
+components/almotasafih_onboarding/ under the same license.
 
 Local Modifications:
 None

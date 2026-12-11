@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grit latest_public_release="0" current_release="1">
+  <outputs>
+    <output filename="grit/almotasafih_onboarding_generated.h" type="rc_header">
+      <emit emit_type='prepend'></emit>
+    </output>
+    <output filename="grit/almotasafih_onboarding_generated_map.cc" type="resource_file_map_source" />
+    <output filename="grit/almotasafih_onboarding_generated_map.h" type="resource_map_header" />
+    <output filename="almotasafih_onboarding_generated.pak" type="data_package" />
+  </outputs>
+  <release seq="1">
+    <includes>
+      <include name="IDR_ALMOTASAFIH_ONBOARDING_INDEX_HTML" file="resources/almotasafih_onboarding/index.html" resource_path="index.html" type="BINDATA" />
+      <include name="IDR_ALMOTASAFIH_ONBOARDING_ONBOARDING_CSS" file="resources/almotasafih_onboarding/onboarding.css" resource_path="onboarding.css" type="BINDATA" />
+      <include name="IDR_ALMOTASAFIH_ONBOARDING_ONBOARDING_JS" file="resources/almotasafih_onboarding/onboarding.js" resource_path="onboarding.js" type="BINDATA" />
+    </includes>
+  </release>
+</grit>

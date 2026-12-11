@@ -1,0 +1,15 @@
+// Copyright 2025 The المتصفح Authors
+// You can use, redistribute, and/or modify this source code under
+// the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+#ifndef COMPONENTS_EXTSTORE_FIXUPS_EXTENSION_IDS_H_
+#define COMPONENTS_EXTSTORE_FIXUPS_EXTENSION_IDS_H_
+
+namespace almotasafih {
+
+inline constexpr char kExtstoreFixupsExtensionId[] =
+    "jfnekidfgkhnfagaabpddmioknbjglgp";
+
+}  // namespace almotasafih
+
+#endif /* COMPONENTS_EXTSTORE_FIXUPS_EXTENSION_IDS_H_ */

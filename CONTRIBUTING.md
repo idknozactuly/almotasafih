@@ -1,107 +1,91 @@
-# Contributing to المتصفح
+# المساهمة في المتصفح
 
-This repository contains المتصفح's Chromium patches and source files for every
-platform, resources, and development tooling. Packaging and build environments
-live in the platform repositories:
+يحتوي هذا المستودع على ترقيعات Chromium الخاصة بالمتصفح، وملفات المصدر
+الخاصة بكل منصة، والموارد، وأدوات التطوير. أما التغليف وبيئات البناء فتوجد في
+مستودعات المنصات:
 
-- [المتصفح for macOS](https://github.com/imputnet/almotasafih-macos)
-- [المتصفح for Linux](https://github.com/imputnet/almotasafih-linux)
-- [المتصفح for Windows](https://github.com/imputnet/almotasafih-windows)
+- [المتصفح للهواتف](https://github.com/idknozactuly/almotasafih-llhawatif)
 
-The same contribution guidelines apply to all platform repos.
+تنطبق نفس إرشادات المساهمة على كل مستودعات المنصات.
 
-## Before you start
+## قبل أن تبدأ
 
-### General
+### عام
 
-- For platform-specific issues or features, open the issue or PR in the
-  related platform repository instead of this one.
-- Do not use AI to generate issue or PR descriptions. You will get banned
-  for spam without review. We want contributions from people, not bots.
+- بالنسبة للمشاكل أو الميزات الخاصة بمنصة معينة، افتح التذكرة أو طلب الدمج في
+  مستودع المنصة المعنية بدلًا من هذا المستودع.
+- لا تستخدم الذكاء الاصطناعي لكتابة أوصاف التذاكر أو طلبات الدمج. ستُحظر
+  بسبب الإزعاج دون مراجعة. نريد مساهمات من الناس، لا من الروبوتات.
 
-### Issues
+### التذاكر
 
-- Search existing issues before opening a new bug report or feature request.
-- When creating an issue, please follow the template and be as specific
-  as possible.
-- Please do not create duplicate issues. We reserve the right to ban you
-  for repeatedly wasting our time through ignorance.
+- ابحث في التذاكر الموجودة قبل فتح تقرير خطأ جديد أو طلب ميزة.
+- عند إنشاء تذكرة، اتبع القالب وكن محددًا قدر الإمكان.
+- نرجو عدم إنشاء تذاكر مكررة. نحتفظ بحق حظرك إذا أهدرت وقتنا مرارًا
+  بإهمال البحث.
 
-### Contributions
+### المساهمات
 
-- For non-trivial changes, start with an issue and wait until a maintainer
-  confirms the bug or agrees that the feature should be implemented.
-- If an issue you want to work on is stale, mention an active maintainer
-  and show your intent to contribute.
-- Please do not use AI for contributing if you don't fully understand its
-  output. We will permanently ban you if you spam our repos with AI slop.
+- للتغييرات غير البسيطة، ابدأ بتذكرة وانتظر حتى يؤكد مشرفٌ الخطأ أو يوافق
+  على تنفيذ الميزة.
+- إذا كانت التذكرة التي تريد العمل عليها قديمة ومهجورة، أشِر إلى مشرف نشِط
+  وأظهر نيتك في المساهمة.
+- نرجو عدم استخدام الذكاء الاصطناعي في المساهمة إذا لم تفهم مخرجاته كليًا.
+  سنحظرك نهائيًا إذا أغرقنا بإسدالات مولّدة بلا فهم.
 
-## Development
-macOS is our primary development platform, so it's the recommended
-development environment for community contributions.
+## التطوير
+تُدار الترقيعات كحزمة ترقيعات تُطبَّق فوق شجرة Chromium. الملفات التي يضيفها
+المتصفح بنفسه توجد في `chromium/`، بنفس المسار الذي تشغله في شجرة مصدر
+Chromium.
 
-Linux packaging includes a similar development script, so the same guide
-can be applied there too.
+## العمل مع الترقيعات
 
-[> See development docs in macOS repo][macos-guide]
+- لا تعدّل الملفات في `patches/` مباشرةً إلا إذا كنت تعرف تمامًا ما تفعله.
+- أجرِ تغييرات الكود في شجرة مصدر Chromium، ثم حدِّث الترقعة المتأثرة.
+- حافظ على ترتيب الترقيعات وملكيتها كما هي.
+- عدّل ملفات `chromium/` مباشرةً. يجب ألا تلمس الترقيعات في هذا المستودع
+  هذه الملفات، والملفات الجديدة التي يؤلفها المتصفح توضع في `chromium/`
+  لا داخل ترقعة.
+- كل ترقعة يجب أن تُطبَّق على كل المنصات. احتفظ بالتغييرات الخاصة بمنصة في
+  `patches/almotasafih/<platform>/` واشترطها في GN بـ`is_mac` أو `is_linux`
+  أو `is_win`، وفي الكود بـ`BUILDFLAG(IS_MAC)` ونحوها، إلا إذا كان الملف
+  يُبنى على تلك المنصة فقط.
+- الملفات التي أضافتها ترقيعات ungoogled-chromium تبقى داخل ترقيعاتها.
+- الأكواد المستوردة من brave-core توجد في `chromium/brave/` مع تطبيق
+  تغييرات المتصفح عليها. حدِّثها بأداة `devutils/import_brave.py` التي تدمج
+  تغييرات المصدر الأعلى في كل ملف.
+- اتبع التقسيم الحالي حسب المصدر تحت `patches/` إلا إذا طلب المشرفون
+  غير ذلك.
 
-## Working with patches
+سير العمل المعتاد في مستودع منصة:
 
-Changes to existing Chromium files are maintained as quilt patches
-applied on top of Chromium. Files that المتصفح adds live in `chromium/`
-instead, at the same path they have in the Chromium source tree.
+1. حمِّل بيئة التطوير.
+1. ادمج حزمة الترقيعات وادفع كل الترقيعات.
+1. استخدم `quilt` داخل `build/src` لإنشاء ترقعة أو تعديلها.
+1. أنشئ الملفات الجديدة بأداة `he add <path>`، أو شغّلها على ملف أنشأته
+   مسبقًا في `build/src`. شغّل `he mount` بعد حذف أو إعادة تسمية ملفات في
+   `chromium/`.
+1. حدِّث الترقيعات بعد تغييراتك.
+1. افصل حزمة الترقيعات، تحقق، ثم التزم.
 
-- Don't edit files in `patches/` directly unless you know exactly what
-  you're doing.
-- Make code changes in the Chromium source tree, then refresh the
-  affected patch.
-- Keep patch ordering and ownership intact.
-- Edit files in `chromium/` directly. Patches in this repository must not touch
-  them, and new المتصفح-authored files go to `chromium/`, not into a patch.
-- Every patch applies on every platform. Keep platform-specific changes in
-  `patches/almotasafih/<platform>/` and gate them with `is_mac`, `is_linux` or
-  `is_win` in GN, and `BUILDFLAG(IS_MAC)` and the like in code, unless the
-  file is only built on that platform.
-- The platform repositories only keep patches for sources that just that
-  platform downloads, such as Sparkle and WinSparkle.
-- Files added by ungoogled-chromium patches stay in their patches.
-- Code vendored from brave-core lives in `chromium/brave/`, with المتصفح's
-  changes applied. Update it with `devutils/import_brave.py`, which merges
-  upstream changes into each file.
-- Follow the existing vendor grouping under `patches/` unless maintainers
-  ask for something different.
+## أسلوب الكود
 
-When working in a platform repository, the usual workflow is:
+- اتبع أسلوب Chromium وتعاريفه.
+- فضِّل الأنماط الموجودة في Chromium أو المتصفح على إدخال تجريديفات جديدة.
+- اجعل التغييرات مركزة وصغيرة.
+- راجِع الكود المحيط قبل الإرسال.
+- عند إضافة ملفات جديدة يؤلفها المتصفح إلى شجرة Chromium، ضَع ترويسة حقوق
+  النشر نفسها المستخدمة في باقي ملفات `chromium/`.
+- ارجع إلى ترقيعات المتصفح الموجودة للاسترشاد عند الحاجة.
 
-1. Load the development environment.
-1. Merge the patch series and push all patches. Linux has no series of its
-   own, so there is nothing to merge or unmerge there.
-1. Use `quilt` in `build/src` to create or edit a patch.
-1. Create new files with `he add <path>`, or run it on a file you already
-   created in `build/src`. Run `he mount` after removing or renaming files
-   in `chromium/`.
-1. Refresh patches after your changes.
-1. Unmerge the series, verify, commit.
+## أسلوب Git
 
-## Code style
+### رسائل التزام نظيفة
 
-- Follow Chromium style and conventions.
-- Prefer existing Chromium or المتصفح patterns over introducing new abstractions.
-- Keep changes focused and minimal.
-- Proofread surrounding code before submitting.
-- When adding new المتصفح-authored files to the Chromium tree, include the المتصفح
-  copyright header used in other files in `chromium/`.
-- Refer to existing المتصفح patches for guidance if necessary.
+نستخدم عناوين التزام شبيهة بـ[أسلوب نواة لينكس][linux-style]، مع صيغة
+أكثر مرونة تبدأ بالنطاق، ودون بادئة البريد الإلكتروني طبعًا.
 
-## Git style
-
-### Clean commit messages
-
-We use commit titles that are similar to [Linux Kernel Style][linux-style],
-but with a more flexible scope-first format. And without the email prefix,
-obviously.
-
-Examples of titles from recent history as of writing:
+أمثلة على عناوين من السجل الحديث:
 
 ```
 - almotasafih/ui/layout: add a ⌘+S shortcut to toggle vertical tabs
@@ -111,69 +95,61 @@ Examples of titles from recent history as of writing:
 - almotasafih/core/keyboard-shortcuts: update command state correctly
 ```
 
-The part before the colon should describe the area being changed (scope),
-and the part after the colon should explain the change itself.
+الجزء قبل النقطتين يصف النطاق الذي تغيّره، والجزء بعدهما يشرح التغيير
+نفسه.
 
-1. Pick the most helpful scope for the change.
-1. Do not use generic scopes like "feat" or "chore".
-1. Keep titles specific and meaningful rather than generic.
-1. If the change needs extra context, add a body explaining why it was
-   made and what changed.
+1. اختر أنفع نطاق يصف التغيير.
+1. لا تستخدم نطاقات عامة مثل "feat" أو "chore".
+1. اجعل العنوان محددًا وذات معنى لا عامًا.
+1. إذا احتاج التغيير سياقًا إضافيًا، أضِف متن الرسالة ليشرح السبب وما تغيّر.
 
-Make sure that the title is 65 chars long or shorter. This is needed for
-squash merging with a PR reference, so that the total length is 72 chars
-or under.
+تأكد أن العنوان 65 حرفًا أو أقل. هذا مطلوب لدمج squash مع مرجع طلب الدمج
+حتى يبقى الطول الكلي 72 حرفًا أو أقل.
 
-72 is a common length limit before the title gets wrapped into the body
-in most places (such as GitHub). For example, this final commit title is
-exactly 72 characters long:
+72 هو حد الطول الشائع قبل التفاف العنوان إلى المتن في معظم الأماكن (مثل
+GitHub).
 
-```
-almotasafih/ui/customize: add change wallpaper button, fix visibility (#1053)
-```
+إذا احتوى طلب دمج متعدد الالتزامات على عناوين غير مفيدة أو مشوهة، فسيطلب
+المشرفون إعادة كتابتها قبل المراجعة أو الدمج.
 
-If a multi-commit pull request contains uninformative or malformed commit
-titles, maintainers will ask you to rewrite them before review/merge.
+### سجل التزام نظيف
 
-### Clean commit history
+حافظ على تاريخ فرع مرتب قبل فتح طلب الدمج.
 
-Keep branch history tidy before opening a pull request.
+- إذا كانت تغييراتك كبيرة، قسّمها إلى عدة التزامات بنطاق أصغر.
+- إذا وجدت خطأ في التزام غير مدموج، ادمج الإصلاح في الالتزام الذي أدخله.
+- استخدم إعادة الأساس التفاعلية (interactive rebase) كثيرًا للحفاظ على تاريخ
+  نظيف ومقروء في فرعك.
+- استخدم `git commit --amend` عند إصلاح آخر التزام.
+- استخدم `git commit --fixup=<hash>` للالتزامات الأقدم، ثم ادمجها أثناء
+  إعادة الأساس التفاعلية.
+- استخدم `git cherry-pick <hash>` للتغييرات ذات الالتزام الواحد إذا كانت
+  إعادة الأساس معقدة.
+- إذا أعدت كتابة التزامات مدفوعة مسبقًا، اضغط الفرع بقوة بـ`git push -f`
+  ونحوها.
 
-- If your changes are big, split them into several commits with a smaller scope.
-- If you find a bug in an unmerged commit, prefer folding the fix into the
-  commit that introduced it.
-- Use interactive rebase extensively to maintain a clean and readable commit
-  history in your branch.
-- Use `git commit --amend` when fixing the latest commit.
-- Use `git commit --fixup=<hash>` for older commits, then squash during an
-  interactive rebase.
-- Use `git cherry-pick <hash>` for single-commit changes if a rebase is
-  too complex.
-- If you rewrite commits that were already pushed, force push the branch with
-  `git push -f` or alike.
+هذا يجعل تاريخ الفرع أسهل في المراجعة والتقسيم الثنائي (bisect) والتراجع.
 
-This keeps the branch history easier to review, bisect, and revert.
+## طلبات الدمج
 
-## Pull requests
+قبل فتح طلب دمج، تأكد أن:
 
-Before opening a pull request, make sure that:
+- التغيير مرتبط بطلب ميزة معتمد أو خطأ مؤكد.
+- الفرع يُبنى ويعمل بلا مشاكل وقد اختُبر جيدًا. وإلا فسيُوسم طلب الدمج
+  كمسودة.
+- يشرح وصف طلب الدمج نطاق التغيير بوضوح. يتضمن الوصف صورًا أو فيديوهات عند
+  الحاجة.
+- تذكر المنصات التي اختبرت عليها.
+- الفرع مُعاد أساسه على `main`، أو على الأقل على أحدث إصدار رئيسي من
+  Chromium.
 
-- The change is tied to an approved feature request or confirmed bug.
-- The branch builds and runs without issues and has been thoroughly tested.
-  Otherwise, the pull request is marked as draft.
-- The pull request description clearly explains the change scope. The
-  description includes visuals (screenshots, videos) if applicable.
-- You mention which platforms you tested on.
-- The branch is rebased on `main`, or at least the latest Chromium milestone.
+طلبات الدمج الصغيرة والمركزة أسهل في المراجعة بكثير. قسّم تغييراتك إلى عدة
+طلبات دمج متابِعة عند الحاجة.
 
-Small and focused pull requests are much easier to review. Please split your
-changes into several follow-up PRs if necessary.
+## الرخصة
 
-## Licensing
-
-By contributing to المتصفح, you agree that your changes will be licensed under
-the repository's existing licensing terms.
+بالمساهمة في المتصفح، فأنت توافق على أن تكون تغييراتك مرخصة تحت شروط
+الترخيص الحالية للمستودع.
 
 <!-- Long referenced links -->
-[macos-guide]: https://github.com/imputnet/almotasafih-macos/blob/main/docs/building.md#development-build-and-environment
 [linux-style]: https://docs.kernel.org/process/submitting-patches.html#the-canonical-patch-format

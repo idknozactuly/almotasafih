@@ -1,99 +1,68 @@
 <div align="center">
     <img src="resources/branding/app_icon/raw.png"
-        title="المتصفح" alt="المتصفح logo" width="120" />
+        title="المتصفح" alt="شعار المتصفح" width="120" />
     <h1>المتصفح</h1>
     <p>
-        The browser built around privacy, consent, and comfort.
+        متصفح مبني حول الخصوصية والرضا والراحة.
     </p>
-    <a href="https://almotasafih.computer/">
-        almotasafih.computer
-    </a>
 </div>
 
-## Downloads
+## الحالة
 > [!NOTE]
-> المتصفح is in beta, so unexpected issues may occur.
-> Please report them if they haven't already been reported.
+> المتصفح في مرحلة بيتا، فقد تحدث مشاكل غير متوقعة.
+> نرجو الإبلاغ عنها إن لم تكن مُبلَّغًا عنها من قبل.
 
-The easiest way to download المتصفح is [almotasafih.computer](https://almotasafih.computer/).
-It'll pick a compatible binary for your platform automatically.
+## التحميل
+الإصدارات الجاهزة للحاسوب (لينكس وويندوز وماك) ستُنشر قريبًا من صفحة
+الإصدارات في هذا المستودع، ونسخة الهواتف من
+[مستودع المتصفح للهواتف](https://github.com/idknozactuly/almotasafih-llhawatif).
 
-The same releases can also be downloaded from source on GitHub:
+## المستودعات
+كل ما يتعلق بالمتصفح — الترقيعات والأدوات والخدمات والمكونات — مفتوح المصدر
+ومنشور على GitHub.
 
-- [Latest macOS release](https://github.com/imputnet/almotasafih-macos/releases/latest)
-- [Latest Linux release](https://github.com/imputnet/almotasafih-linux/releases/latest)
-- [Latest Windows release](https://github.com/imputnet/almotasafih-windows/releases/latest)
+### الترقيعات والأدوات (هذا المستودع)
+يحتوي هذا المستودع على ترقيعات Chromium الخاصة بالمتصفح، وملفات المصدر
+الخاصة بكل منصة، والموارد، وأدوات التطوير. أما التغليف وبيئات البناء فتوجد في
+مستودعات المنصات عند جهوزها.
 
-المتصفح supports automatic updates on macOS and Windows.
+### الهواتف
+- [المتصفح للهواتف](https://github.com/idknozactuly/almotasafih-llhawatif) —
+  نسخة أندرويد المبنية على Chromium مع دعم الإضافات.
 
-## المتصفح repos
-All المتصفح packaging, tooling, services, and components are open source
-and published on GitHub.
+### الجذور — أدوات ثابتة مدمجة في المتصفح
+- **جذر بوردا AI**: بلور المحرم والصور غير المحتشمة، معالجة على الجهاز
+  بالكامل — المصدر في `third_party/porda-ai-extension/` (ترخيص AGPL-3.0).
+- **جذر إزالة الموسيقى**: فصل الأصوات عن الموسيقى بنموذج محلي عبر ONNX، بلا
+  رفع أي محتوى — المصدر في `third_party/almotasafih-music/`.
 
-### Platform packaging and tooling
-- [المتصفح for macOS](https://github.com/imputnet/almotasafih-macos)
-- [المتصفح for Linux](https://github.com/imputnet/almotasafih-linux)
-- [المتصفح for Windows](https://github.com/imputnet/almotasafih-windows)
+التفاصيل في [docs/ROOTS.md](docs/ROOTS.md).
 
-### Web services
-[المتصفح services](https://github.com/imputnet/almotasafih-services) are المتصفح's
-privacy-first cloud services that handle the extension proxy, !bangs, filter
-lists, browser updates, crash reports, and etc. The services are self-hostable
-and the repo includes exactly what we use and host, down to Ansible playbooks.
+### مكونات أخرى
+- **onboarding**: تجربة الإعداد الأولى عند التشغيل — قيد إعادة البناء من
+  مصدرنا الخاص.
 
-### Components
-- [المتصفح uBlock Origin](https://github.com/imputnet/uBlock) is a
-المتصفح-specific fork of uBlock Origin that includes our filters, defaults, and
-CNAME uncloaking.
+## التطوير
+يعمل فريق التطوير على لينكس وماك، وهما البيئة الموصى بها للمساهمات.
 
-- [المتصفح onboarding](https://github.com/imputnet/almotasafih-onboarding) includes
-the browser setup experience seen at `almotasafih://setup` on first launch.
-
-- [المتصفح non-free assets](https://github.com/imputnet/almotasafih-nonfree-assets)
-repo handles non-free assets used in المتصفح, such as search engine icons and
-icons of other browsers.
-
-### Tooling
-- [Chromium tarballs](https://github.com/imputnet/chromium-tarballs) creates
-prepared Chromium source archives used by المتصفح builds.
-
-- [المتصفح Prism](https://github.com/imputnet/almotasafih-prism) is a Svelte UI
-Component library used in onboarding and the landing page.
-
-### Legal documents
-[المتصفح Legal](https://github.com/imputnet/almotasafih-legal) repo includes the
-source for [Terms of Use](https://almotasafih.computer/terms) and
-[Privacy Policy](https://almotasafih.computer/privacy) documents, along with their
-full change history.
-
-## Development
-macOS and Linux are our primary development platforms, so they're the
-recommended development environment for community contributions.
-
-[> See development docs in macOS repo](https://github.com/imputnet/almotasafih-macos/blob/main/docs/building.md#development-build-and-environment)
-
-Linux packaging includes a similar development script, so the same guide
-can be applied there too.
-
-## Contributing
-Before contributing to المتصفح, please read the guidelines in
+## المساهمة
+قبل المساهمة في المتصفح، نرجو قراءة الإرشادات في
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits
+## الشكر
 
-### The Chromium project
-[The Chromium Project](https://www.chromium.org/) is at the core of المتصفح,
-making it possible in the first place.
+### مشروع Chromium
+[مشروع Chromium](https://www.chromium.org/) هو نواة المتصفح، وبدونه ما كان
+المتصفح ليوجد أصلًا.
 
 ### ungoogled-chromium
-المتصفح originally branched off
+انبثق المتصفح في بدايته من
 [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium).
-Special thanks to everyone behind ungoogled-chromium, they made working with
-Chromium much easier.
+شكر خاص لكل من وراء هذا المشروع، فقد جعلوا التعامل مع Chromium أسهل بكثير.
 
-### Other Chromium projects
+### مشاريع Chromium الأخرى
 
-المتصفح includes some patches from other open source Chromium projects:
+يتضمن المتصفح بعض الترقيعات من مشاريع Chromium مفتوحة المصدر أخرى:
 
 - [Inox patchset](https://github.com/gcarq/inox-patchset)
 - [Debian](https://tracker.debian.org/pkg/chromium-browser)
@@ -101,13 +70,13 @@ Chromium much easier.
 - [Iridium Browser](https://iridiumbrowser.de/)
 - [Brave](https://github.com/brave/brave-core)
 
-All patches are sorted by vendor in the [patches](patches/) directory of this repo.
+كل الترقيعات مرتبة حسب المصدر في مجلد [الترقيعات](patches/) في هذا المستودع.
 
-## License
-All code, patches, modified portions of imported code or patches, and
-any other content that is unique to المتصفح and not imported from other
-repositories is licensed under GPL-3.0. See [LICENSE](LICENSE).
+## الرخصة
+كل الأكواد والترقيعات والأجزاء المعدَّلة من الأكواد المستوردة، وأي محتوى آخر
+خاص بالمتصفح وغير مستورد من مستودعات أخرى، مرخّص تحت GPL-3.0. انظر
+[LICENSE](LICENSE).
 
-Any content imported from other projects retains its original license (for
-example, any original unmodified code imported from ungoogled-chromium remains
-licensed under their [BSD 3-Clause license](LICENSE.ungoogled_chromium)).
+أي محتوى مستورد من مشاريع أخرى يحتفظ برخصته الأصلية (مثلًا: أي كود أصلي غير
+معدَّل مستورد من ungoogled-chromium يبقى مرخّصًا تحت
+[رخصة BSD 3-Clause](LICENSE.ungoogled_chromium)).

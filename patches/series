@@ -126,6 +126,7 @@ almotasafih/core/override-chrome-protocol.patch
 almotasafih/core/onboarding-page.patch
 almotasafih/core/change-chromium-branding.patch
 almotasafih/core/scan-chrome-native-messaging-hosts.patch
+almotasafih/core/arabic-only.patch
 
 almotasafih/core/search/restore-google.patch
 almotasafih/core/search/engine-defaults.patch

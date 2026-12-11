@@ -1,0 +1,31 @@
+# المتصفح — العربية فقط
+#
+# 1) حصر لغات حزم الموارد المبنية على العربية (en-US يبقى احتياطيًا داخليًا).
+# 2) فرض العربية لغةً للواجهة بغضّ النظر عن لغة النظام.
+
+--- a/build/config/locales.gni
++++ b/build/config/locales.gni
+@@ -284,6 +284,11 @@
+   platform_pak_locales -= pseudolocales
+ }
+ 
++
++# المتصفح: حصر لغات الحزم بالعربية (en-US احتياطي داخلي غير مرئي للمستخدم).
++platform_pak_locales = [ "ar", "en-US" ]
++locales_without_pseudolocales = platform_pak_locales
++locales_with_pseudolocales = platform_pak_locales
+ if (is_apple) {
+   # Same as the locales list but in the format Mac expects for output files:
+   # it uses underscores instead of hyphens, and "en" instead of "en-US".
+--- a/ui/base/l10n/l10n_util.cc
++++ b/ui/base/l10n/l10n_util.cc
+@@ -600,5 +600,9 @@
+ }  // namespace
+ 
+ std::string GetApplicationLocaleInternal(std::string_view pref_locale) {
++  // المتصفح: العربية هي لغة الواجهة الوحيدة، بغضّ النظر عن لغة النظام.
++  if (IsResourceBundleLocale(GetKnownLanguageTag("ar"))) {
++    return "ar";
++  }
+   // The `preferred_tag` is separated from the other candidates.
+   std::optional<LanguageTag> preferred_tag = GetPreferredTag(pref_locale);
